@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>Security — Axiform</title>
+<style>
+  :root{--bg:#000;--fg:#f2f2f2;--dim:#a7a7a7;--line:rgba(255,255,255,.22);
+    --sans:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--ease:cubic-bezier(.2,.7,.2,1)}
+  *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:400 1rem/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
+  .header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
+    padding:1.6rem clamp(1.25rem,4vw,3.5rem);background:#000;border-bottom:1px solid var(--line)}
+  .logo{display:flex;align-items:center;gap:.7rem;font-weight:700;font-size:1.15rem;letter-spacing:.42em;text-transform:uppercase}
+  .logo svg{width:22px;height:22px}
+  .back{font:700 .78rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  .back:hover{color:#fff;text-decoration:none}
+  .content{max-width:52rem;margin:0 auto;padding:clamp(3rem,8vw,6rem) clamp(1.25rem,6vw,6rem)}
+  .content h1{font:700 clamp(2rem,4vw,3rem)/1.1 var(--sans);text-transform:uppercase;letter-spacing:.02em;margin:0 0 .5rem}
+  .content .date{font:400 .8rem/1.5 var(--mono);color:var(--dim);margin-bottom:3rem}
+  .content h2{font:700 1.1rem/1.3 var(--sans);text-transform:uppercase;letter-spacing:.08em;margin:2.5rem 0 .8rem;color:var(--fg)}
+  .content p,.content ul{color:#bdbdbd;margin:.6rem 0}
+  .content ul{padding-left:1.5rem}
+  .content li{margin:.3rem 0}
+  .content code{font-family:var(--mono);font-size:.9em;background:rgba(255,255,255,.08);padding:.15rem .4rem;border-radius:3px}
+  footer{display:flex;flex-wrap:wrap;gap:1.5rem 3rem;align-items:center;justify-content:space-between;padding:2.5rem clamp(1.25rem,6vw,6rem);border-top:1px solid var(--line);
+    font:700 .7rem/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+  footer nav{display:flex;gap:2rem;flex-wrap:wrap}footer a:hover{color:#fff;text-decoration:none}
+</style>
+</head>
+<body>
+<header class="header">
+  <a class="logo" href="/" aria-label="Axiform home">
+    <svg viewBox="0 0 22 22" aria-hidden="true"><polygon points="11,2.5 19,9.5 15.3,13.7 11,19.5 3,12.5 6.7,8.3" fill="none" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/><g stroke="#fff" stroke-width=".7" opacity=".45"><line x1="11" y1="2.5" x2="15.3" y2="13.7"/><line x1="11" y1="2.5" x2="3" y2="12.5"/><line x1="11" y1="19.5" x2="19" y2="9.5"/><line x1="11" y1="19.5" x2="6.7" y2="8.3"/><line x1="15.3" y1="13.7" x2="3" y2="12.5"/><line x1="6.7" y1="8.3" x2="19" y2="9.5"/></g><g fill="#fff"><circle cx="11" cy="2.5" r="1.1"/><circle cx="11" cy="19.5" r="1.1"/><circle cx="19" cy="9.5" r=".9"/><circle cx="3" cy="12.5" r=".9"/><circle cx="15.3" cy="13.7" r=".9"/><circle cx="6.7" cy="8.3" r=".9"/></g></svg>
+    Axiform
+  </a>
+  <a class="back" href="/">← Back</a>
+</header>
+
+<main class="content">
+  <h1>Security</h1>
+  <p class="date">Effective: December 15, 2026</p>
+
+  <h2>1. Reporting a vulnerability</h2>
+  <p>If you discover a security vulnerability in Axiform, please report it responsibly. Send details to <code>security@axiform.dev</code>. Include:</p>
+  <ul>
+    <li>A description of the vulnerability and its potential impact</li>
+    <li>Steps to reproduce the issue</li>
+    <li>Any proof-of-concept code or screenshots</li>
+    <li>Your preferred contact information for follow-up</li>
+  </ul>
+
+  <h2>2. What we ask</h2>
+  <ul>
+    <li>Give us reasonable time to investigate and address the issue before public disclosure</li>
+    <li>Do not access, modify, or delete data belonging to other users</li>
+    <li>Do not degrade the availability of Axiform services</li>
+    <li>Act in good faith to avoid privacy violations and disruptions</li>
+  </ul>
+
+  <h2>3. What we commit to</h2>
+  <ul>
+    <li>Acknowledge receipt of your report within 3 business days</li>
+    <li>Provide an initial assessment within 10 business days</li>
+    <li>Keep you informed about progress toward resolution</li>
+    <li>Credit you in any public disclosure, unless you prefer to remain anonymous</li>
+    <li>Not pursue legal action against researchers acting in good faith</li>
+  </ul>
+
+  <h2>4. Scope</h2>
+  <p>The following are in scope for security reports:</p>
+  <ul>
+    <li>The Axiform website (axiform.dev) and any subdomains</li>
+    <li>Axiform desktop and server applications</li>
+    <li>Axiform APIs and backend services</li>
+    <li>Open-source Axiform repositories on GitHub</li>
+  </ul>
+  <p>The following are out of scope:</p>
+  <ul>
+    <li>Social engineering attacks against Axiform personnel</li>
+    <li>Denial of service attacks</li>
+    <li>Issues in third-party services or dependencies (report these to the respective maintainers)</li>
+    <li>Automated scanning without prior coordination</li>
+  </ul>
+
+  <h2>5. Security practices</h2>
+  <p>Axiform is in early development. As we build, we follow these principles:</p>
+  <ul>
+    <li>Narrow, capability-oriented system interfaces with no arbitrary shell access</li>
+    <li>All imported content, model output, and agent logs treated as untrusted</li>
+    <li>No secrets stored in databases, frontend storage, logs, or reports</li>
+    <li>Explicit user consent before discovery, content collection, or network activity</li>
+    <li>Ordered database migrations with tests</li>
+    <li>Pinned and reviewed dependency versions with license tracking</li>
+  </ul>
+
+  <h2>6. Contact</h2>
+  <p>For security matters: <code>security@axiform.dev</code></p>
+  <p>For general inquiries: <code>hello@axiform.dev</code></p>
+</main>
+
+<footer>
+  <span>Axiform © 2026</span>
+  <nav aria-label="Footer"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/security-disclosure.html">Security</a></nav>
+</footer>
+</body>
+</html>
