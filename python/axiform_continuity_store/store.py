@@ -117,6 +117,8 @@ class Store:
     def begin_step(self, task_id, step_name, key):
         _identifier(task_id, 'task ID'); _identifier(step_name, 'step name'); _identifier(key, 'operation key')
         def begin():
+            if self.db.execute("SELECT 1 FROM handoffs WHERE task_id=? AND state='queued'", (task_id,)).fetchone():
+                raise ValueError('task is handed off; no new action may be dispatched')
             row = self.db.execute('SELECT position,status,operation_key FROM steps WHERE task_id=? AND name=?', (task_id, step_name)).fetchone()
             if row is None:
                 raise ValueError('unknown task or step')
@@ -185,6 +187,18 @@ class Store:
         self._transaction(resolve)
 
     def snapshot(self):
+        # Keep all reads in one consistent SQLite snapshot. Do not reuse this
+        # connection concurrently from other threads.
+        self.db.execute('BEGIN')
+        try:
+            result = self._snapshot()
+            self.db.execute('COMMIT')
+            return result
+        except BaseException:
+            self.db.execute('ROLLBACK')
+            raise
+
+    def _snapshot(self):
         tasks = []
         for task in self.db.execute('SELECT id,workflow FROM tasks ORDER BY id'):
             steps = [dict(row) for row in self.db.execute('SELECT name,status,operation_key FROM steps WHERE task_id=? ORDER BY position', (task['id'],))]

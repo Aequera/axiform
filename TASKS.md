@@ -43,3 +43,13 @@ Continuity review follow-up: simulated conflict approvals now bind to a reviewed
 | CONT-06 | Storage and security review agents | Review complete | Read-only review of persistence design and failure modes; HQ owns integration and shared files. |
 
 CONT-05 handoff: durable-state prototype implemented for isolated review. Outstanding: connect a durable store to a real workflow and verified provider receipt, operator identity/approvals, authenticated or independently checkpointed audit, conflict handling and a practical UI. Do not use with real customers or payments. CONT-06: read-only storage and security design reviews completed; no source edits from reviewers.
+
+## Continuity workflow and review — December 15, 2026
+
+| ID | Owner | State | Scope and checks |
+| --- | --- | --- | --- |
+| CONT-07 | Workflow agent | Review | Isolated `/tmp/axiform-workflow-next`, branch `codex/workflow-integration`; integrate durable store into synthetic workflow only. No real providers or automatic retry. |
+| CONT-08 | HQ / current Codex session | Review | `/tmp/axiform-continuity-demo`, branch `codex/continuity-workflow-review`, base `be6ae93`; integrate workflow, add read-only terminal review, tests, documentation, and handoff. |
+| CONT-09 | Interface reviewer | Review complete | Read-only design review; no edits. |
+
+CONT-07 / CONT-08 handoff: synthetic workflow, durable action journal, queued handoff guard and read-only terminal review are ready for review. The synthetic services are ephemeral, and the terminal view cannot approve or authenticate users. Next: independent review of transactional boundaries; specify durable provider adapters, verified receipts, authenticated operator decisions and a graphical interface before real deployments.

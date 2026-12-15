@@ -3,7 +3,9 @@ import argparse
 import json
 import sqlite3
 import sys
+from pathlib import Path
 from .store import Store
+from .review import render
 
 
 def main():
@@ -23,8 +25,13 @@ def main():
     end = commands.add_parser('end-incident'); end.add_argument('incident')
     resolve = commands.add_parser('resolve-handoff'); resolve.add_argument('task')
     commands.add_parser('status')
+    commands.add_parser('review', help='show a read-only operator view')
+    simulate = commands.add_parser('simulate-refund', help='run a synthetic interrupted refund')
+    simulate.add_argument('task'); simulate.add_argument('incident')
     args = parser.parse_args()
     try:
+        if args.command == 'review' and not Path(args.db).exists():
+            raise ValueError('database does not exist; review cannot create it')
         with Store(args.db) as store:
             if args.command == 'create-task':
                 store.create_task(args.task, args.workflow, args.steps)
@@ -40,7 +47,20 @@ def main():
                 store.end_incident(args.incident)
             elif args.command == 'resolve-handoff':
                 store.resolve_handoff(args.task)
-            print(json.dumps(store.snapshot(), indent=2))
+            elif args.command == 'simulate-refund':
+                from .workflow import SyntheticWorkflow
+                from axiform_continuity.services import Helpdesk, Payments
+                helpdesk, payments = Helpdesk(), Payments()
+                workflow = SyntheticWorkflow(store, helpdesk, payments)
+                workflow.create(args.task)
+                if workflow.run_next(args.task) != 'confirmed':
+                    raise RuntimeError('synthetic ticket read failed')
+                payments.lose_next_response = True
+                if workflow.run_next(args.task) != 'manual review':
+                    raise RuntimeError('simulated lost refund response was not held')
+                workflow.incident(args.task, args.incident)
+            snapshot = store.snapshot()
+            print(render(snapshot) if args.command in ('review', 'simulate-refund') else json.dumps(snapshot, indent=2))
     except (ValueError, RuntimeError, OSError, sqlite3.Error) as exc:
         print(f'Continuity journal error: {exc}', file=sys.stderr)
         return 1

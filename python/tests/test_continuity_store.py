@@ -22,15 +22,15 @@ class StoreTests(unittest.TestCase):
             s.create_task('T1', 'refund', ['read', 'refund', 'close'])
             s.begin_step('T1', 'read', 'read-1')
             s.record_outcome('T1', 'read', 'confirmed')
+            s.begin_step('T1', 'refund', 'refund-1')
             s.declare_incident('I1', 'helpdesk')
             s.handoff('T1', 'I1')
-            s.begin_step('T1', 'refund', 'refund-1')
         with Store(self.path) as s:
             snapshot = s.snapshot()
             self.assertEqual(snapshot['tasks'][0]['status'], 'unknown')
             self.assertEqual(snapshot['incidents'][0]['state'], 'active')
             self.assertEqual(snapshot['handoffs'][0]['state'], 'queued')
-            with self.assertRaisesRegex(ValueError, 'do not dispatch'):
+            with self.assertRaisesRegex(ValueError, 'handed off'):
                 s.begin_step('T1', 'refund', 'refund-1')
             with self.assertRaises(ValueError):
                 s.begin_step('T1', 'refund', 'new-key')
@@ -124,9 +124,9 @@ class StoreTests(unittest.TestCase):
     def test_handoff_cannot_be_resolved_with_unknown_work(self):
         with Store(self.path) as s:
             s.create_task('A', 'support', ['write'])
+            s.begin_step('A', 'write', 'key')
             s.declare_incident('I', 'helpdesk')
             s.handoff('A', 'I')
-            s.begin_step('A', 'write', 'key')
             with self.assertRaisesRegex(ValueError, 'confirmed'):
                 s.resolve_handoff('A')
             s.record_outcome('A', 'write', 'confirmed')
