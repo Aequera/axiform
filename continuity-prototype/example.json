@@ -1,0 +1,8 @@
+{
+  "services": {"local_snapshot": "available", "identity": "unavailable", "email": "available"},
+  "tasks": [
+    {"name": "Review cached support request", "dependencies": ["local_snapshot"]},
+    {"name": "Send customer response", "dependencies": ["identity", "email"]},
+    {"name": "Issue refund", "dependencies": ["payments"]}
+  ]
+}
