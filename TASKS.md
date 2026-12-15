@@ -34,3 +34,12 @@ Acceptance: synthetic demo, uncertain outcomes never automatically retried, huma
 Handoff: CONT-01 through CONT-04 integrated in the demo branch on December 15, 2026. Checks: continuity and oversight 29 passed / 1 Linux-only skipped; separate engine 5 passed; normal and optimized demo runs passed. Next: independent review of recovery semantics and security assumptions, then decide whether to pursue an actual integration. The prior prototype and other sessions' working files remain untouched.
 
 Continuity review follow-up: simulated conflict approvals now bind to a reviewed ticket snapshot; recovery refuses a changed snapshot. A regression test verifies a mistakenly permissive recovery policy cannot execute the write, and another covers brokered compensation approval and auditing. Remaining: durable state, real identity, external service consistency and independent audit checkpoints.
+
+## Continuity durable-state milestone — December 15, 2026
+
+| ID | Owner | State | Scope and checks |
+| --- | --- | --- | --- |
+| CONT-05 | HQ / current Codex session | Review | Branch `codex/continuity-durable-state`, base `0234b24`; separate local SQLite continuity foundation, ordered migration, CLI, subprocess restart tests, documentation. No real integrations, secrets, or real customer data. Existing demo remains unchanged. |
+| CONT-06 | Storage and security review agents | Review complete | Read-only review of persistence design and failure modes; HQ owns integration and shared files. |
+
+CONT-05 handoff: durable-state prototype implemented for isolated review. Outstanding: connect a durable store to a real workflow and verified provider receipt, operator identity/approvals, authenticated or independently checkpointed audit, conflict handling and a practical UI. Do not use with real customers or payments. CONT-06: read-only storage and security design reviews completed; no source edits from reviewers.

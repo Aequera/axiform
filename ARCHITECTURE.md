@@ -8,3 +8,7 @@
 | Website | A separately hosted ChatGPT Sites publication. The root Vite entry point renders the Security desktop UI for preview. The Site source checkout was outside the verified local inventory. |
 
 Security’s Control Center may consume a future versioned Control API after reviewing authentication, authorization, data handling, and failure behavior. Research can exercise documented interfaces and attribute evidence to a revision and environment. Website communicates reviewed findings and capabilities. Track decisions affecting these boundaries in [DECISIONS.md](DECISIONS.md).
+
+## Continuity durable-state prototype
+
+A separate Python SQLite journal in `python/axiform_continuity_store/` records synthetic task steps, incidents, handoffs and local events in the same transactions. It provides a CLI and ordered checksum-verified migrations. It does not yet connect to the earlier in-memory demo, the desktop UI, an external service or a real identity provider. Open intents remain unknown across restarts and are never automatically dispatched. Local events are not the HMAC audit chain and do not prove remote actions. See `docs/CONTINUITY_STORE.md` for data handling and limits.

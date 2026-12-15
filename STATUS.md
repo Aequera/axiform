@@ -57,3 +57,9 @@ Verification in the isolated checkout: continuity plus oversight discovery ran 3
 ### Continuity review follow-up
 
 Claude's supplied review identified stale conflict approvals and missing broker-level compensation coverage. The demo now requires the simulated reviewer to provide the ticket snapshot for conflict recovery, rechecks that snapshot before acting, and relies on the simulated service's version check at the write. Recovery also checks for a REVIEW policy before calling the broker, since a broker request with ALLOW can execute immediately. These are simulation safeguards, not real operator authentication or a guarantee against all external races. On this follow-up, 31 continuity/oversight tests passed and one Linux-only test was skipped; the five engine tests and synthetic scenario also passed.
+
+## Continuity durable-state prototype
+
+On December 15, 2026, a separate Python CLI and SQLite store were added on `codex/continuity-durable-state`. It records synthetic task steps, local events, incident and handoff state in transactional local storage, with ordered checksum-verified migration. Unconfirmed intents remain unknown across process restart; duplicate dispatch attempts are refused. The store is separate from the existing demo and desktop, does not contact a provider or authenticate operators, and its event table is not tamper-evident. A manually recorded confirmation is not verified remote evidence. See `docs/CONTINUITY_STORE.md`.
+
+Verification for this milestone: Python continuity and oversight discovery ran 43 tests (42 passed, one Linux-only sandbox test skipped on macOS); the separate engine suite passed five tests. Restart checks launched separate Python processes, including abrupt termination after an intent, after a separate synthetic receipt write, and during an uncommitted database transaction. The earlier in-memory demo also ran successfully. This does not establish behavior with a real provider.

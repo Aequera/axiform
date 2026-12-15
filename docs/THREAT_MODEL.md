@@ -60,3 +60,7 @@ These are unit checks, not proof against kernel or sandbox escapes. Process-leve
 - HMAC audit chaining cannot establish completeness or prevent rollback if the host and key are compromised. No independent checkpoint is implemented.
 - Race, concurrency, IPC forgery, direct network path, DNS rebinding, credential discovery, process spawning, and sandbox escape tests remain required before real agent integration.
 
+
+## Continuity durable-state prototype
+
+The standalone local store accepts synthetic identifiers and records task state, operation keys, incidents and events. The caller and filesystem directory are trusted for this prototype; no input should contain real credentials or customer data. The database checks the final file type, owner and restrictive mode, but ancestor-path races, untrusted concurrent writers, tampering, rollback and compromised local users are not mitigated. Its SQLite event records lack an independent integrity checkpoint. A recorded confirmation is an operator assertion, not a provider receipt or authenticated approval. Interrupted intents are treated as unknown and never dispatched by this store; no remote exactly-once guarantee is claimed. See `docs/CONTINUITY_STORE.md`.
