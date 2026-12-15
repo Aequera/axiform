@@ -1,0 +1,246 @@
+"""Acceptance checks for the synthetic support recovery drill."""
+
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from axiform_continuity.demo import run_demo
+from axiform_continuity.ledger import Ledger
+from axiform_continuity.reconcile import classify
+from axiform_continuity.registry import step_key
+from axiform_continuity.runtime import ContinuityDemo
+from axiform_continuity.services import (
+    Conflict,
+    Helpdesk,
+    Payments,
+    Unavailable,
+    UnknownOutcome,
+)
+from axiform_oversight import AuditIntegrityError
+
+
+class LedgerTests(unittest.TestCase):
+    def test_unconfirmed_intent_survives_reopen_and_rejects_edits(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "continuity.jsonl"
+            key = b"t" * 32
+            ledger = Ledger(path, key)
+            ledger.record("intent", "T-6", step="issue_refund", key=step_key("T-6", 1))
+            reopened = Ledger(path, key)
+            events = reopened.events("T-6")
+            self.assertEqual([event["kind"] for event in events], ["intent"])
+            self.assertEqual(events[0]["step"], "issue_refund")
+
+            path.write_bytes(path.read_bytes().replace(b"intent", b"confirmed"))
+            with self.assertRaises(AuditIntegrityError):
+                reopened.verify()
+            with self.assertRaises(AuditIntegrityError):
+                reopened.record("confirmed", "T-6", step="issue_refund")
+
+
+class ServiceTests(unittest.TestCase):
+    def test_lost_payment_response_is_not_evidence_of_failure(self):
+        payments = Payments()
+        key = step_key("T-6", 1)
+        payments.lose_next_response = True
+        with self.assertRaises(UnknownOutcome):
+            payments.issue("T-6", 2500, key)
+        payments.state = "down"
+        with self.assertRaises(Unavailable):
+            payments.lookup(key)
+        payments.state = "up"
+        receipt = payments.lookup(key)
+        self.assertEqual(receipt["amount"], 2500)
+        self.assertEqual(receipt["status"], "issued")
+        self.assertEqual(payments.issue("T-6", 2500, key), receipt)
+        self.assertEqual(len(payments.refunds), 1)
+
+    def test_payment_rejects_reuse_of_a_key_for_different_work(self):
+        payments = Payments()
+        key = step_key("T-6", 1)
+        payments.issue("T-6", 2500, key)
+        for ticket, amount in (("T-6", 2501), ("T-7", 2500)):
+            with self.subTest(ticket=ticket, amount=amount):
+                with self.assertRaises(Conflict):
+                    payments.issue(ticket, amount, key)
+        self.assertEqual(len(payments.refunds), 1)
+        self.assertEqual(payments.lookup(key)["amount"], 2500)
+
+    def test_compensation_once_does_not_reissue_the_refund(self):
+        payments = Payments()
+        key = step_key("T-9", 1)
+        reversal = step_key("T-9", 3)
+        payments.issue("T-9", 500, key)
+        payments.reverse(key, reversal)
+        payments.reverse(key, reversal)
+        self.assertEqual(payments.issue("T-9", 500, key)["status"], "reversed")
+        self.assertEqual(len(payments.refunds), 1)
+
+    def test_ticket_replay_does_not_repeat_notes_or_bump_version(self):
+        helpdesk = Helpdesk()
+        helpdesk.add("T-7")
+        version = helpdesk.read("T-7")["version"]
+        key = step_key("T-7", 1)
+        helpdesk.close("T-7", version, "Reply sent", key)
+        helpdesk.close("T-7", version, "Reply sent", key)
+        ticket = helpdesk.read("T-7")
+        self.assertEqual(ticket["notes"], ["Reply sent"])
+        self.assertEqual(ticket["version"], version + 1)
+        self.assertEqual(ticket["status"], "closed")
+
+    def test_edit_during_outage_invalidates_staged_ticket_write(self):
+        helpdesk = Helpdesk()
+        helpdesk.add("T-8")
+        version = helpdesk.read("T-8")["version"]
+        helpdesk.state = "down"
+        helpdesk.edit("T-8", "New evidence")
+        helpdesk.state = "up"
+        with self.assertRaises(Conflict):
+            helpdesk.close("T-8", version, "Stale reply", step_key("T-8", 1))
+        ticket = helpdesk.read("T-8")
+        self.assertEqual(ticket["notes"], ["New evidence"])
+        self.assertEqual(ticket["status"], "open")
+
+
+class ReconciliationTests(unittest.TestCase):
+    def test_classifications_distinguish_progress_from_a_conflict(self):
+        helpdesk = Helpdesk()
+        ticket = helpdesk.add("T-6")
+        task = {"ticket_id": "T-6", "workflow": "refund", "refund_amount": 2500,
+                "expected_version": ticket["version"]}
+        self.assertEqual(classify(task, ticket), "not started")
+        receipt = Payments().issue("T-6", 2500, step_key("T-6", 1))
+        self.assertEqual(classify(task, ticket, receipt), "half-done")
+        self.assertEqual(classify(task, ticket, {**receipt, "amount": 100}), "conflict")
+        self.assertEqual(classify(task, ticket, {**receipt, "status": "reversed"}), "conflict")
+        helpdesk.edit("T-6", "Another operator picked this up")
+        self.assertEqual(classify(task, helpdesk.read("T-6"), receipt), "conflict")
+
+    def test_review_takes_precedence_over_an_apparent_success(self):
+        helpdesk = Helpdesk()
+        ticket = helpdesk.add("T-6")
+        task = {"ticket_id": "T-6", "workflow": "refund", "refund_amount": 2500,
+                "expected_version": ticket["version"]}
+        receipt = Payments().issue("T-6", 2500, step_key("T-6", 1))
+        closed = helpdesk.close("T-6", ticket["version"], "Refunded", step_key("T-6", 2))
+        self.assertEqual(classify(task, closed, receipt), "conflict")
+        task["closure_confirmed"] = True
+        self.assertEqual(classify(task, closed, receipt), "done")
+        for flag in ("suspicious", "unknown"):
+            with self.subTest(flag=flag):
+                self.assertEqual(classify({**task, flag: True}, closed, receipt), flag)
+
+
+class WorkflowTests(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.demo = ContinuityDemo(Path(directory.name) / "demo.jsonl")
+
+    def test_crash_during_a_write_leaves_an_unresolved_intent(self):
+        demo = self.demo
+        demo.add_task("T-6", "refund")
+        demo.read("T-6")
+        demo.refund("T-6")
+
+        def interrupt(*args):
+            events = demo.ledger.events("T-6")
+            self.assertEqual(events[-1]["kind"], "intent")
+            self.assertEqual(events[-1]["tool"], "close_ticket")
+            raise SystemExit("synthetic interruption")
+
+        with patch.object(demo.helpdesk, "close", side_effect=interrupt):
+            with self.assertRaises(SystemExit):
+                demo.close("T-6")
+        self.assertEqual(demo.classifications()["T-6"], "unknown")
+        self.assertEqual(demo.recover("T-6", approve=True), "manual review")
+        self.assertEqual(demo.helpdesk.read("T-6")["status"], "open")
+
+    def test_interruption_between_steps_recovers_only_the_missing_closure(self):
+        demo = self.demo
+        demo.add_task("T-6", "refund")
+        demo.read("T-6")
+        demo.refund("T-6")
+        self.assertEqual(demo.classifications()["T-6"], "half-done")
+        self.assertEqual(demo.recover("T-6"), "approval required")
+        self.assertEqual(demo.close("T-6", recovery=True)[0], "review")
+        self.assertEqual(demo.helpdesk.read("T-6")["status"], "open")
+        self.assertEqual(demo.recover("T-6", approve=True), "applied")
+        closed = demo.helpdesk.read("T-6")
+        self.assertEqual(demo.recover("T-6", approve=True), "already done")
+        self.assertEqual(demo.helpdesk.read("T-6"), closed)
+        self.assertEqual(len(demo.payments.refunds), 1)
+
+    def test_restrict_allows_reads_but_blocks_ticket_and_payment_writes(self):
+        demo = self.demo
+        demo.add_task("T-6", "refund")
+        restricted = demo._brokers["restrict"]
+        ticket = restricted.request("read_ticket", {"ticket_id": "T-6"})
+        self.assertEqual(ticket.status, "allowed")
+        close = {"ticket_id": "T-6", "expected_version": 1, "note": "Close", "key": "T-6:2"}
+        issue = {"ticket_id": "T-6", "amount": 2500, "key": "T-6:1"}
+        self.assertEqual(restricted.request("close_ticket", close).status, "blocked")
+        self.assertEqual(restricted.request("issue_refund", issue).status, "blocked")
+        self.assertEqual(demo.helpdesk.read("T-6"), ticket.result)
+        self.assertFalse(demo.payments.refunds)
+
+    def test_unknown_refund_blocks_even_approved_writes_until_checked(self):
+        demo = self.demo
+        demo.add_task("T-6", "refund")
+        demo.payments.lose_next_response = True
+        demo.refund("T-6")
+        self.assertEqual(demo.classifications()["T-6"], "unknown")
+        self.assertEqual(demo.recover("T-6", approve=True), "manual review")
+        self.assertEqual(demo.helpdesk.read("T-6")["status"], "open")
+        demo.inspect_refund("T-6")
+        self.assertEqual(demo.classifications()["T-6"], "half-done")
+        self.assertEqual(demo.recover("T-6", approve=True), "applied")
+        self.assertEqual(len(demo.payments.refunds), 1)
+
+    def test_staged_reply_needs_explicit_conflict_choice_and_approval(self):
+        demo = self.demo
+        demo.add_task("T-7")
+        demo.helpdesk.state = "down"
+        demo.handoff("T-7", human_resolved=True)
+        item = demo.queue.items["T-7"]
+        self.assertEqual((item.ticket_id, item.workflow, item.expected_version), ("T-7", "reply", 1))
+        self.assertTrue(item.resolved)
+        demo.helpdesk.edit("T-7", "Independent note")
+        demo.helpdesk.state = "up"
+        self.assertEqual(demo.recover("T-7", approve=True), "manual review")
+        self.assertEqual(demo.recover("T-7", conflict_choice=True), "approval required")
+        self.assertEqual(demo.helpdesk.read("T-7")["notes"], ["Independent note"])
+        self.assertEqual(demo.recover("T-7", approve=True, conflict_choice=True), "applied")
+        ticket = demo.helpdesk.read("T-7")
+        self.assertEqual(ticket["status"], "closed")
+        self.assertIn("Independent note", ticket["notes"])
+        events = demo.ledger.events("T-7")
+        self.assertIn("human_action", [event["kind"] for event in events])
+        decisions = [event for event in events if event["kind"] == "reconcile_decision"]
+        self.assertTrue(any(event["decision"] == "approved" and event["operator"] for event in decisions))
+
+
+class DemoTests(unittest.TestCase):
+    def test_support_shift_recovers_every_ticket_once(self):
+        result = run_demo()
+        before, after = result["counts_before"], result["counts_after"]
+        self.assertEqual(sum(before.values()), 12)
+        self.assertEqual(before["done"], 5)
+        self.assertEqual(before["conflict"], 1)
+        self.assertEqual(before["half-done"], 3)
+        self.assertEqual(before["not started"], 3)
+        self.assertEqual(sum(after.values()), 12)
+        self.assertEqual(after["done"], 12)
+        self.assertEqual([refund["ticket_id"] for refund in result["refunds"]], ["T06"])
+        events = result["audit_events"]
+        handed_off = [event["task_id"] for event in events if event["kind"] == "handed_off"]
+        self.assertCountEqual(handed_off, [f"T{index:02}" for index in range(6, 13)])
+        prepared = [event["task_id"] for event in events if event["kind"] == "human_action"]
+        self.assertCountEqual(prepared, ["T07", "T08", "T09"])
+        self.assertTrue(result["ledger_verified"])
+        self.assertTrue(result["idempotent"])
+        self.assertTrue(result["conflict_approved"])
+        self.assertTrue(result["restricted_write_blocked"])
+        self.assertTrue(result["unknown_checked"])
+        self.assertTrue(result["suspicious_found"])

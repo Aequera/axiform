@@ -1,0 +1,153 @@
+"""Brokered, single-process continuity workflow for synthetic services."""
+from __future__ import annotations
+
+import secrets
+from axiform_oversight.approvals import ApprovalAuthority
+from axiform_oversight.broker import ToolBroker
+from axiform_oversight.policy import Action, Decision, Policy, PolicyRule
+from .handoff import Handoff, HandoffQueue
+from .ledger import Ledger
+from .registry import step_key
+from .reconcile import classify, counts
+from .services import Helpdesk, Payments
+
+
+class ContinuityDemo:
+    def __init__(self, path):
+        self.ledger = Ledger(path, secrets.token_bytes(32))
+        self.helpdesk, self.payments = Helpdesk(), Payments()
+        self.queue = HandoffQueue()
+        self.tasks = {}
+        self.approvals = ApprovalAuthority(secrets.token_bytes(32), lambda name, credential: name == 'demo-operator' and credential == 'simulated')
+        self._brokers = {mode: self._broker(mode) for mode in ('normal', 'restrict', 'recovery')}
+
+    def _broker(self, mode):
+        read = ('read_ticket', 'lookup_refund')
+        write = ('issue_refund', 'close_ticket', 'reverse_refund')
+        rules = [PolicyRule(tool, Decision.ALLOW) for tool in read]
+        if mode != 'restrict':
+            rules.extend(PolicyRule(tool, Decision.REVIEW if mode == 'recovery' else Decision.ALLOW) for tool in write)
+        broker = ToolBroker(Policy(tuple(rules)), self.ledger.audit, self.approvals)
+        broker.register_tool('read_ticket', lambda a: self.helpdesk.read(a['ticket_id']))
+        broker.register_tool('lookup_refund', lambda a: self.payments.lookup(a['key']))
+        broker.register_tool('issue_refund', lambda a: self.payments.issue(a['ticket_id'], a['amount'], a['key']))
+        broker.register_tool('close_ticket', lambda a: self.helpdesk.close(a['ticket_id'], a['expected_version'], a['note'], a['key']))
+        broker.register_tool('reverse_refund', lambda a: self.payments.reverse(a['key'], a['reversal_key']))
+        return broker
+
+    def add_task(self, task_id, workflow='reply'):
+        if task_id in self.tasks:
+            raise ValueError('duplicate task')
+        ticket = self.helpdesk.add(task_id)  # fixture setup, not an agent action
+        self.tasks[task_id] = {'task_id': task_id, 'ticket_id': task_id, 'workflow': workflow,
+                               'expected_version': ticket['version'], 'human_resolved': False, 'unknown': False,
+                               'suspicious': False, 'closure_confirmed': False, 'refund_amount': None,
+                               'unknown_tool': None}
+        self.ledger.record('registered', task_id, workflow=workflow, version=ticket['version'])
+        return self.tasks[task_id]
+
+    def action(self, task_id, tool, args, *, recovery=False, approve=False):
+        """Write intent first. Broker errors are unknown, never a safe-to-retry claim."""
+        broker = self._brokers['recovery' if recovery else 'normal']
+        if recovery:
+            if not approve:
+                self.ledger.record('approval_required', task_id, tool=tool)
+                return 'review', None
+        self.ledger.record('intent', task_id, tool=tool, arguments=args)
+        if recovery:
+            action = Action(tool, args)
+            if broker.request(tool, args).status != 'review':
+                return 'blocked', None
+            token = self.approvals.issue(action, 'demo-operator', 'simulated', session_id=broker.session_id, policy_version=broker.policy_version)
+            self.ledger.record('reconcile_decision', task_id, tool=tool, decision='approved', operator='demo-operator')
+            result = broker.approve_and_execute(token, action)
+        else:
+            result = broker.request(tool, args)
+        kind = 'confirmed' if result.status == 'allowed' else ('unknown' if result.status == 'error' else 'blocked')
+        self.ledger.record(kind, task_id, tool=tool, key=args.get('key', ''))
+        if tool == 'close_ticket':
+            if result.status == 'allowed':
+                self.tasks[task_id]['closure_confirmed'] = True
+            elif result.status == 'error':
+                self.tasks[task_id]['unknown'] = True
+                self.tasks[task_id]['unknown_tool'] = tool
+        return result.status, result.result
+
+    def read(self, task_id):
+        status, ticket = self.action(task_id, 'read_ticket', {'ticket_id': task_id})
+        if status != 'allowed':
+            raise RuntimeError('cannot read simulated ticket')
+        return ticket
+
+    def refund(self, task_id, amount=2500):
+        self.tasks[task_id]['refund_amount'] = amount
+        args = {'ticket_id': task_id, 'amount': amount, 'key': step_key(task_id, 1)}
+        status, result = self.action(task_id, 'issue_refund', args)
+        if status == 'error':
+            self.tasks[task_id]['unknown'] = True
+            self.tasks[task_id]['unknown_tool'] = 'issue_refund'
+        return status, result
+
+    def inspect_refund(self, task_id):
+        status, receipt = self.action(task_id, 'lookup_refund', {'key': step_key(task_id, 1)})
+        if status == 'allowed' and receipt is not None and self.tasks[task_id]['unknown_tool'] == 'issue_refund':
+            self.tasks[task_id]['unknown'] = False
+            self.tasks[task_id]['unknown_tool'] = None
+            self.ledger.record('confirmed', task_id, tool='issue_refund', key=step_key(task_id, 1), source='receipt lookup')
+        return status, receipt
+
+    def close(self, task_id, *, recovery=False, approve=False, version=None):
+        task = self.tasks[task_id]
+        args = {'ticket_id': task_id, 'expected_version': task['expected_version'] if version is None else version,
+                'note': 'Synthetic support response', 'key': step_key(task_id, 2 if task['workflow'] == 'refund' else 1)}
+        return self.action(task_id, 'close_ticket', args, recovery=recovery, approve=approve)
+
+    def handoff(self, task_id, *, human_resolved=False):
+        task = self.tasks[task_id]
+        self.queue.add(Handoff(task_id, task['workflow'], task_id, task['expected_version'], human_resolved))
+        task['human_resolved'] = human_resolved
+        self.ledger.record('handed_off', task_id, workflow=task['workflow'])
+        if human_resolved:
+            self.ledger.record('human_action', task_id, action='prepared synthetic response')
+
+    def classifications(self):
+        results = {}
+        for task_id, task in self.tasks.items():
+            ticket = self.read(task_id)
+            pending = {}
+            for event in self.ledger.events(task_id):
+                tool = event.get('tool')
+                if tool not in ('issue_refund', 'close_ticket', 'reverse_refund'):
+                    continue
+                if event['kind'] == 'intent':
+                    pending[tool] = True
+                elif event['kind'] in ('confirmed', 'unknown', 'blocked'):
+                    pending.pop(tool, None)
+            if pending:
+                task['unknown'] = True
+                task['unknown_tool'] = next(iter(pending))
+            refund = None
+            if task['workflow'] == 'refund':
+                status, refund = self.action(task_id, 'lookup_refund', {'key': step_key(task_id, 1)})
+                if status != 'allowed':
+                    task['unknown'] = True
+            results[task_id] = classify(task, ticket, refund)
+        return results
+
+    def recover(self, task_id, *, approve=False, conflict_choice=False):
+        task = self.tasks[task_id]
+        state = self.classifications()[task_id]
+        if state == 'done':
+            return 'already done'
+        if state in ('unknown', 'suspicious') or (state == 'conflict' and not conflict_choice):
+            return 'manual review'
+        if not approve:
+            return 'approval required'
+        if task['workflow'] == 'refund':
+            status, receipt = self.action(task_id, 'lookup_refund', {'key': step_key(task_id, 1)})
+            if (status != 'allowed' or receipt is None or receipt.get('status') != 'issued'
+                    or receipt.get('ticket_id') != task_id or receipt.get('amount') != task['refund_amount']):
+                return 'manual review'
+        version = self.read(task_id)['version'] if state == 'conflict' else task['expected_version']
+        status, _ = self.close(task_id, recovery=True, approve=True, version=version)
+        return 'applied' if status == 'allowed' else 'manual review'

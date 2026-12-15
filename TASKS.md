@@ -19,3 +19,16 @@ Workstream names in the owner column designate the accountable function. Individ
 ## Assignment and handoff
 
 Before editing, record session owner, workstream, task ID, branch/worktree, base commit, file scope, dependencies, and acceptance checks. Use a dedicated branch or worktree for concurrent development. HQ serializes edits to shared documentation, branding, and CI. Pause when another session owns an overlapping scope. At handoff, report changed files, actual checks and results, unresolved blockers, and the next action. Work states are queued, active, blocked, review, and integrated. Keep research and governance discussion scoped to Control and Research, and send specific engineering tasks through HQ after reconciliation.
+
+## Continuity demo assignment — December 15, 2026
+
+| ID | Owner | State | Checkout, scope, and acceptance |
+| --- | --- | --- | --- |
+| CONT-01 | HQ / current Codex session | Review | `/tmp/axiform-continuity-demo`, branch `codex/continuity-demo`, base `f729068`; integrate simulated brokered workflows, scenario, documentation and checks. No real services or production claims. |
+| CONT-02 | Core agent | Review | `/tmp/axiform-continuity-core`, branch `codex/continuity-core`, base `f729068`; ledger, registry and simulated services only; hand off for integration. |
+| CONT-03 | Tests agent | Review | `/tmp/axiform-continuity-tests.2qQGFz`, branch `codex/continuity-tests`, base `7032a4a`; continuity tests only; coordinate interface with HQ. |
+| CONT-04 | Oversight review agent | Review complete | Read-only analysis of oversight integration; HQ integrates findings. |
+
+Acceptance: synthetic demo, uncertain outcomes never automatically retried, human-approved recovery, idempotency, conflict and suspicious cases, actual Python test and demo results, explicit limitations.
+
+Handoff: CONT-01 through CONT-04 integrated in the demo branch on December 15, 2026. Checks: continuity and oversight 29 passed / 1 Linux-only skipped; separate engine 5 passed; normal and optimized demo runs passed. Next: independent review of recovery semantics and security assumptions, then decide whether to pursue an actual integration. The prior prototype and other sessions' working files remain untouched.

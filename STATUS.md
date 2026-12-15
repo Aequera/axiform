@@ -47,3 +47,9 @@ Reconciliation snapshot for December 11, 2026 Pacific time. Source baseline `33e
 - **Testing and remote notes:** `docs/TESTING.md` and `docs/DEVELOPMENT_CHECKLIST.md` mix historical states. The live local Git and GitHub observations above resolve the remote discrepancy for this snapshot. Use the counted test run above as the baseline.
 - **Website product coverage:** The deployed Products page centers on Control. The founding brief identifies Security as a distinct commercial product and preserves the desktop foundation. Website owns the copy correction after HQ reconciliation.
 - **Session overlap:** Shared naming, dual coordination files, and overlapping future subject matter are verified. Concurrent duplicate coding cannot be established because the other sessions were unavailable. Leave existing tasks undisturbed until the owners can report their branch, scope, and latest state.
+
+## Agent Continuity simulated demo — December 15, 2026
+
+A separate development branch introduces a local, synthetic support-incident demo. It uses the existing oversight broker, action-bound simulated approvals and HMAC audit component with simulated helpdesk and payment services. The exercised scenario classifies five done, three not started, three half-done and one conflict; after simulated approvals it reports twelve done and one refund. A separate case covers a lost refund response and a suspected-compromise flag.
+
+Verification in the isolated checkout: continuity plus oversight discovery ran 30 tests, with 29 passing and one Linux-only sandbox test skipped on macOS; the separate engine suite ran five tests, all passing. The demo also ran under normal Python and Python `-O`. See `docs/CONTINUITY_DEMO.md` for limitations and commands. No real customer data, integrations, production authentication, durable service recovery, or independent security review was exercised. Existing workspace changes and `continuity-prototype/` were left untouched.
