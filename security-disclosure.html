@@ -9,37 +9,76 @@
   :root{--bg:#000;--fg:#f2f2f2;--dim:#a7a7a7;--line:rgba(255,255,255,.22);
     --sans:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
     --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--ease:cubic-bezier(.2,.7,.2,1)}
-  *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:400 1rem/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+  *{box-sizing:border-box}html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--fg);font:400 1rem/1.7 var(--sans);-webkit-font-smoothing:antialiased}
   a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
-  .header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
-    padding:1.6rem clamp(1.25rem,4vw,3.5rem);background:#000;border-bottom:1px solid var(--line)}
+  :focus-visible{outline:2px solid #fff;outline-offset:4px}
+  .skip{position:fixed;left:1rem;top:-4rem;z-index:50;background:#fff;color:#000;padding:.6rem 1rem}
+  .skip:focus{top:1rem}
+
+  .header{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;
+    padding:1.6rem clamp(1.25rem,4vw,3.5rem);transition:transform .5s var(--ease),background .4s}
+  .header.hide{transform:translateY(-110%)}
+  .header.solid{background:linear-gradient(#000c,#0000)}
   .logo{display:flex;align-items:center;gap:.7rem;font-weight:700;font-size:1.15rem;letter-spacing:.42em;text-transform:uppercase}
   .logo svg{width:22px;height:22px}
-  .back{font:700 .78rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
-  .back:hover{color:#fff;text-decoration:none}
-  .content{max-width:52rem;margin:0 auto;padding:clamp(3rem,8vw,6rem) clamp(1.25rem,6vw,6rem)}
+  .nav{display:flex;gap:clamp(1.2rem,2.6vw,2.4rem)}
+  .nav a,.menu-btn{font:700 .78rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;position:relative;padding:.4rem 0}
+  .nav a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+  .nav a:hover::after{transform:scaleX(1)}
+  .nav a:hover{text-decoration:none}
+  .menu-btn{background:none;border:0;color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:.5rem}
+  .menu-btn span{display:block;width:26px;height:2px;background:currentColor;transition:transform .35s var(--ease),opacity .2s}
+  .menu-open .menu-btn span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+  .menu-open .menu-btn span:nth-child(2){opacity:0}
+  .menu-open .menu-btn span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+  .drawer{position:fixed;inset:0 0 0 auto;width:min(100%,24rem);z-index:15;background:#000;border-left:1px solid var(--line);
+    padding:7rem 2.5rem 2rem;display:flex;flex-direction:column;gap:.2rem;transform:translateX(100%);transition:transform .55s var(--ease)}
+  .menu-open .drawer{transform:none}
+  .drawer a{font:700 .95rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:1.1rem 0;border-bottom:1px solid var(--line);opacity:0;transform:translateX(1.5rem);transition:opacity .4s,transform .4s var(--ease);text-decoration:none}
+  .menu-open .drawer a{opacity:1;transform:none}
+  .menu-open .drawer a:nth-child(2){transition-delay:.05s}.menu-open .drawer a:nth-child(3){transition-delay:.1s}
+  .menu-open .drawer a:nth-child(4){transition-delay:.15s}.menu-open .drawer a:nth-child(5){transition-delay:.2s}
+  @media(max-width:52rem){.nav{display:none}}
+
+  .progress{position:fixed;left:0;top:0;height:2px;width:100%;background:#fff;transform-origin:left;transform:scaleX(0);z-index:30}
+
+  .content{max-width:52rem;margin:0 auto;padding:clamp(8rem,14vw,10rem) clamp(1.25rem,6vw,6rem) clamp(3rem,8vw,6rem)}
   .content h1{font:700 clamp(2rem,4vw,3rem)/1.1 var(--sans);text-transform:uppercase;letter-spacing:.02em;margin:0 0 .5rem}
   .content .date{font:400 .8rem/1.5 var(--mono);color:var(--dim);margin-bottom:3rem}
   .content h2{font:700 1.1rem/1.3 var(--sans);text-transform:uppercase;letter-spacing:.08em;margin:2.5rem 0 .8rem;color:var(--fg)}
   .content p,.content ul{color:#bdbdbd;margin:.6rem 0}
   .content ul{padding-left:1.5rem}
   .content li{margin:.3rem 0}
-  .content code{font-family:var(--mono);font-size:.9em;background:rgba(255,255,255,.08);padding:.15rem .4rem;border-radius:3px}
+  .content code{font:400 .9em var(--mono);color:var(--dim);background:rgba(255,255,255,.06);padding:.15em .4em;border-radius:3px}
+  .content a{color:var(--dim);text-decoration:underline;text-underline-offset:3px}
+  .content a:hover{color:#fff}
   footer{display:flex;flex-wrap:wrap;gap:1.5rem 3rem;align-items:center;justify-content:space-between;padding:2.5rem clamp(1.25rem,6vw,6rem);border-top:1px solid var(--line);
     font:700 .7rem/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
   footer nav{display:flex;gap:2rem;flex-wrap:wrap}footer a:hover{color:#fff;text-decoration:none}
+
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header class="header">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="header" id="header">
   <a class="logo" href="/" aria-label="Axiform home">
     <svg viewBox="0 0 22 22" aria-hidden="true"><polygon points="11,2.5 19,9.5 15.3,13.7 11,19.5 3,12.5 6.7,8.3" fill="none" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/><g stroke="#fff" stroke-width=".7" opacity=".45"><line x1="11" y1="2.5" x2="15.3" y2="13.7"/><line x1="11" y1="2.5" x2="3" y2="12.5"/><line x1="11" y1="19.5" x2="19" y2="9.5"/><line x1="11" y1="19.5" x2="6.7" y2="8.3"/><line x1="15.3" y1="13.7" x2="3" y2="12.5"/><line x1="6.7" y1="8.3" x2="19" y2="9.5"/></g><g fill="#fff"><circle cx="11" cy="2.5" r="1.1"/><circle cx="11" cy="19.5" r="1.1"/><circle cx="19" cy="9.5" r=".9"/><circle cx="3" cy="12.5" r=".9"/><circle cx="15.3" cy="13.7" r=".9"/><circle cx="6.7" cy="8.3" r=".9"/></g></svg>
     Axiform
   </a>
-  <a class="back" href="/">← Back</a>
+  <nav class="nav" aria-label="Primary">
+    <a href="/#prepare">Prepare</a><a href="/#continue">Continue</a><a href="/#recover">Recover</a><a href="/#control">Control</a>
+  </nav>
+  <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </header>
+<nav class="drawer" id="drawer" aria-label="Mobile menu">
+  <a href="/#prepare">Prepare</a><a href="/#continue">Continue</a><a href="/#recover">Recover</a><a href="/#control">Control</a><a href="/#status">Status</a>
+</nav>
 
-<main class="content">
+<main id="main" class="content">
   <h1>Security</h1>
   <p class="date">Effective: December 15, 2026</p>
 
@@ -103,7 +142,39 @@
 
 <footer>
   <span>Axiform © 2026</span>
-  <nav aria-label="Footer"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/security-disclosure.html">Security</a></nav>
+  <nav aria-label="Footer"><a href="https://axiform.dev/docs/">Docs</a><a href="https://axiform.dev/research/">Research</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/security-disclosure.html">Security</a></nav>
 </footer>
+
+<script>
+(() => {
+  const header = document.getElementById('header');
+  const bar = document.getElementById('progress');
+  const btn = document.getElementById('menu-btn');
+  const drawer = document.getElementById('drawer');
+
+  const setMenu = open => {
+    document.body.classList.toggle('menu-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  btn.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+  drawer.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+  let lastY = scrollY, ticking = false;
+  const frame = () => {
+    const y = scrollY, h = innerHeight;
+    const max = document.documentElement.scrollHeight - h;
+    bar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+    header.classList.toggle('solid', y > 40);
+    if (!document.body.classList.contains('menu-open')) header.classList.toggle('hide', y > lastY && y > h * .6);
+    lastY = y;
+    ticking = false;
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+  addEventListener('resize', frame);
+  frame();
+})();
+</script>
 </body>
 </html>
