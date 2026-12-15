@@ -34,3 +34,19 @@ PYTHONPATH=python python3 -m axiform_continuity_store --db PATH review
 ```
 
 The first command scripts a synthetic ticket read and a refund whose response is deliberately lost, then records an incident and handoff. The second command displays persisted task, step, incident, and handoff state in a read-only terminal view. It does not authenticate an operator or issue approvals, and cannot verify or correct the simulated refund after the fixture exits. Fixture state is in memory and does not survive the command, while SQLite records do. The workflow is separate from the oversight broker: no agent isolation or policy-enforcement claim is made. The database refuses new steps for queued handoffs; there is no authenticated recovery or resume mechanism yet.
+
+## Graphical review prototype
+
+To open a read-only view of an existing database on a computer with a working Python Tk installation and graphical session:
+
+```sh
+PYTHONPATH=python python3 -m axiform_continuity_store.gui PATH
+```
+
+The window shows the same synthetic review information and provides refresh. It does not create or modify the database, approve actions, authenticate operators, connect to a service, or collect data. The data-reading functions were tested; graphical launch was not verified in the current environment because initializing a Tk window terminated the process. It is not a packaged desktop application.
+
+## Decision and integration groundwork
+
+`operator.py` is an in-memory decision experiment using the existing action-bound approval primitive. It binds a proposed decision to a snapshot, defaults to denying authentication unless a host supplies a verifier, expires tokens, and invalidates them across process instances. It has no built-in human verifier, graphical approval flow, provider evidence, transactional check-and-execute or action dispatcher. A successful test is not authority to perform a real action.
+
+`receipts.py` compares candidate receipt fields to an expected synthetic operation. Missing information remains unknown and differing identity or operation fields are conflicts. Even an exact match requires independent provider authentication and verification; the matching code does not contact a provider, verify its identity or change the journal. The in-memory test verifier and candidate matching are not production security controls.

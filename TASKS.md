@@ -53,3 +53,13 @@ CONT-05 handoff: durable-state prototype implemented for isolated review. Outsta
 | CONT-09 | Interface reviewer | Review complete | Read-only design review; no edits. |
 
 CONT-07 / CONT-08 handoff: synthetic workflow, durable action journal, queued handoff guard and read-only terminal review are ready for review. The synthetic services are ephemeral, and the terminal view cannot approve or authenticate users. Next: independent review of transactional boundaries; specify durable provider adapters, verified receipts, authenticated operator decisions and a graphical interface before real deployments.
+
+## Operator interface and integration groundwork — December 15, 2026
+
+| ID | Owner | State | Scope and checks |
+| --- | --- | --- | --- |
+| CONT-10 | GUI agent | Review | Isolated `/tmp/axiform-gui-next`, based on `d3e7524`, Tkinter synthetic read-only review and tests; HQ integrates. |
+| CONT-11 | HQ / current Codex session | Review | `/tmp/axiform-continuity-demo`, branch `codex/continuity-operator-ui`, base `d3e7524`; integration, offline receipt validation groundwork and tests. No real integration, network, production approval, or real data. |
+| CONT-12 | Auth and adapter reviewers | Review complete | Read-only review of trust and external-effect boundaries. |
+
+CONT-10 / CONT-11 handoff: read-only Tk review, fail-closed in-memory decision experiment, and offline receipt comparison implemented for review. Tk data access tests pass, but initializing a Tk window exited 134 in this environment; launch and visual review remain unverified. No real authenticator, action execution, provider verification, or integration was added. Next: select a provider sandbox; define and independently review authenticated host identity, protected keys, durable operation fingerprints and verified provider receipts before implementing real-side effects.
