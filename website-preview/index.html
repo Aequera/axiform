@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f3efe7">
+<meta name="description" content="Axiform Control explores independent policy enforcement and human review for AI agent actions.">
+<title>Axiform — Security for AI agent actions</title>
+<style>
+  :root{color-scheme:light;--paper:#f3efe7;--ink:#20211e;--muted:#555750;--rule:#c5c1b5;--amber:#a33f18;--white:#fffdf7;--panel:#222420;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--sans:Arial,Helvetica,sans-serif}
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 var(--sans)}
+  a{color:inherit;text-underline-offset:.26em}
+  a:hover{color:var(--amber)}
+  button{font:inherit}
+  :focus-visible{outline:2px solid var(--amber);outline-offset:5px}
+  .wrap{width:min(100% - 5rem,83rem);margin-inline:auto}
+  .skip{position:absolute;top:-5rem;left:1rem;z-index:3;padding:.65rem;background:var(--white)}
+  .skip:focus{top:1rem}
+  .header .wrap,.footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem 2rem;flex-wrap:wrap;padding-block:1.25rem;border-bottom:1px solid var(--rule)}
+  .brand{display:inline-flex;align-items:center;gap:.62rem;font-size:1.42rem;font-weight:800;letter-spacing:-.07em;text-decoration:none}
+  .mark{width:1.15rem;height:1.15rem;background:var(--ink);position:relative}
+  .mark::after{content:"";position:absolute;inset:4px 4px 4px auto;width:2px;background:#ed8b57}
+  .nav,.footer nav{display:flex;gap:.55rem clamp(.85rem,2.2vw,1.8rem);flex-wrap:wrap}
+  .nav a,.footer a{font-size:.91rem}
+  .workbench{display:grid;grid-template-columns:minmax(0,.98fr) minmax(0,1.02fr);grid-template-areas:'intro visual' 'lab visual';gap:0 clamp(2rem,5vw,5.5rem);align-items:start}
+  .hero{grid-area:intro;padding-block:clamp(3.6rem,8vw,8rem)}
+  .visual{grid-area:visual;position:sticky;top:2rem;padding-block:clamp(3.6rem,8vw,8rem) 2rem}
+  h1,h2,h3,p{margin:0}
+  h1,h2{font-weight:680;letter-spacing:-.075em;line-height:.99}
+  h1{font-size:clamp(3.05rem,6.45vw,7.1rem);max-width:12ch}
+  h2{font-size:clamp(2.3rem,4.8vw,4.5rem)}
+  h1 em{color:var(--amber);font-style:normal}
+  .hero-copy>p{color:var(--muted);max-width:39ch;margin:1.45rem 0 1.75rem;font-size:clamp(1.05rem,1.6vw,1.23rem)}
+  .actions,.request-options,.review-actions{display:flex;flex-wrap:wrap;gap:.55rem}
+  .button{display:inline-flex;align-items:center;min-height:46px;border:1px solid var(--ink);background:var(--ink);color:var(--white);padding:.6rem .95rem;text-decoration:none;font-weight:700}
+  .button:hover{color:white;background:var(--amber);border-color:var(--amber)}
+  .secondary{background:transparent;color:var(--ink);border-color:#7d7d72}
+  .secondary:hover,.secondary[aria-pressed=true]{background:#ede0d2;color:#763619;border-color:#8c451e}
+  .instrument{position:relative;aspect-ratio:1.22;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(1.1rem,3vw,2.2rem);min-width:0;background:radial-gradient(ellipse at 65% 10%,#34372d,var(--panel) 70%);color:#fff8eb;overflow:hidden}
+  .instrument::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 31px,#ffffff0a 31px 32px),repeating-linear-gradient(0deg,transparent 0 31px,#ffffff0a 31px 32px);pointer-events:none;mask-image:linear-gradient(black,transparent)}
+  .instrument-top,.instrument-result{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.45rem .75rem}
+  .instrument-top{font:500 .75rem/1.35 var(--mono);border-bottom:1px solid #ffffff32;padding-bottom:.9rem}
+  .instrument-top span:last-child{color:#f2c4aa}
+  .rail{position:relative;align-self:center;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-block:clamp(2.5rem,8vw,5rem)}
+  .rail::before{content:"";position:absolute;inset:50% 12.5% auto;height:1px;background:#9d9c85}
+  .station{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;min-width:0;font:500 .75rem/1.2 var(--mono);color:#e9e4d4}
+  .station span{position:absolute;top:100%;margin-top:.7rem;text-align:center}
+  .station i{width:clamp(1.9rem,5.3vw,3.65rem);aspect-ratio:1;display:block;border:1px solid #a2a494;background:#282b25;display:grid;place-items:center;font-style:normal}
+  .station i::after{content:"";display:block;width:38%;aspect-ratio:1;border:1px solid #d2ccba}
+  .station:nth-child(2) i::after{width:29%;transform:rotate(45deg)}
+  .station:nth-child(3) i::after{width:36%;border-radius:50%}
+  .instrument[data-state=deny] .station:nth-child(2) i,.instrument[data-state=review] .station:nth-child(3) i{border-color:#ef985f}
+  .packet{position:absolute;z-index:1;top:50%;left:var(--position,62.5%);width:.56rem;height:.56rem;border-radius:50%;transform:translate(-50%,-50%);background:#ffbd8e;box-shadow:0 0 0 4px #e896552c,0 0 1rem #f88228;transition:left 560ms cubic-bezier(.16,.72,.28,1)}
+  .instrument[data-restarting] .packet{transition:none}
+  .instrument[data-state=allow] .packet{background:#f5ead5;box-shadow:0 0 0 4px #fff5e12a}
+  .instrument-result{font:500 .79rem/1.4 var(--mono);border-top:1px solid #ffffff32;padding-top:.85rem}
+  .instrument-result span:last-child{color:#f7bf9e}
+  .lab{grid-area:lab;border-top:1px solid var(--rule);padding-block:clamp(2.7rem,6vw,5rem)}
+  .lab-grid{display:grid;gap:1.75rem}
+  .lab h2{max-width:13ch}
+  .lab-copy p,.scope p{color:var(--muted);max-width:48ch;margin-top:1rem}
+  .controls h3{font:650 .85rem/1.3 var(--mono);margin-bottom:.75rem}
+  .summary{min-height:3.2rem;margin:1.2rem 0;color:var(--ink);font-weight:650}
+  .record{padding:1rem;border:1px solid var(--rule);background:#f9f5ed}
+  .record dt{font:600 .75rem/1.25 var(--mono);color:var(--muted)}
+  .record dd{margin:.4rem 0 0;font-size:.95rem}
+  .scope{display:grid;grid-template-columns:1fr 1fr;gap:2rem 4rem;padding-block:clamp(2.5rem,6vw,5rem);border-top:1px solid var(--rule)}
+  .scope h2{font-size:clamp(1.65rem,3.6vw,3rem)}
+  .scope a{display:inline-flex;margin-top:1rem;font-weight:700}
+  .footer .wrap{border-bottom:0;border-top:1px solid var(--rule)}
+  @media(max-width:52rem){.wrap{width:calc(100% - 2.5rem)}.workbench,.scope{grid-template-columns:1fr}.workbench{grid-template-areas:'intro' 'visual' 'lab';gap:0}.hero{padding-block:2.8rem}.visual{position:static;padding:0 0 2rem}.instrument{aspect-ratio:auto;min-height:250px}.station span{margin-top:.55rem}}
+  @media(prefers-reduced-motion:reduce){.packet{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header"><div class="wrap">
+  <a class="brand" href="#main"><span class="mark" aria-hidden="true"></span>Axiform</a>
+  <nav class="nav" aria-label="Main"><a href="#simulation">Walkthrough</a><a href="#products">Products</a><a href="https://axiform.dev/research/">Research</a></nav>
+</div></header>
+<main id="main">
+  <div class="workbench wrap">
+  <section class="hero" aria-labelledby="title">
+    <div class="hero-copy">
+      <h1 id="title">Keep agent actions <em>under control.</em></h1>
+      <p>Axiform Control is a prototype for checking AI agent actions against policy, stopping requests that need approval, and recording what happened.</p>
+      <div class="actions"><a class="button" href="#simulation">Try a sample request</a><a class="button secondary" href="https://axiform.dev/control/">Explore Axiform Control</a></div>
+    </div>
+  </section>
+  <div class="visual">
+    <div class="instrument" id="instrument" data-state="review" aria-hidden="true">
+      <div class="instrument-top"><span>Action trace</span><span>Simulated request</span></div>
+      <div class="rail">
+        <div class="station"><i>01</i><span>Agent</span></div>
+        <div class="station"><i>02</i><span>Policy</span></div>
+        <div class="station"><i>03</i><span>Review</span></div>
+        <div class="station"><i>04</i><span>Result</span></div>
+        <div class="packet"></div>
+      </div>
+      <div class="instrument-result"><span id="trace-request">Export a report</span><span id="trace-state">Waiting for review</span></div>
+    </div>
+  </div>
+  <section class="lab" id="simulation" aria-labelledby="lab-title"><div class="lab-grid">
+    <div class="lab-copy">
+      <h2 id="lab-title">Inspect the decision.</h2>
+      <p>Send a sample request through an illustrative policy. A read can run automatically, an export requires approval, and deleting a project is blocked.</p>
+    </div>
+    <div class="controls">
+      <h3 id="request-title">Agent request</h3>
+      <div class="request-options" id="requests" role="group" aria-labelledby="request-title" hidden>
+        <button class="button secondary" type="button" data-action="read" aria-pressed="false">Read a file</button>
+        <button class="button secondary" type="button" data-action="export" aria-pressed="true">Export a report</button>
+        <button class="button secondary" type="button" data-action="delete" aria-pressed="false">Delete a project</button>
+      </div>
+      <p class="summary" id="summary" aria-live="polite">The sample export is waiting for a human decision.</p>
+      <div class="review-actions" id="review" role="group" aria-label="Reviewer decision" hidden>
+        <button class="button" type="button" data-review="approve" aria-pressed="false">Approve export</button>
+        <button class="button secondary" type="button" data-review="deny" aria-pressed="false">Deny export</button>
+      </div>
+      <dl class="record"><dt>Illustrative decision record</dt><dd id="record">Export report · Approval required · No export performed</dd></dl>
+    </div>
+  </div></section>
+  </div>
+  <section class="scope wrap" id="products" aria-label="Axiform products">
+    <article><h2>Axiform Control</h2><p>Independent policy checks, human review, and decision records for supported agent actions. The core is planned for a free, open-source release.</p><a href="https://axiform.dev/control/">Read about Control</a></article>
+    <article><h2>Axiform Studio</h2><p>A local-first desktop workspace in development. The current foundation registers projects locally.</p><a href="https://axiform.dev/transparency/">See the project status</a></article>
+  </section>
+</main>
+<footer class="footer"><div class="wrap"><a class="brand" href="#main">Axiform</a><nav aria-label="Footer"><a href="https://axiform.dev/docs/">Docs</a><a href="https://axiform.dev/governance/">Governance</a></nav></div></footer>
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const instrument = byId('instrument');
+  const requests = byId('requests');
+  const review = byId('review');
+  const outcomes = {
+    read: {name:'Read a file', state:'allow', phase:'Allowed by policy', stop:'87.5%', summary:'The sample read is allowed inside the approved workspace.', record:'Read file · Allowed by policy · Read permitted'},
+    export: {name:'Export a report', state:'review', phase:'Waiting for review', stop:'62.5%', summary:'The sample export is waiting for a human decision.', record:'Export report · Approval required · No export performed'},
+    delete: {name:'Delete a project', state:'deny', phase:'Blocked by policy', stop:'37.5%', summary:'The policy blocks the sample deletion before the tool runs.', record:'Delete project · Denied by policy · No deletion performed'}
+  };
+  let selected = 'export';
+  let decision = '';
+  let animationFrame = 0;
+
+  function show() {
+    const outcome = outcomes[selected];
+    const allowed = decision === 'approve';
+    const status = !decision ? outcome.phase : allowed ? 'Approved by reviewer' : 'Denied by reviewer';
+    instrument.dataset.state = !decision ? outcome.state : allowed ? 'allow' : 'deny';
+    byId('trace-request').textContent = outcome.name;
+    byId('trace-state').textContent = status;
+    byId('summary').textContent = !decision ? outcome.summary : allowed
+      ? 'You approved the sample export. The broker can permit it.'
+      : 'You denied the sample export. The broker blocks it.';
+    byId('record').textContent = !decision ? outcome.record : allowed
+      ? 'Export report · Approved by reviewer · Export permitted'
+      : 'Export report · Denied by reviewer · No export performed';
+    review.hidden = selected !== 'export';
+    requests.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.action === selected)));
+    review.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.review === decision)));
+    instrument.style.setProperty('--position', allowed ? '87.5%' : outcome.stop);
+  }
+
+  function replay() {
+    cancelAnimationFrame(animationFrame);
+    instrument.setAttribute('data-restarting', '');
+    instrument.style.setProperty('--position', '12.5%');
+    animationFrame = requestAnimationFrame(() => {
+      animationFrame = requestAnimationFrame(() => {
+        instrument.removeAttribute('data-restarting');
+        show();
+      });
+    });
+  }
+  requests.addEventListener('click', event => {
+    const button = event.target.closest('button[data-action]');
+    if (!button) return;
+    selected = button.dataset.action;
+    decision = '';
+    show();
+    replay();
+  });
+  review.addEventListener('click', event => {
+    const button = event.target.closest('button[data-review]');
+    if (!button || selected !== 'export') return;
+    cancelAnimationFrame(animationFrame);
+    instrument.removeAttribute('data-restarting');
+    decision = button.dataset.review;
+    show();
+  });
+  requests.hidden = false;
+  show();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "companyName": "Axiform",
+  "applicationName": "Axiform Studio",
+  "domain": "axiform.dev",
+  "tagline": "Build with AI. Ship with confidence.",
+  "bundleIdentifier": "dev.axiform.studio",
+  "databaseFileName": "axiform-studio.sqlite3"
+}

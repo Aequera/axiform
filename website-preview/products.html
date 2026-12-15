@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Products · Axiform</title>
+  <style>
+    :root { color-scheme: light; --paper: #f5f3ed; --ink: #17221e; --muted: #4e5e56; --line: #bdc7bc; --accent: #245744; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 system-ui, sans-serif; }
+    a { color: var(--accent); text-underline-offset: .22em; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .wrap { width: min(100% - 3rem, 68rem); margin-inline: auto; }
+    .skip { position: absolute; left: 1rem; top: -5rem; }
+    .skip:focus { top: 1rem; background: white; padding: .5rem; }
+    header, footer { border-block-end: 1px solid var(--line); }
+    nav, footer .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem 2rem; padding-block: 1.15rem; }
+    nav div { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+    .brand { color: var(--ink); font-weight: 720; text-decoration: none; letter-spacing: .08em; }
+    .hero { padding-block: clamp(3rem, 8vw, 7rem); border-bottom: 1px solid var(--line); }
+    h1, h2 { font-family: Georgia, serif; font-weight: 400; margin: 0; }
+    h1 { max-width: 13ch; font-size: clamp(3rem, 8vw, 6.45rem); line-height: .97; letter-spacing: -.055em; }
+    h2 { font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.02; letter-spacing: -.04em; }
+    .hero p { max-width: 52ch; color: var(--muted); font-size: 1.15rem; margin: 1.5rem 0 0; }
+    .products { display: grid; grid-template-columns: 1fr 1fr; }
+    article { padding: 2.5rem 2rem 3rem 0; }
+    article + article { border-inline-start: 1px solid var(--line); padding-inline: 2rem 0; }
+    .availability { margin: 0 0 1rem; font-weight: 650; color: var(--accent); }
+    h3 { font-size: 1rem; margin: 1.4rem 0 .15rem; }
+    p { max-width: 62ch; }
+    article h3 + p { margin-top: 0; color: var(--muted); }
+    details { border-top: 1px solid var(--line); margin-top: 1.5rem; padding-block: .85rem; }
+    summary { font-weight: 650; cursor: pointer; }
+    dl { margin: .8rem 0 0; }
+    dt { font-weight: 650; margin-top: .65rem; }
+    dd { margin: 0; color: var(--muted); }
+    footer { border-block-start: 1px solid var(--line); border-block-end: 0; color: var(--muted); }
+    @media (max-width: 42rem) {
+      .wrap { width: min(100% - 2rem, 68rem); }
+      .products { grid-template-columns: 1fr; }
+      article, article + article { padding-inline: 0; border-inline-start: 0; }
+      article + article { border-top: 1px solid var(--line); }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="./index.html" aria-label="Axiform home">AXIFORM</a>
+      <div>
+        <a href="#main" aria-current="page">Products</a>
+        <a href="https://axiform.dev/research/">Research</a>
+        <a href="https://axiform.dev/docs/">Documentation</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <h1 id="title">Keep people in control of AI.</h1>
+      <p>Axiform builds independent oversight for autonomous agents and local-first security tools for the people who build with AI.</p>
+    </section>
+    <section class="products" aria-label="Axiform products">
+      <article aria-labelledby="control">
+        <p class="availability">Planned free, open-source release</p>
+        <h2 id="control">Axiform Control</h2>
+        <p>An independent oversight engine that applies human-defined permissions outside the AI model and its provider.</p>
+        <h3>Current prototype</h3>
+        <p>For actions routed through its broker, the Python prototype can deny requests, require human approval, record what happened, and stop managed work. Its protections depend on the integration and execution environment.</p>
+        <a href="https://axiform.dev/control/">Explore Control</a>
+      </article>
+      <article aria-labelledby="security">
+        <p class="availability">Paid desktop app in development</p>
+        <h2 id="security">Axiform Security</h2>
+        <p>A downloadable, local-first workspace for developers who build and ship software with AI.</p>
+        <h3>Current foundation</h3>
+        <p>The desktop foundation registers folders selected by the user and stores project metadata locally. Pricing and release availability will be announced when confirmed.</p>
+        <details>
+          <summary>Explore the five planned modules</summary>
+          <dl>
+            <dt>Code Inspector</dt><dd>Review source and dependencies for security findings.</dd>
+            <dt>Security Center</dt><dd>Inventory supported tools and surface configuration risks.</dd>
+            <dt>Control Center</dt><dd>Review and manage actions from supported agents.</dd>
+            <dt>Privacy Firewall</dt><dd>Detect and handle sensitive data at supported integration points.</dd>
+            <dt>Testing Studio</dt><dd>Run and compare reproducible AI evaluations.</dd>
+          </dl>
+        </details>
+      </article>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap"><span>Axiform</span><a href="https://axiform.dev/transparency/">Project status and transparency</a></div>
+  </footer>
+</body>
+</html>
