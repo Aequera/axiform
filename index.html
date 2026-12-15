@@ -60,7 +60,10 @@
   .orb{position:absolute;border-radius:50%;filter:blur(80px);will-change:transform;mix-blend-mode:screen}
 
   /* hero orbs */
-  .hero-bg{background:radial-gradient(ellipse 120% 80% at 60% 50%,#0a0e1a,#000)}
+  .hero-bg{background:#080b0d url("media/continuity-hero.png") center/cover no-repeat; animation:hero-drift 28s ease-in-out infinite alternate}
+  .hero-bg .orb,.hero-bg .hero-mark{display:none}
+  @keyframes hero-drift{from{transform:scale(1.01)}to{transform:scale(1.09) translate3d(-1%,0,0)}}
+  @media(prefers-reduced-motion:reduce){.hero-bg{animation:none}}
   .hero-bg .orb-1{width:55vw;height:55vw;top:-10%;right:-8%;background:radial-gradient(circle,rgba(60,80,160,.35),transparent 70%);animation:float1 20s ease-in-out infinite alternate}
   .hero-bg .orb-2{width:40vw;height:40vw;bottom:5%;left:10%;background:radial-gradient(circle,rgba(40,60,120,.25),transparent 70%);animation:float2 24s ease-in-out infinite alternate}
   .hero-bg .orb-3{width:30vw;height:30vw;top:30%;left:35%;background:radial-gradient(circle,rgba(100,120,200,.15),transparent 70%);animation:float3 18s ease-in-out infinite alternate}
