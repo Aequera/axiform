@@ -20,3 +20,5 @@ The broker mediates only the actions routed through it. This demo is not OS-leve
 ## Example run
 
 For the included synthetic scenario, the report records 5 done, 3 not started, 3 half-done and 1 conflict before review. After the scripted operator decisions it reports 12 done and one simulated refund; repeating the completed recovery does not issue another refund. A separate simulated lost-response case and a flagged compromise case are held for review.
+
+For a simulated conflict, the scripted operator supplies the ticket snapshot they reviewed. Recovery checks it against the current ticket, and the simulated helpdesk checks the version again during the write. The approval remains a scripted demonstration, not a real authenticated human decision. These checks do not establish atomicity across external payment and helpdesk systems.

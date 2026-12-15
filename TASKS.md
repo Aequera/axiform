@@ -32,3 +32,5 @@ Before editing, record session owner, workstream, task ID, branch/worktree, base
 Acceptance: synthetic demo, uncertain outcomes never automatically retried, human-approved recovery, idempotency, conflict and suspicious cases, actual Python test and demo results, explicit limitations.
 
 Handoff: CONT-01 through CONT-04 integrated in the demo branch on December 15, 2026. Checks: continuity and oversight 29 passed / 1 Linux-only skipped; separate engine 5 passed; normal and optimized demo runs passed. Next: independent review of recovery semantics and security assumptions, then decide whether to pursue an actual integration. The prior prototype and other sessions' working files remain untouched.
+
+Continuity review follow-up: simulated conflict approvals now bind to a reviewed ticket snapshot; recovery refuses a changed snapshot. A regression test verifies a mistakenly permissive recovery policy cannot execute the write, and another covers brokered compensation approval and auditing. Remaining: durable state, real identity, external service consistency and independent audit checkpoints.

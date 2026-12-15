@@ -45,7 +45,8 @@ def run_demo():
         _require(demo.recover('T07', approve=True) == 'manual review', 'conflict not held')
         for number in range(6, 13):
             task = f'T{number:02}'
-            _require(demo.recover(task, approve=True, conflict_choice=(task == 'T07')) == 'applied', 'approved recovery failed')
+            reviewed_ticket = demo.read(task) if task == 'T07' else None
+            _require(demo.recover(task, approve=True, conflict_choice=(task == 'T07'), reviewed_ticket=reviewed_ticket) == 'applied', 'approved recovery failed')
         repeated = demo.recover('T06', approve=True)
         after = demo.classifications()
 

@@ -56,7 +56,13 @@ class ContinuityDemo:
         self.ledger.record('intent', task_id, tool=tool, arguments=args)
         if recovery:
             action = Action(tool, args)
+            # request() executes ALLOW rules immediately, so inspect the policy
+            # before calling it. Recovery writes must always require review.
+            if broker._policy.evaluate(action) is not Decision.REVIEW:
+                self.ledger.record('blocked', task_id, tool=tool, reason='recovery_requires_review')
+                return 'blocked', None
             if broker.request(tool, args).status != 'review':
+                self.ledger.record('blocked', task_id, tool=tool, reason='recovery_requires_review')
                 return 'blocked', None
             token = self.approvals.issue(action, 'demo-operator', 'simulated', session_id=broker.session_id, policy_version=broker.policy_version)
             self.ledger.record('reconcile_decision', task_id, tool=tool, decision='approved', operator='demo-operator')
@@ -134,7 +140,7 @@ class ContinuityDemo:
             results[task_id] = classify(task, ticket, refund)
         return results
 
-    def recover(self, task_id, *, approve=False, conflict_choice=False):
+    def recover(self, task_id, *, approve=False, conflict_choice=False, reviewed_ticket=None):
         task = self.tasks[task_id]
         state = self.classifications()[task_id]
         if state == 'done':
@@ -148,6 +154,15 @@ class ContinuityDemo:
             if (status != 'allowed' or receipt is None or receipt.get('status') != 'issued'
                     or receipt.get('ticket_id') != task_id or receipt.get('amount') != task['refund_amount']):
                 return 'manual review'
-        version = self.read(task_id)['version'] if state == 'conflict' else task['expected_version']
+        if state == 'conflict':
+            # The simulated operator must approve the specific ticket snapshot.
+            # The adapter checks its version again atomically at close time.
+            current = self.read(task_id)
+            if reviewed_ticket is None or reviewed_ticket != current:
+                self.ledger.record('review_required', task_id, reason='ticket_snapshot_changed_or_missing')
+                return 'manual review'
+            version = reviewed_ticket['version']
+        else:
+            version = task['expected_version']
         status, _ = self.close(task_id, recovery=True, approve=True, version=version)
         return 'applied' if status == 'allowed' else 'manual review'

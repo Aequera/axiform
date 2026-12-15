@@ -18,6 +18,7 @@ from axiform_continuity.services import (
     UnknownOutcome,
 )
 from axiform_oversight import AuditIntegrityError
+from axiform_oversight.policy import Decision, Policy, PolicyRule
 
 
 class LedgerTests(unittest.TestCase):
@@ -157,6 +158,27 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(demo.recover("T-6", approve=True), "manual review")
         self.assertEqual(demo.helpdesk.read("T-6")["status"], "open")
 
+    def test_recovery_never_executes_a_policy_allow_without_review(self):
+        demo = self.demo
+        demo.add_task('T-7')
+        demo._brokers['recovery']._policy = Policy((PolicyRule('close_ticket', Decision.ALLOW),))
+        status, _ = demo.close('T-7', recovery=True, approve=True)
+        self.assertEqual(status, 'blocked')
+        self.assertEqual(demo.helpdesk.read('T-7')['status'], 'open')
+        self.assertEqual(demo.ledger.events('T-7')[-1]['kind'], 'blocked')
+
+    def test_compensation_requires_simulated_approval_and_is_audited(self):
+        demo = self.demo
+        demo.add_task('T-9', 'refund')
+        demo.refund('T-9', 500)
+        args = {'key': step_key('T-9', 1), 'reversal_key': step_key('T-9', 3)}
+        self.assertEqual(demo.action('T-9', 'reverse_refund', args, recovery=True)[0], 'review')
+        self.assertEqual(demo.payments.lookup(args['key'])['status'], 'issued')
+        self.assertEqual(demo.action('T-9', 'reverse_refund', args, recovery=True, approve=True)[0], 'allowed')
+        self.assertEqual(demo.payments.lookup(args['key'])['status'], 'reversed')
+        events = demo.ledger.events('T-9')
+        self.assertTrue(any(e['kind'] == 'reconcile_decision' and e['tool'] == 'reverse_refund' for e in events))
+
     def test_interruption_between_steps_recovers_only_the_missing_closure(self):
         demo = self.demo
         demo.add_task("T-6", "refund")
@@ -211,7 +233,12 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(demo.recover("T-7", approve=True), "manual review")
         self.assertEqual(demo.recover("T-7", conflict_choice=True), "approval required")
         self.assertEqual(demo.helpdesk.read("T-7")["notes"], ["Independent note"])
-        self.assertEqual(demo.recover("T-7", approve=True, conflict_choice=True), "applied")
+        reviewed = demo.read('T-7')
+        demo.helpdesk.edit('T-7', 'Later independent edit')
+        self.assertEqual(demo.recover('T-7', approve=True, conflict_choice=True, reviewed_ticket=reviewed), 'manual review')
+        self.assertEqual(demo.helpdesk.read('T-7')['status'], 'open')
+        reviewed = demo.read('T-7')
+        self.assertEqual(demo.recover("T-7", approve=True, conflict_choice=True, reviewed_ticket=reviewed), "applied")
         ticket = demo.helpdesk.read("T-7")
         self.assertEqual(ticket["status"], "closed")
         self.assertIn("Independent note", ticket["notes"])
