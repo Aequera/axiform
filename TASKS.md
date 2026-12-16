@@ -63,3 +63,12 @@ CONT-07 / CONT-08 handoff: synthetic workflow, durable action journal, queued ha
 | CONT-12 | Auth and adapter reviewers | Review complete | Read-only review of trust and external-effect boundaries. |
 
 CONT-10 / CONT-11 handoff: read-only Tk review, fail-closed in-memory decision experiment, and offline receipt comparison implemented for review. Tk data access tests pass, but initializing a Tk window exited 134 in this environment; launch and visual review remain unverified. No real authenticator, action execution, provider verification, or integration was added. Next: select a provider sandbox; define and independently review authenticated host identity, protected keys, durable operation fingerprints and verified provider receipts before implementing real-side effects.
+
+## Provider integration groundwork — December 15, 2026
+
+| ID | Owner | State | Scope and checks |
+| --- | --- | --- | --- |
+| CONT-13 | Operation bindings agent | Review | Isolated `/tmp/axiform-operation-next`, based on `cd749e6`; durable key and operation fingerprint binding, ordered migration and tests; no network or real data. |
+| CONT-14 | HQ / current Codex session | Review | `/tmp/axiform-continuity-demo`, branch `codex/continuity-stripe-groundwork`, based on `cd749e6`; provider-specific read-only design, safe testable adapter groundwork, documentation and integration. No credentials or live calls. |
+
+CONT-13 / CONT-14 handoff: Stripe selected as the proposed first test sandbox. An offline fake-response reader and optional operation reservations are available for review. No actual Stripe connection or test was made. Next: independently review payload binding and secure credential architecture, authenticate and scope a sandbox-only read transport, and conduct a synthetic sandbox test with authorized account access. Do not assume idempotency keys are permanent or auto-retry ambiguous effects.

@@ -15,6 +15,8 @@ MIGRATIONS = ((1, (
     'CREATE TABLE incidents (id TEXT PRIMARY KEY, dependency TEXT NOT NULL, state TEXT NOT NULL CHECK(state IN (\'active\',\'ended\')))',
     'CREATE TABLE handoffs (task_id TEXT PRIMARY KEY REFERENCES tasks(id), incident_id TEXT NOT NULL REFERENCES incidents(id), state TEXT NOT NULL CHECK(state IN (\'queued\',\'resolved\')))',
     'CREATE TABLE events (sequence INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL, task_id TEXT REFERENCES tasks(id), incident_id TEXT REFERENCES incidents(id), step_name TEXT, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)',
+)), (2, (
+    'CREATE TABLE operation_bindings (operation_key TEXT PRIMARY KEY, task_id TEXT NOT NULL, step_name TEXT NOT NULL, provider TEXT NOT NULL, account TEXT NOT NULL, fingerprint TEXT NOT NULL, FOREIGN KEY(task_id, step_name) REFERENCES steps(task_id, name), UNIQUE(task_id, step_name))',
 )),)
 
 
@@ -119,6 +121,12 @@ class Store:
         def begin():
             if self.db.execute("SELECT 1 FROM handoffs WHERE task_id=? AND state='queued'", (task_id,)).fetchone():
                 raise ValueError('task is handed off; no new action may be dispatched')
+            reservation = self.db.execute('SELECT operation_key FROM operation_bindings WHERE task_id=? AND step_name=?', (task_id, step_name)).fetchone()
+            if reservation is not None and reservation['operation_key'] != key:
+                raise ValueError('operation key does not match the reserved step')
+            owner = self.db.execute('SELECT task_id,step_name FROM operation_bindings WHERE operation_key=?', (key,)).fetchone()
+            if owner is not None and (owner['task_id'], owner['step_name']) != (task_id, step_name):
+                raise ValueError('operation key belongs to a different reserved step')
             row = self.db.execute('SELECT position,status,operation_key FROM steps WHERE task_id=? AND name=?', (task_id, step_name)).fetchone()
             if row is None:
                 raise ValueError('unknown task or step')

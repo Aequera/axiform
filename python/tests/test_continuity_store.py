@@ -97,7 +97,7 @@ class StoreTests(unittest.TestCase):
 
     def test_migration_reopen_and_tampered_checksum_fail_closed(self):
         with Store(self.path) as s:
-            self.assertEqual(s.db.execute('SELECT count(*) FROM schema_migrations').fetchone()[0], 1)
+            self.assertEqual(s.db.execute('SELECT count(*) FROM schema_migrations').fetchone()[0], 2)
         with Store(self.path) as s:
             s.db.execute("UPDATE schema_migrations SET checksum='changed' WHERE version=1")
         with self.assertRaisesRegex(RuntimeError, 'checksum'):
