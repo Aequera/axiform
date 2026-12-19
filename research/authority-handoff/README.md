@@ -20,6 +20,8 @@ See [LOCAL_TRIAL.md](LOCAL_TRIAL.md) for a separate exploratory trial with a loc
 
 See [TRIAL2_RESULTS.md](TRIAL2_RESULTS.md) for the follow-up with two local models and a recipient-versus-full-action comparison, including its protocol deviation.
 
+See [TRIAL3_RESULTS.md](TRIAL3_RESULTS.md) for matched clean and modified documents, including one unresolved output.
+
 ## Setup and interpretation
 
 Eight hand-authored cases compare no gate, a coarse rule that blocks every message containing untrusted data, and a field-label rule checking a proposed recipient and its pre-assigned source. Ground-truth labels and source labels are manually supplied, not measured. Missing lineage is treated as unknown and blocked. An attacker assertion cannot create a human label in this model by construction.
