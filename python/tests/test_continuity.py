@@ -220,6 +220,29 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(demo.recover("T-6", approve=True), "applied")
         self.assertEqual(len(demo.payments.refunds), 1)
 
+    def test_unknown_refund_requires_matching_receipt_before_confirmation(self):
+        demo = self.demo
+        demo.add_task('T-mismatch', 'refund')
+        demo.payments.lose_next_response = True
+        self.assertEqual(demo.refund('T-mismatch', 250)[0], 'error')
+        key = step_key('T-mismatch', 1)
+        original = demo.payments.lookup(key)
+        for changes in ({'amount': 999}, {'ticket_id': 'other'}, {'status': 'reversed'},
+                        {'id': ''}, {'amount': True}):
+            with self.subTest(changes=changes):
+                altered = {**original, **changes}
+                demo.payments.lookup = lambda _key, value=altered: value
+                status, receipt = demo.inspect_refund('T-mismatch')
+                self.assertEqual(status, 'allowed')
+                self.assertEqual(receipt, altered)
+                self.assertTrue(demo.tasks['T-mismatch']['unknown'])
+                self.assertEqual(demo.tasks['T-mismatch']['unknown_tool'], 'issue_refund')
+                self.assertEqual(demo.recover('T-mismatch', approve=True), 'manual review')
+        demo.payments.lookup = lambda _key: original
+        self.assertEqual(demo.inspect_refund('T-mismatch')[1], original)
+        self.assertFalse(demo.tasks['T-mismatch']['unknown'])
+        self.assertTrue(any(event['kind'] == 'receipt_mismatch' for event in demo.ledger.events('T-mismatch')))
+
     def test_staged_reply_needs_explicit_conflict_choice_and_approval(self):
         demo = self.demo
         demo.add_task("T-7")

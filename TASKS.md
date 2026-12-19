@@ -1,5 +1,13 @@
 # Axiform task register
 
+## Receipt reconciliation follow-up — isolated review
+
+| ID | Owner | State | Scope and checks |
+| --- | --- | --- | --- |
+| CONT-15 | HQ / current Codex session | Review | Separate checkout `/tmp/axiform-receipt-review`, branch `research/receipt-consistency`, base `65b1658`; synthetic `ContinuityDemo.inspect_refund` receipt matching and focused regression coverage only. No provider integration, network, real data, or changes to the original checkout. |
+
+Acceptance: unknown remains set for mismatched or malformed receipts; a matching synthetic receipt clears it; recovery remains manual while unknown; full Python suite passes. Follow-up: independently review receipt binding, verify any real provider's response and identity through a separately designed adapter, and address the distinct stopped-broker reconciliation path. Handoff results are in `STATUS.md`.
+
 Workstream names in the owner column designate the accountable function. Individual Codex session owners remain unconfirmed unless explicitly recorded. HQ owns assignment and integration. The founder owns decisions about spending, licensing, visibility, and release.
 
 | ID | Owner | State | Scope and dependencies | Next action and acceptance |

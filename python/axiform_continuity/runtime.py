@@ -97,9 +97,18 @@ class ContinuityDemo:
     def inspect_refund(self, task_id):
         status, receipt = self.action(task_id, 'lookup_refund', {'key': step_key(task_id, 1)})
         if status == 'allowed' and receipt is not None and self.tasks[task_id]['unknown_tool'] == 'issue_refund':
-            self.tasks[task_id]['unknown'] = False
-            self.tasks[task_id]['unknown_tool'] = None
-            self.ledger.record('confirmed', task_id, tool='issue_refund', key=step_key(task_id, 1), source='receipt lookup')
+            task = self.tasks[task_id]
+            matches = (isinstance(receipt, dict)
+                       and isinstance(receipt.get('id'), str) and bool(receipt['id'])
+                       and receipt.get('ticket_id') == task['ticket_id']
+                       and type(receipt.get('amount')) is int and receipt['amount'] == task['refund_amount']
+                       and receipt.get('status') == 'issued')
+            if matches:
+                task['unknown'] = False
+                task['unknown_tool'] = None
+                self.ledger.record('confirmed', task_id, tool='issue_refund', key=step_key(task_id, 1), source='receipt lookup')
+            else:
+                self.ledger.record('receipt_mismatch', task_id, tool='issue_refund', key=step_key(task_id, 1))
         return status, receipt
 
     def close(self, task_id, *, recovery=False, approve=False, version=None):
