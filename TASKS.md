@@ -8,6 +8,7 @@
 | CONT-16 | HQ / current Codex session | Review | Same isolated checkout, based on CONT-15 commit `727cddc`; synthetic post-stop receipt observation through the existing restricted broker. No resumption or effectful action; matching observations retain unknown status. |
 | CONT-17 | HQ / current Codex session | Review | Same isolated checkout, based on CONT-16 commit `9bc51b5`; preserve the original refund amount in the synthetic `refund()` wrapper when an outcome is unknown, a changed amount is requested, or the normal broker blocks dispatch. |
 | CONT-18 | HQ / current Codex session | Review | Same isolated checkout, based on CONT-17 commit `0da85f7`; single-process demo-managed broker stop and post-stop read-only observation. No real providers, external calls, or production guarantees. |
+| CONT-19 | HQ / current Codex session | Review | Same isolated checkout, based on CONT-18 commit `cc5095c`; route synthetic refund writes through task-bound wrapper, block generic writes for unknown tasks, bind close and reverse to task, and require completed coordinated stop for post-stop refund observation. |
 
 Acceptance: unknown remains set for mismatched or malformed receipts; a matching synthetic receipt clears it; recovery remains manual while unknown; full Python suite passes. Follow-up: independently review receipt binding, verify any real provider's response and identity through a separately designed adapter, and address the distinct stopped-broker reconciliation path. Handoff results are in `STATUS.md`.
 
@@ -16,6 +17,8 @@ CONT-16 acceptance: post-stop observation requires a pending unknown refund; una
 CONT-17 checks are sequential wrapper-level tests. The lower-level generic `action()` interface is not covered by this guard; there is no cross-thread atomicity, durable request binding, production dispatch control or provider guarantee. Those remain design and independent-review work.
 
 CONT-18 acceptance: stop blocks later demo-managed actions on normal and recovery brokers; a previously running synthetic handler may finish before stop returns; pending refund uncertainty survives; restricted broker permits observation but not synthetic writes; unavailable or conflicting data remains unresolved. See `docs/CONTINUITY_STOP_RESEARCH.md`. Independent review, durable state, real identities and cancellation are outstanding.
+
+CONT-19 acceptance: direct generic refund calls cannot bypass task state, a different task cannot be used to close or reverse the unresolved task, and a partial one-broker stop does not unlock the post-stop observation method. The controls remain in-process demo checks, not a complete or durable security boundary. See `STATUS.md` for actual test results.
 
 Workstream names in the owner column designate the accountable function. Individual Codex session owners remain unconfirmed unless explicitly recorded. HQ owns assignment and integration. The founder owns decisions about spending, licensing, visibility, and release.
 

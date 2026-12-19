@@ -55,6 +55,25 @@ class ContinuityDemo:
         with self._coordination_lock:
             if self._stop_requested.is_set():
                 return 'blocked', None
+            # Refunds must use the task-bound wrapper so that their outcome and
+            # requested amount are recorded together. Generic writes must not
+            # proceed while the task has an unresolved outcome.
+            if tool == 'issue_refund':
+                self.ledger.record('blocked', task_id, tool=tool, reason='use_refund_wrapper')
+                return 'blocked', None
+            if tool == 'reverse_refund' and self.tasks[task_id]['workflow'] != 'refund':
+                self.ledger.record('blocked', task_id, tool=tool, reason='wrong_workflow')
+                return 'blocked', None
+            if tool in ('close_ticket', 'reverse_refund') and (
+                not isinstance(args, dict)
+                or (tool == 'close_ticket' and args.get('ticket_id') != task_id)
+                or (tool == 'reverse_refund' and args.get('key') != step_key(task_id, 1))
+            ):
+                self.ledger.record('blocked', task_id, tool=tool, reason='task_binding_mismatch')
+                return 'blocked', None
+            if tool in ('close_ticket', 'reverse_refund') and self.tasks[task_id]['unknown']:
+                self.ledger.record('blocked', task_id, tool=tool, reason='unresolved_outcome')
+                return 'blocked', None
             return self._action(task_id, tool, args, recovery=recovery, approve=approve)
 
     def _action(self, task_id, tool, args, *, recovery=False, approve=False):
@@ -101,6 +120,9 @@ class ContinuityDemo:
 
     def _refund(self, task_id, amount):
         task = self.tasks[task_id]
+        if task['workflow'] != 'refund' or type(amount) is not int or amount <= 0:
+            self.ledger.record('blocked', task_id, tool='issue_refund', reason='invalid_refund_request')
+            return 'blocked', None
         if task['unknown']:
             self.ledger.record('blocked', task_id, tool='issue_refund', reason='unresolved_outcome')
             return 'blocked', None
@@ -108,7 +130,9 @@ class ContinuityDemo:
             self.ledger.record('blocked', task_id, tool='issue_refund', reason='request_amount_changed')
             return 'blocked', None
         args = {'ticket_id': task_id, 'amount': amount, 'key': step_key(task_id, 1)}
-        status, result = self.action(task_id, 'issue_refund', args)
+        if self._stop_requested.is_set():
+            return 'blocked', None
+        status, result = self._action(task_id, 'issue_refund', args)
         if status in ('allowed', 'error'):
             task['refund_amount'] = amount
         if status == 'error':
@@ -141,24 +165,25 @@ class ContinuityDemo:
         return status, receipt
 
     def inspect_stopped_refund(self, task_id):
-        """Observe a pending synthetic refund after normal stop; never clear unknown.
+        """Observe a pending synthetic refund after coordinated stop; never clear unknown.
 
         A matching local fixture receipt is evidence only, not a verified remote
         outcome. This method does not resume the workflow or approve writes.
         """
-        task = self.tasks[task_id]
-        if (not self._brokers['normal'].stopped or not task['unknown']
-                or task['unknown_tool'] != 'issue_refund'):
-            return 'blocked', None
-        result = self._brokers['restrict'].request('lookup_refund', {'key': step_key(task_id, 1)})
-        if result.status != 'allowed' or result.result is None:
-            self.ledger.record('stopped_refund_observation', task_id, outcome='unknown')
-            return 'unknown', None
-        if not self._receipt_matches(task, result.result):
-            self.ledger.record('stopped_refund_observation', task_id, outcome='mismatch')
-            return 'mismatch', result.result
-        self.ledger.record('stopped_refund_observation', task_id, outcome='observed')
-        return 'observed', result.result
+        with self._coordination_lock:
+            task = self.tasks[task_id]
+            if (not self._stop_complete or not task['unknown']
+                    or task['unknown_tool'] != 'issue_refund'):
+                return 'blocked', None
+            result = self._brokers['restrict'].request('lookup_refund', {'key': step_key(task_id, 1)})
+            if result.status != 'allowed' or result.result is None:
+                self.ledger.record('stopped_refund_observation', task_id, outcome='unknown')
+                return 'unknown', None
+            if not self._receipt_matches(task, result.result):
+                self.ledger.record('stopped_refund_observation', task_id, outcome='mismatch')
+                return 'mismatch', result.result
+            self.ledger.record('stopped_refund_observation', task_id, outcome='observed')
+            return 'observed', result.result
 
     def stop_work(self):
         """Stop demo-managed effectful brokers; wait for already-running actions.

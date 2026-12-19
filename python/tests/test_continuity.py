@@ -251,6 +251,8 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(demo.refund('T-stop', 250)[0], 'error')
         self.assertEqual(demo.inspect_stopped_refund('T-stop'), ('blocked', None))
         demo._brokers['normal'].stop()
+        self.assertEqual(demo.inspect_stopped_refund('T-stop'), ('blocked', None))
+        demo.stop_work()
         status, receipt = demo.inspect_stopped_refund('T-stop')
         self.assertEqual(status, 'observed')
         self.assertEqual((receipt['ticket_id'], receipt['amount']), ('T-stop', 250))
@@ -266,7 +268,7 @@ class WorkflowTests(unittest.TestCase):
         demo.add_task('T-stop-unknown', 'refund')
         demo.payments.lose_next_response = True
         demo.refund('T-stop-unknown', 250)
-        demo._brokers['normal'].stop()
+        demo.stop_work()
         demo.payments.state = 'down'
         self.assertEqual(demo.inspect_stopped_refund('T-stop-unknown'), ('unknown', None))
         demo.payments.state = 'up'
@@ -285,7 +287,7 @@ class WorkflowTests(unittest.TestCase):
     def test_stopped_inspection_blocks_without_pending_refund(self):
         demo = self.demo
         demo.add_task('T-no-pending', 'refund')
-        demo._brokers['normal'].stop()
+        demo.stop_work()
         self.assertEqual(demo.inspect_stopped_refund('T-no-pending'), ('blocked', None))
         self.assertFalse(demo.payments.refunds)
 
@@ -318,6 +320,60 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(demo.tasks['T-confirmed']['refund_amount'], 250)
         self.assertFalse(demo.tasks['T-confirmed']['unknown'])
         self.assertEqual(len(demo.payments.refunds), 1)
+
+    def test_generic_refund_dispatch_is_blocked_before_and_during_uncertainty(self):
+        demo = self.demo
+        demo.add_task('T-generic', 'refund')
+        forged = {'ticket_id': 'T-generic', 'amount': 999, 'key': 'alternate'}
+        self.assertEqual(demo.action('T-generic', 'issue_refund', forged), ('blocked', None))
+        self.assertFalse(demo.payments.refunds)
+        demo.payments.lose_next_response = True
+        self.assertEqual(demo.refund('T-generic', 250)[0], 'error')
+        self.assertEqual(demo.action('T-generic', 'issue_refund', forged), ('blocked', None))
+        self.assertEqual(demo.tasks['T-generic']['refund_amount'], 250)
+        self.assertTrue(demo.tasks['T-generic']['unknown'])
+        self.assertEqual(len(demo.payments.refunds), 1)
+
+    def test_refunds_require_refund_workflow_and_positive_integer_amount(self):
+        demo = self.demo
+        demo.add_task('T-reply', 'reply')
+        demo.add_task('T-invalid-amount', 'refund')
+        self.assertEqual(demo.refund('T-reply', 250), ('blocked', None))
+        for amount in (0, -1, True, 1.5):
+            with self.subTest(amount=amount):
+                self.assertEqual(demo.refund('T-invalid-amount', amount), ('blocked', None))
+        self.assertFalse(demo.tasks['T-invalid-amount']['unknown'])
+        self.assertIsNone(demo.tasks['T-invalid-amount']['refund_amount'])
+        self.assertFalse(demo.payments.refunds)
+
+    def test_generic_writes_are_blocked_while_outcome_is_unknown(self):
+        demo = self.demo
+        demo.add_task('T-unknown-write', 'refund')
+        demo.payments.lose_next_response = True
+        self.assertEqual(demo.refund('T-unknown-write', 250)[0], 'error')
+        self.assertEqual(demo.close('T-unknown-write')[0], 'blocked')
+        self.assertEqual(demo.close('T-unknown-write', recovery=True, approve=True)[0], 'blocked')
+        reverse = {'key': step_key('T-unknown-write', 1), 'reversal_key': 'reverse'}
+        self.assertEqual(demo.action('T-unknown-write', 'reverse_refund', reverse,
+                                     recovery=True, approve=True)[0], 'blocked')
+        self.assertTrue(demo.tasks['T-unknown-write']['unknown'])
+        self.assertEqual(demo.helpdesk.read('T-unknown-write')['status'], 'open')
+        self.assertEqual(demo.payments.lookup(step_key('T-unknown-write', 1))['status'], 'issued')
+
+    def test_generic_writes_cannot_be_attributed_to_a_different_task(self):
+        demo = self.demo
+        demo.add_task('T-clean', 'refund')
+        demo.add_task('T-target', 'refund')
+        demo.payments.lose_next_response = True
+        self.assertEqual(demo.refund('T-target', 250)[0], 'error')
+        close_args = {'ticket_id': 'T-target', 'expected_version': 1, 'note': 'close', 'key': 'x'}
+        self.assertEqual(demo.action('T-clean', 'close_ticket', close_args), ('blocked', None))
+        reverse_args = {'key': step_key('T-target', 1), 'reversal_key': 'reverse'}
+        self.assertEqual(demo.action('T-clean', 'reverse_refund', reverse_args,
+                                     recovery=True, approve=True), ('blocked', None))
+        self.assertEqual(demo.helpdesk.read('T-target')['status'], 'open')
+        self.assertEqual(demo.payments.lookup(step_key('T-target', 1))['status'], 'issued')
+        self.assertTrue(demo.tasks['T-target']['unknown'])
 
     def test_global_stop_denies_all_managed_writes_and_allows_observation(self):
         demo = self.demo

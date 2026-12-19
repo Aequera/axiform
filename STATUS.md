@@ -10,6 +10,8 @@ CONT-17 guards the synthetic `refund()` wrapper against overwriting an earlier r
 
 CONT-18 adds demo-instance stop coordination for managed normal/recovery broker actions and a restricted post-stop observation. In-flight handlers can finish before stop returns, and unknown outcomes remain unknown. It does not stop other instances, direct fixture access, remote actions or child processes; it does not authenticate stop, persist it across restarts or cancel a real service operation. See `docs/CONTINUITY_STOP_RESEARCH.md`. Python suite: 81 tests run, 80 passed and one Linux-only test skipped on macOS; separate engine suite: 5 passed. Independent security and concurrency review remains open.
 
+CONT-19 closes demonstrated demo-entry-point bypasses: generic refund dispatch is blocked in favor of the task-bound wrapper, close/reverse writes are blocked while the named task is unknown and must refer to that same task, and receipt observation requires the coordinated stop to complete. Refunds require a refund workflow and a positive integer amount. This does not control direct private method/service access, real network effects, other processes, or restarts. Python suite: 85 tests run, 84 passed and one Linux-only test skipped on macOS; separate engine suite: 5 passed. Independent review remains open.
+
 Reconciliation snapshot for December 11, 2026 Pacific time. Source baseline `33e9c08` on `main` with pre-existing working tree changes. Implementation observations come from the connected source and service metadata. Test outcomes below come from actual local runs.
 
 ## Inventory
