@@ -1,6 +1,7 @@
 """Acceptance checks for the synthetic support recovery drill."""
 
 import tempfile
+import threading
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -316,6 +317,102 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(demo.refund('T-confirmed', 999), ('blocked', None))
         self.assertEqual(demo.tasks['T-confirmed']['refund_amount'], 250)
         self.assertFalse(demo.tasks['T-confirmed']['unknown'])
+        self.assertEqual(len(demo.payments.refunds), 1)
+
+    def test_global_stop_denies_all_managed_writes_and_allows_observation(self):
+        demo = self.demo
+        demo.add_task('T-global', 'refund')
+        demo.payments.lose_next_response = True
+        self.assertEqual(demo.refund('T-global', 250)[0], 'error')
+        self.assertEqual(demo.observe_stopped_task('T-global'), {'status': 'blocked'})
+        demo.stop_work()
+        demo.stop_work()
+        self.assertTrue(demo._brokers['normal'].stopped)
+        self.assertTrue(demo._brokers['recovery'].stopped)
+        self.assertEqual(demo._brokers['recovery'].request('issue_refund',
+                         {'ticket_id': 'other', 'amount': 5, 'key': 'x'}).status, 'blocked')
+        self.assertEqual(demo._brokers['restrict'].request('issue_refund',
+                         {'ticket_id': 'other', 'amount': 5, 'key': 'x'}).status, 'blocked')
+        self.assertEqual(demo.refund('T-global', 250), ('blocked', None))
+        self.assertEqual(demo.close('T-global', recovery=True, approve=True), ('blocked', None))
+        self.assertEqual(demo.recover('T-global', approve=True), 'manual review')
+        view = demo.observe_stopped_task('T-global')
+        self.assertEqual(view['status'], 'observed')
+        self.assertEqual(view['refund_observation'], 'observed')
+        self.assertTrue(view['outcome_unknown'])
+        self.assertTrue(demo.tasks['T-global']['unknown'])
+        self.assertEqual(demo.helpdesk.read('T-global')['status'], 'open')
+        self.assertEqual(len(demo.payments.refunds), 1)
+
+    def test_global_stop_observation_fails_closed_for_unavailable_data(self):
+        demo = self.demo
+        demo.add_task('T-global-down', 'refund')
+        demo.payments.lose_next_response = True
+        demo.refund('T-global-down', 250)
+        demo.stop_work()
+        demo.payments.state = 'down'
+        view = demo.observe_stopped_task('T-global-down')
+        self.assertEqual(view['refund_observation'], 'unknown')
+        self.assertTrue(view['outcome_unknown'])
+        demo.payments.state = 'up'
+        demo.payments.edit(step_key('T-global-down', 1), 999)
+        self.assertEqual(demo.observe_stopped_task('T-global-down')['refund_observation'], 'mismatch')
+        self.assertTrue(demo.tasks['T-global-down']['unknown'])
+        demo._brokers['restrict'].stop()
+        self.assertEqual(demo.observe_stopped_task('T-global-down'),
+                         {'status': 'unknown', 'reason': 'ticket_unavailable'})
+        self.assertTrue(demo.tasks['T-global-down']['unknown'])
+        # A separate fresh demo tests an unavailable helpdesk independently.
+        other = ContinuityDemo(demo.ledger.audit.path.parent / 'global-other.jsonl')
+        other.add_task('T-other', 'refund')
+        other.stop_work()
+        other.helpdesk.state = 'down'
+        self.assertEqual(other.observe_stopped_task('T-other'),
+                         {'status': 'unknown', 'reason': 'ticket_unavailable'})
+
+    def test_global_stop_waits_for_inflight_and_preserves_unknown(self):
+        demo = self.demo
+        demo.add_task('T-global-late', 'refund')
+        entered, release, stop_done = (threading.Event() for _ in range(3))
+        original = demo.payments.issue
+        results = []
+
+        def slow_issue(ticket_id, amount, key):
+            entered.set()
+            if not release.wait(5):
+                raise TimeoutError('test timed out')
+            return original(ticket_id, amount, key)
+
+        demo.payments.issue = slow_issue
+        demo.payments.lose_next_response = True
+        worker = threading.Thread(target=lambda: results.append(demo.refund('T-global-late', 250)))
+        stopper = threading.Thread(target=lambda: (demo.stop_work(), stop_done.set()))
+        queued_results = []
+        queued = threading.Thread(target=lambda: queued_results.append(
+            demo.action('T-global-late', 'issue_refund', {'ticket_id': 'other', 'amount': 50, 'key': 'other'})))
+        worker.start()
+        try:
+            self.assertTrue(entered.wait(5))
+            stopper.start()
+            self.assertTrue(demo._stop_requested.wait(5))
+            queued.start()
+            self.assertFalse(stop_done.wait(0.2))
+        finally:
+            release.set()
+            worker.join(5)
+            if stopper.ident is not None:
+                stopper.join(5)
+            if queued.ident is not None:
+                queued.join(5)
+        self.assertFalse(worker.is_alive())
+        self.assertFalse(stopper.is_alive())
+        self.assertFalse(queued.is_alive())
+        self.assertTrue(stop_done.is_set())
+        self.assertEqual(results, [('error', None)])
+        self.assertEqual(queued_results, [('blocked', None)])
+        self.assertEqual(demo.observe_stopped_task('T-global-late')['refund_observation'], 'observed')
+        self.assertTrue(demo.tasks['T-global-late']['unknown'])
+        self.assertEqual(demo.recover('T-global-late', approve=True), 'manual review')
         self.assertEqual(len(demo.payments.refunds), 1)
 
     def test_staged_reply_needs_explicit_conflict_choice_and_approval(self):

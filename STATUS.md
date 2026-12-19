@@ -8,6 +8,8 @@ CONT-16 adds a narrow simulated receipt observation after the normal broker has 
 
 CONT-17 guards the synthetic `refund()` wrapper against overwriting an earlier request amount while an outcome is unknown or when a different amount is later requested, and avoids recording an amount for a broker-blocked dispatch. This is sequential in-memory behavior, not a durable or universal authorization boundary: callers of generic `action()`, concurrent requests, restart and real providers require separate controls. Python suite: 78 tests run, 77 passed and one Linux-only test skipped on macOS; separate engine suite: 5 passed.
 
+CONT-18 adds demo-instance stop coordination for managed normal/recovery broker actions and a restricted post-stop observation. In-flight handlers can finish before stop returns, and unknown outcomes remain unknown. It does not stop other instances, direct fixture access, remote actions or child processes; it does not authenticate stop, persist it across restarts or cancel a real service operation. See `docs/CONTINUITY_STOP_RESEARCH.md`. Python suite: 81 tests run, 80 passed and one Linux-only test skipped on macOS; separate engine suite: 5 passed. Independent security and concurrency review remains open.
+
 Reconciliation snapshot for December 11, 2026 Pacific time. Source baseline `33e9c08` on `main` with pre-existing working tree changes. Implementation observations come from the connected source and service metadata. Test outcomes below come from actual local runs.
 
 ## Inventory

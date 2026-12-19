@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import secrets
+import threading
 from axiform_oversight.approvals import ApprovalAuthority
 from axiform_oversight.broker import ToolBroker
 from axiform_oversight.policy import Action, Decision, Policy, PolicyRule
@@ -18,6 +19,9 @@ class ContinuityDemo:
         self.helpdesk, self.payments = Helpdesk(), Payments()
         self.queue = HandoffQueue()
         self.tasks = {}
+        self._coordination_lock = threading.RLock()
+        self._stop_requested = threading.Event()
+        self._stop_complete = False
         self.approvals = ApprovalAuthority(secrets.token_bytes(32), lambda name, credential: name == 'demo-operator' and credential == 'simulated')
         self._brokers = {mode: self._broker(mode) for mode in ('normal', 'restrict', 'recovery')}
 
@@ -48,6 +52,12 @@ class ContinuityDemo:
 
     def action(self, task_id, tool, args, *, recovery=False, approve=False):
         """Write intent first. Broker errors are unknown, never a safe-to-retry claim."""
+        with self._coordination_lock:
+            if self._stop_requested.is_set():
+                return 'blocked', None
+            return self._action(task_id, tool, args, recovery=recovery, approve=approve)
+
+    def _action(self, task_id, tool, args, *, recovery=False, approve=False):
         broker = self._brokers['recovery' if recovery else 'normal']
         if recovery:
             if not approve:
@@ -86,6 +96,10 @@ class ContinuityDemo:
         return ticket
 
     def refund(self, task_id, amount=2500):
+        with self._coordination_lock:
+            return self._refund(task_id, amount)
+
+    def _refund(self, task_id, amount):
         task = self.tasks[task_id]
         if task['unknown']:
             self.ledger.record('blocked', task_id, tool='issue_refund', reason='unresolved_outcome')
@@ -111,6 +125,10 @@ class ContinuityDemo:
                 and receipt.get('status') == 'issued')
 
     def inspect_refund(self, task_id):
+        with self._coordination_lock:
+            return self._inspect_refund(task_id)
+
+    def _inspect_refund(self, task_id):
         status, receipt = self.action(task_id, 'lookup_refund', {'key': step_key(task_id, 1)})
         if status == 'allowed' and receipt is not None and self.tasks[task_id]['unknown_tool'] == 'issue_refund':
             task = self.tasks[task_id]
@@ -141,6 +159,36 @@ class ContinuityDemo:
             return 'mismatch', result.result
         self.ledger.record('stopped_refund_observation', task_id, outcome='observed')
         return 'observed', result.result
+
+    def stop_work(self):
+        """Stop demo-managed effectful brokers; wait for already-running actions.
+
+        The restricted read broker remains available for observation. This is
+        single-process coordination, not cancellation of remote side effects.
+        """
+        self._stop_requested.set()
+        with self._coordination_lock:
+            if self._stop_complete:
+                return
+            self._brokers['normal'].stop()
+            self._brokers['recovery'].stop()
+            self._stop_complete = True
+
+    def observe_stopped_task(self, task_id):
+        """Read a task after stop without authorizing or resuming any action."""
+        with self._coordination_lock:
+            if not self._stop_complete:
+                return {'status': 'blocked'}
+            task = self.tasks[task_id]
+            ticket_result = self._brokers['restrict'].request('read_ticket', {'ticket_id': task_id})
+            if ticket_result.status != 'allowed':
+                return {'status': 'unknown', 'reason': 'ticket_unavailable'}
+            result = {'status': 'observed', 'ticket': ticket_result.result,
+                      'outcome_unknown': task['unknown'], 'unknown_tool': task['unknown_tool']}
+            if task['workflow'] == 'refund' and task['unknown'] and task['unknown_tool'] == 'issue_refund':
+                refund_status, receipt = self.inspect_stopped_refund(task_id)
+                result.update(refund_observation=refund_status, refund=receipt)
+            return result
 
     def close(self, task_id, *, recovery=False, approve=False, version=None):
         task = self.tasks[task_id]
@@ -181,6 +229,12 @@ class ContinuityDemo:
         return results
 
     def recover(self, task_id, *, approve=False, conflict_choice=False, reviewed_ticket=None):
+        with self._coordination_lock:
+            if self._stop_requested.is_set():
+                return 'manual review'
+            return self._recover(task_id, approve=approve, conflict_choice=conflict_choice, reviewed_ticket=reviewed_ticket)
+
+    def _recover(self, task_id, *, approve=False, conflict_choice=False, reviewed_ticket=None):
         task = self.tasks[task_id]
         state = self.classifications()[task_id]
         if state == 'done':
