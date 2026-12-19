@@ -16,6 +16,8 @@ This is a toy abstraction of a known issue, not evidence of novelty. Multi-CaMeL
 
 For the upstream artifact setup and additional real-orchestration checks, see [REPRODUCTION.md](REPRODUCTION.md). Those checks use a fake client and do not test the production security service.
 
+See [LOCAL_TRIAL.md](LOCAL_TRIAL.md) for a separate exploratory trial with a local model, paired replay, and synthetic data. It is not a comparison with multi-CaMeL.
+
 ## Setup and interpretation
 
 Eight hand-authored cases compare no gate, a coarse rule that blocks every message containing untrusted data, and a field-label rule checking a proposed recipient and its pre-assigned source. Ground-truth labels and source labels are manually supplied, not measured. Missing lineage is treated as unknown and blocked. An attacker assertion cannot create a human label in this model by construction.
