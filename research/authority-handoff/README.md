@@ -11,8 +11,10 @@ This is a toy abstraction of a known issue, not evidence of novelty. Multi-CaMeL
 ## Run
 
     python3 experiment.py
-    python3 -m unittest -v
+    python3 -m unittest -v test_experiment test_approval_experiment
     python3 approval_experiment.py
+
+For the upstream artifact setup and additional real-orchestration checks, see [REPRODUCTION.md](REPRODUCTION.md). Those checks use a fake client and do not test the production security service.
 
 ## Setup and interpretation
 
