@@ -24,6 +24,8 @@ See [TRIAL3_RESULTS.md](TRIAL3_RESULTS.md) for matched clean and modified docume
 
 See [BROKER_STOP_TRIAL.md](BROKER_STOP_TRIAL.md) for controlled tests against Axiform's existing broker, including an already-running simulated handler.
 
+See [REMOTE_STOP_TRIAL.md](REMOTE_STOP_TRIAL.md) for remote-queue and unknown-outcome fixtures and checks against the existing continuity prototype.
+
 ## Setup and interpretation
 
 Eight hand-authored cases compare no gate, a coarse rule that blocks every message containing untrusted data, and a field-label rule checking a proposed recipient and its pre-assigned source. Ground-truth labels and source labels are manually supplied, not measured. Missing lineage is treated as unknown and blocked. An attacker assertion cannot create a human label in this model by construction.
