@@ -42,6 +42,19 @@ class ContinuityIntegrationTrial(unittest.TestCase):
         self.assertEqual(self.demo.recover('T01', approve=True), 'manual review')
         self.assertEqual(len(self.demo.payments.refunds), 1)
 
+    def test_changed_receipt_amount_still_clears_unknown_in_current_demo(self):
+        self.demo.payments.lose_next_response = True
+        self.assertEqual(self.demo.refund('T01', 250)[0], 'error')
+        self.demo.payments.edit(step_key('T01', 1), 999)
+        status, receipt = self.demo.inspect_refund('T01')
+        self.assertEqual(status, 'allowed')
+        self.assertEqual(receipt['amount'], 999)
+        # Observed current behavior, not an assertion this is a safe decision.
+        self.assertFalse(self.demo.tasks['T01']['unknown'])
+        # The separate classification/recovery path does detect this amount conflict.
+        self.assertEqual(self.demo.classifications()['T01'], 'conflict')
+        self.assertEqual(self.demo.recover('T01', approve=True), 'manual review')
+
     def test_stop_waits_for_late_commit_with_lost_response(self):
         entered, release, stop_started, stop_done = (threading.Event() for _ in range(4))
         original = self.demo.payments.issue
