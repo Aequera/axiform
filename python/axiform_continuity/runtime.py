@@ -86,12 +86,20 @@ class ContinuityDemo:
         return ticket
 
     def refund(self, task_id, amount=2500):
-        self.tasks[task_id]['refund_amount'] = amount
+        task = self.tasks[task_id]
+        if task['unknown']:
+            self.ledger.record('blocked', task_id, tool='issue_refund', reason='unresolved_outcome')
+            return 'blocked', None
+        if task['refund_amount'] is not None and amount != task['refund_amount']:
+            self.ledger.record('blocked', task_id, tool='issue_refund', reason='request_amount_changed')
+            return 'blocked', None
         args = {'ticket_id': task_id, 'amount': amount, 'key': step_key(task_id, 1)}
         status, result = self.action(task_id, 'issue_refund', args)
+        if status in ('allowed', 'error'):
+            task['refund_amount'] = amount
         if status == 'error':
-            self.tasks[task_id]['unknown'] = True
-            self.tasks[task_id]['unknown_tool'] = 'issue_refund'
+            task['unknown'] = True
+            task['unknown_tool'] = 'issue_refund'
         return status, result
 
     @staticmethod

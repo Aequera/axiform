@@ -6,6 +6,8 @@ On `research/receipt-consistency` based on `65b1658`, the synthetic continuity d
 
 CONT-16 adds a narrow simulated receipt observation after the normal broker has stopped, using the existing restricted broker for lookup only. Matching receipts remain unknown; missing, unavailable or mismatched results do not resume work. This is not an operator UI, global stop or recovery workflow, does not verify remote receipts, and does not solve in-flight remote effects or cross-broker concurrency. The separate `recover()` path still uses the stopped normal broker and remains unresolved. Python suite: 75 tests run, 74 passed and one Linux-only test skipped on macOS; separate engine suite: 5 passed.
 
+CONT-17 guards the synthetic `refund()` wrapper against overwriting an earlier request amount while an outcome is unknown or when a different amount is later requested, and avoids recording an amount for a broker-blocked dispatch. This is sequential in-memory behavior, not a durable or universal authorization boundary: callers of generic `action()`, concurrent requests, restart and real providers require separate controls. Python suite: 78 tests run, 77 passed and one Linux-only test skipped on macOS; separate engine suite: 5 passed.
+
 Reconciliation snapshot for December 11, 2026 Pacific time. Source baseline `33e9c08` on `main` with pre-existing working tree changes. Implementation observations come from the connected source and service metadata. Test outcomes below come from actual local runs.
 
 ## Inventory

@@ -288,6 +288,36 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(demo.inspect_stopped_refund('T-no-pending'), ('blocked', None))
         self.assertFalse(demo.payments.refunds)
 
+    def test_unknown_refund_rejects_new_amount_without_changing_original_request(self):
+        demo = self.demo
+        demo.add_task('T-unresolved', 'refund')
+        demo.payments.lose_next_response = True
+        self.assertEqual(demo.refund('T-unresolved', 250)[0], 'error')
+        self.assertEqual(demo.refund('T-unresolved', 999), ('blocked', None))
+        self.assertEqual(demo.tasks['T-unresolved']['refund_amount'], 250)
+        self.assertTrue(demo.tasks['T-unresolved']['unknown'])
+        self.assertEqual(demo.payments.lookup(step_key('T-unresolved', 1))['amount'], 250)
+        self.assertEqual(len(demo.payments.refunds), 1)
+        self.assertEqual(demo.inspect_refund('T-unresolved')[0], 'allowed')
+        self.assertFalse(demo.tasks['T-unresolved']['unknown'])
+
+    def test_stopped_broker_does_not_record_new_refund_amount(self):
+        demo = self.demo
+        demo.add_task('T-stopped', 'refund')
+        demo._brokers['normal'].stop()
+        self.assertEqual(demo.refund('T-stopped', 999), ('blocked', None))
+        self.assertIsNone(demo.tasks['T-stopped']['refund_amount'])
+        self.assertFalse(demo.payments.refunds)
+
+    def test_confirmed_refund_rejects_different_amount_without_overwriting(self):
+        demo = self.demo
+        demo.add_task('T-confirmed', 'refund')
+        self.assertEqual(demo.refund('T-confirmed', 250)[0], 'allowed')
+        self.assertEqual(demo.refund('T-confirmed', 999), ('blocked', None))
+        self.assertEqual(demo.tasks['T-confirmed']['refund_amount'], 250)
+        self.assertFalse(demo.tasks['T-confirmed']['unknown'])
+        self.assertEqual(len(demo.payments.refunds), 1)
+
     def test_staged_reply_needs_explicit_conflict_choice_and_approval(self):
         demo = self.demo
         demo.add_task("T-7")
