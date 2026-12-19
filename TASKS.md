@@ -5,8 +5,11 @@
 | ID | Owner | State | Scope and checks |
 | --- | --- | --- | --- |
 | CONT-15 | HQ / current Codex session | Review | Separate checkout `/tmp/axiform-receipt-review`, branch `research/receipt-consistency`, base `65b1658`; synthetic `ContinuityDemo.inspect_refund` receipt matching and focused regression coverage only. No provider integration, network, real data, or changes to the original checkout. |
+| CONT-16 | HQ / current Codex session | Review | Same isolated checkout, based on CONT-15 commit `727cddc`; synthetic post-stop receipt observation through the existing restricted broker. No resumption or effectful action; matching observations retain unknown status. |
 
 Acceptance: unknown remains set for mismatched or malformed receipts; a matching synthetic receipt clears it; recovery remains manual while unknown; full Python suite passes. Follow-up: independently review receipt binding, verify any real provider's response and identity through a separately designed adapter, and address the distinct stopped-broker reconciliation path. Handoff results are in `STATUS.md`.
+
+CONT-16 acceptance: post-stop observation requires a pending unknown refund; unavailable, absent and mismatched receipts do not clear unknown; restricted broker cannot issue a refund; normal broker stays stopped. This is an observation API rather than a global stop, cross-broker coordinator, provider receipt verification, or production recovery workflow. Independent security and concurrency review remain necessary.
 
 Workstream names in the owner column designate the accountable function. Individual Codex session owners remain unconfirmed unless explicitly recorded. HQ owns assignment and integration. The founder owns decisions about spending, licensing, visibility, and release.
 

@@ -243,6 +243,51 @@ class WorkflowTests(unittest.TestCase):
         self.assertFalse(demo.tasks['T-mismatch']['unknown'])
         self.assertTrue(any(event['kind'] == 'receipt_mismatch' for event in demo.ledger.events('T-mismatch')))
 
+    def test_stopped_refund_inspection_is_read_only_and_keeps_unknown(self):
+        demo = self.demo
+        demo.add_task('T-stop', 'refund')
+        demo.payments.lose_next_response = True
+        self.assertEqual(demo.refund('T-stop', 250)[0], 'error')
+        self.assertEqual(demo.inspect_stopped_refund('T-stop'), ('blocked', None))
+        demo._brokers['normal'].stop()
+        status, receipt = demo.inspect_stopped_refund('T-stop')
+        self.assertEqual(status, 'observed')
+        self.assertEqual((receipt['ticket_id'], receipt['amount']), ('T-stop', 250))
+        self.assertTrue(demo.tasks['T-stop']['unknown'])
+        self.assertEqual(demo.tasks['T-stop']['unknown_tool'], 'issue_refund')
+        self.assertEqual(demo.refund('T-stop', 250)[0], 'blocked')
+        restricted = demo._brokers['restrict']
+        self.assertEqual(restricted.request('issue_refund', {'ticket_id': 'other', 'amount': 5, 'key': 'x'}).status, 'blocked')
+        self.assertEqual(len(demo.payments.refunds), 1)
+
+    def test_stopped_refund_inspection_preserves_unknown_on_unavailable_or_mismatch(self):
+        demo = self.demo
+        demo.add_task('T-stop-unknown', 'refund')
+        demo.payments.lose_next_response = True
+        demo.refund('T-stop-unknown', 250)
+        demo._brokers['normal'].stop()
+        demo.payments.state = 'down'
+        self.assertEqual(demo.inspect_stopped_refund('T-stop-unknown'), ('unknown', None))
+        demo.payments.state = 'up'
+        demo.payments.edit(step_key('T-stop-unknown', 1), 999)
+        status, receipt = demo.inspect_stopped_refund('T-stop-unknown')
+        self.assertEqual((status, receipt['amount']), ('mismatch', 999))
+        self.assertTrue(demo.tasks['T-stop-unknown']['unknown'])
+        self.assertEqual(demo.tasks['T-stop-unknown']['unknown_tool'], 'issue_refund')
+        self.assertEqual(len(demo.payments.refunds), 1)
+        demo.payments.lookup = lambda _key: None
+        self.assertEqual(demo.inspect_stopped_refund('T-stop-unknown'), ('unknown', None))
+        demo._brokers['restrict'].stop()
+        self.assertEqual(demo.inspect_stopped_refund('T-stop-unknown'), ('unknown', None))
+        self.assertTrue(demo.tasks['T-stop-unknown']['unknown'])
+
+    def test_stopped_inspection_blocks_without_pending_refund(self):
+        demo = self.demo
+        demo.add_task('T-no-pending', 'refund')
+        demo._brokers['normal'].stop()
+        self.assertEqual(demo.inspect_stopped_refund('T-no-pending'), ('blocked', None))
+        self.assertFalse(demo.payments.refunds)
+
     def test_staged_reply_needs_explicit_conflict_choice_and_approval(self):
         demo = self.demo
         demo.add_task("T-7")

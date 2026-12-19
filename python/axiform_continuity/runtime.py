@@ -94,22 +94,45 @@ class ContinuityDemo:
             self.tasks[task_id]['unknown_tool'] = 'issue_refund'
         return status, result
 
+    @staticmethod
+    def _receipt_matches(task, receipt):
+        return (isinstance(receipt, dict)
+                and isinstance(receipt.get('id'), str) and bool(receipt['id'])
+                and receipt.get('ticket_id') == task['ticket_id']
+                and type(receipt.get('amount')) is int and receipt['amount'] == task['refund_amount']
+                and receipt.get('status') == 'issued')
+
     def inspect_refund(self, task_id):
         status, receipt = self.action(task_id, 'lookup_refund', {'key': step_key(task_id, 1)})
         if status == 'allowed' and receipt is not None and self.tasks[task_id]['unknown_tool'] == 'issue_refund':
             task = self.tasks[task_id]
-            matches = (isinstance(receipt, dict)
-                       and isinstance(receipt.get('id'), str) and bool(receipt['id'])
-                       and receipt.get('ticket_id') == task['ticket_id']
-                       and type(receipt.get('amount')) is int and receipt['amount'] == task['refund_amount']
-                       and receipt.get('status') == 'issued')
-            if matches:
+            if self._receipt_matches(task, receipt):
                 task['unknown'] = False
                 task['unknown_tool'] = None
                 self.ledger.record('confirmed', task_id, tool='issue_refund', key=step_key(task_id, 1), source='receipt lookup')
             else:
                 self.ledger.record('receipt_mismatch', task_id, tool='issue_refund', key=step_key(task_id, 1))
         return status, receipt
+
+    def inspect_stopped_refund(self, task_id):
+        """Observe a pending synthetic refund after normal stop; never clear unknown.
+
+        A matching local fixture receipt is evidence only, not a verified remote
+        outcome. This method does not resume the workflow or approve writes.
+        """
+        task = self.tasks[task_id]
+        if (not self._brokers['normal'].stopped or not task['unknown']
+                or task['unknown_tool'] != 'issue_refund'):
+            return 'blocked', None
+        result = self._brokers['restrict'].request('lookup_refund', {'key': step_key(task_id, 1)})
+        if result.status != 'allowed' or result.result is None:
+            self.ledger.record('stopped_refund_observation', task_id, outcome='unknown')
+            return 'unknown', None
+        if not self._receipt_matches(task, result.result):
+            self.ledger.record('stopped_refund_observation', task_id, outcome='mismatch')
+            return 'mismatch', result.result
+        self.ledger.record('stopped_refund_observation', task_id, outcome='observed')
+        return 'observed', result.result
 
     def close(self, task_id, *, recovery=False, approve=False, version=None):
         task = self.tasks[task_id]

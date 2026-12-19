@@ -4,6 +4,8 @@
 
 On `research/receipt-consistency` based on `65b1658`, the synthetic continuity demo now checks receipt identifier presence, ticket, integer amount, and issued status before clearing an unknown refund outcome. A mismatch remains unknown and records a `receipt_mismatch` event. Regression checks cover mismatched amount, ticket, status, identifier and boolean amount, followed by a matching receipt. This is fixture-level validation, not provider authentication, a real Stripe integration, or a production guarantee. Separate stopped-broker recovery remains unresolved. Python suite: 72 tests run, 71 passed and one Linux-only test skipped on macOS.
 
+CONT-16 adds a narrow simulated receipt observation after the normal broker has stopped, using the existing restricted broker for lookup only. Matching receipts remain unknown; missing, unavailable or mismatched results do not resume work. This is not an operator UI, global stop or recovery workflow, does not verify remote receipts, and does not solve in-flight remote effects or cross-broker concurrency. The separate `recover()` path still uses the stopped normal broker and remains unresolved. Python suite: 75 tests run, 74 passed and one Linux-only test skipped on macOS; separate engine suite: 5 passed.
+
 Reconciliation snapshot for December 11, 2026 Pacific time. Source baseline `33e9c08` on `main` with pre-existing working tree changes. Implementation observations come from the connected source and service metadata. Test outcomes below come from actual local runs.
 
 ## Inventory
