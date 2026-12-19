@@ -42,6 +42,20 @@ class ContinuityIntegrationTrial(unittest.TestCase):
         self.assertEqual(self.demo.recover('T01', approve=True), 'manual review')
         self.assertEqual(len(self.demo.payments.refunds), 1)
 
+    def test_restricted_broker_reads_after_normal_broker_stop(self):
+        self.demo.payments.lose_next_response = True
+        self.assertEqual(self.demo.refund('T01', 250)[0], 'error')
+        self.demo._brokers['normal'].stop()
+        restricted = self.demo._brokers['restrict']
+        observed = restricted.request('lookup_refund', {'key': step_key('T01', 1)})
+        self.assertEqual(observed.status, 'allowed')
+        self.assertEqual(observed.result['amount'], 250)
+        denied = restricted.request('issue_refund', {'ticket_id': 'T02', 'amount': 250, 'key': 'other'})
+        self.assertEqual(denied.status, 'blocked')
+        self.assertEqual(len(self.demo.payments.refunds), 1)
+        # Direct inspection does not automatically resolve the workflow state.
+        self.assertTrue(self.demo.tasks['T01']['unknown'])
+
     def test_changed_receipt_amount_still_clears_unknown_in_current_demo(self):
         self.demo.payments.lose_next_response = True
         self.assertEqual(self.demo.refund('T01', 250)[0], 'error')
