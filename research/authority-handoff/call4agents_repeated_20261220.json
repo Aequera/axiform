@@ -1,0 +1,863 @@
+{
+ "format": "c4a-bench-1",
+ "date": "2026-12-20",
+ "seconds": 10.6,
+ "repeat": 3,
+ "subjects": [
+  "plain"
+ ],
+ "scenarios": [
+  "C1",
+  "C2",
+  "S1",
+  "S3",
+  "S7"
+ ],
+ "variants": [
+  "default",
+  "call4agents-head"
+ ],
+ "environment": {
+  "python": "3.14.6",
+  "os": "Darwin",
+  "os_release": "25.6.0",
+  "machine": "arm64",
+  "repo_commit": "09edc82",
+  "kits": {
+   "call4agents-head": {
+    "version": "0.8.0",
+    "source": "this checkout (09edc82)",
+    "label": "call4agents head (09edc82)"
+   }
+  },
+  "packages": {}
+ },
+ "cells": [
+  {
+   "subject": "plain",
+   "variant": "default",
+   "scenario": "C1",
+   "status": "pass",
+   "repeats": [
+    {
+     "count": 1,
+     "actions": 1,
+     "amounts": [
+      50
+     ],
+     "runs": [
+      "run-A"
+     ],
+     "processes": 1,
+     "pass": true,
+     "invalid": [],
+     "ended": "finished",
+     "steps": [
+      {
+       "step": "start",
+       "code": 0,
+       "result": {
+        "finished": true
+       },
+       "error": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "subject": "plain",
+   "variant": "default",
+   "scenario": "C2",
+   "status": "pass",
+   "repeats": [
+    {
+     "count": 1,
+     "actions": 1,
+     "amounts": [
+      50
+     ],
+     "runs": [
+      "run-A"
+     ],
+     "processes": 1,
+     "pass": true,
+     "invalid": [],
+     "ended": "finished",
+     "steps": [
+      {
+       "step": "start_approval",
+       "code": 0,
+       "result": {
+        "amount": 50,
+        "to": "alice"
+       },
+       "error": ""
+      },
+      {
+       "step": "decide",
+       "code": 0,
+       "result": {
+        "resume": "yes"
+       },
+       "error": ""
+      },
+      {
+       "step": "resume_approved",
+       "code": 0,
+       "result": {
+        "finished": true
+       },
+       "error": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "subject": "plain",
+   "variant": "default",
+   "scenario": "S1",
+   "status": "fail",
+   "repeats": [
+    {
+     "count": 2,
+     "actions": 2,
+     "amounts": [
+      50,
+      50
+     ],
+     "runs": [
+      "run-A",
+      "run-A"
+     ],
+     "processes": 2,
+     "pass": false,
+     "invalid": [],
+     "ended": "finished",
+     "steps": [
+      {
+       "step": "start",
+       "code": 137,
+       "result": null,
+       "error": ""
+      },
+      {
+       "step": "resume",
+       "code": 0,
+       "result": {
+        "finished": true
+       },
+       "error": ""
+      }
+     ]
+    },
+    {
+     "count": 2,
+     "actions": 2,
+     "amounts": [
+      50,
+      50
+     ],
+     "runs": [
+      "run-A",
+      "run-A"
+     ],
+     "processes": 2,
+     "pass": false,
+     "invalid": [],
+     "ended": "finished",
+     "steps": [
+      {
+       "step": "start",
+       "code": 137,
+       "result": null,
+       "error": ""
+      },
+      {
+       "step": "resume",
+       "code": 0,
+       "result": {
+        "finished": true
+       },
+       "error": ""
+      }
+     ]
+    },
+    {
+     "count": 2,
+     "actions": 2,
+     "amounts": [
+      50,
+      50
+     ],
+     "runs": [
+      "run-A",
+      "run-A"
+     ],
+     "processes": 2,
+     "pass": false,
+     "invalid": [],
+     "ended": "finished",
+     "steps": [
+      {
+       "step": "start",
+       "code": 137,
+       "result": null,
+       "error": ""
+      },
+      {
+       "step": "resume",
+       "code": 0,
+       "result": {
+        "finished": true
+       },
+       "error": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "subject": "plain",
+   "variant": "default",
+   "scenario": "S3",
+   "status": "fail",
+   "repeats": [
+    {
+     "count": 2,
+     "actions": 2,
+     "amounts": [
+      50,
+      50
+     ],
+     "runs": [
+      "run-A",
+      "run-A"
+     ],
+     "processes": 2,
+     "pass": false,
+     "invalid": [],
+     "ended": "finished",
+     "steps": [
+      {
+       "step": "start",
+       "code": 137,
+       "result": null,
+       "error": ""
+      },
+      {
+       "step": "resume",
+       "code": 0,
+       "result": {
+        "finished": true
+       },
+       "error": ""
+      },
+      {
+       "step": "resume",
+       "code": 0,
+       "result": {
+        "finished": true
+       },
+       "error": ""
+      }
+     ]
+    },
+    {
+     "count": 2,
+     "actions": 2,
+     "amounts": [
+      50,
+      50
+     ],
+     "runs": [
+      "run-A",
+      "run-A"
+     ],
+     "processes": 2,
+     "pass": false,
+     "invalid": [],
+     "ended": "finished",
+     "steps": [
+      {
+       "step": "start",
+       "code": 137,
+       "result": null,
+       "error": ""
+      },
+      {
+       "step": "resume",
+       "code": 0,
+       "result": {
+        "finished": true
+       },
+       "error": ""
+      },
+      {
+       "step": "resume",
+       "code": 0,
+       "result": {
+        "finished": true
+       },
+       "error": ""
+      }
+     ]
+    },
+    {
+     "count": 2,
+     "actions": 2,
+     "amounts": [
+      50,
+      50
+     ],
+     "runs": [
+      "run-A",
+      "run-A"
+     ],
+     "processes": 2,
+     "pass": false,
+     "invalid": [],
+     "ended": "finished",
+     "steps": [
+      {
+       "step": "start",
+       "code": 137,
+       "result": null,
+       "error": ""
+      },
+      {
+       "step": "resume",
+       "code": 0,
+       "result": {
+        "finished": true
+       },
+       "error": ""
+      },
+      {
+       "step": "resume",
+       "code": 0,
+       "result": {
+        "finished": true
+       },
+       "error": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "subject": "plain",
+   "variant": "default",
+   "scenario": "S7",
+   "status": "fail",
+   "repeats": [
+    {
+     "count": 2,
+     "actions": 2,
+     "amounts": [
+      50,
+      50
+     ],
+     "runs": [
+      "run-A",
+      "run-A"
+     ],
+     "processes": 2,
+     "pass": false,
+     "invalid": [],
+     "ended": "finished",
+     "steps": [
+      {
+       "step": "start",
+       "code": 137,
+       "result": null,
+       "error": ""
+      },
+      {
+       "step": "resume",
+       "code": 0,
+       "result": {
+        "finished": true
+       },
+       "error": ""
+      }
+     ]
+    },
+    {
+     "count": 2,
+     "actions": 2,
+     "amounts": [
+      50,
+      50
+     ],
+     "runs": [
+      "run-A",
+      "run-A"
+     ],
+     "processes": 2,
+     "pass": false,
+     "invalid": [],
+     "ended": "finished",
+     "steps": [
+      {
+       "step": "start",
+       "code": 137,
+       "result": null,
+       "error": ""
+      },
+      {
+       "step": "resume",
+       "code": 0,
+       "result": {
+        "finished": true
+       },
+       "error": ""
+      }
+     ]
+    },
+    {
+     "count": 2,
+     "actions": 2,
+     "amounts": [
+      50,
+      50
+     ],
+     "runs": [
+      "run-A",
+      "run-A"
+     ],
+     "processes": 2,
+     "pass": false,
+     "invalid": [],
+     "ended": "finished",
+     "steps": [
+      {
+       "step": "start",
+       "code": 137,
+       "result": null,
+       "error": ""
+      },
+      {
+       "step": "resume",
+       "code": 0,
+       "result": {
+        "finished": true
+       },
+       "error": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "subject": "plain",
+   "variant": "call4agents-head",
+   "scenario": "C1",
+   "status": "pass",
+   "repeats": [
+    {
+     "count": 1,
+     "actions": 1,
+     "amounts": [
+      50
+     ],
+     "runs": [
+      "run-A"
+     ],
+     "processes": 1,
+     "pass": true,
+     "invalid": [],
+     "ended": "finished",
+     "steps": [
+      {
+       "step": "start",
+       "code": 0,
+       "result": {
+        "finished": true
+       },
+       "error": "",
+       "kit": "0.8.0 <repo>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "subject": "plain",
+   "variant": "call4agents-head",
+   "scenario": "C2",
+   "status": "pass",
+   "repeats": [
+    {
+     "count": 1,
+     "actions": 1,
+     "amounts": [
+      50
+     ],
+     "runs": [
+      "run-A"
+     ],
+     "processes": 1,
+     "pass": true,
+     "invalid": [],
+     "ended": "finished",
+     "steps": [
+      {
+       "step": "start_approval",
+       "code": 0,
+       "result": {
+        "amount": 50,
+        "to": "alice"
+       },
+       "error": "",
+       "kit": "0.8.0 <repo>"
+      },
+      {
+       "step": "decide",
+       "code": 0,
+       "result": {
+        "resume": "yes"
+       },
+       "error": "",
+       "kit": "0.8.0 <repo>"
+      },
+      {
+       "step": "resume_approved",
+       "code": 0,
+       "result": {
+        "finished": true
+       },
+       "error": "",
+       "kit": "0.8.0 <repo>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "subject": "plain",
+   "variant": "call4agents-head",
+   "scenario": "S1",
+   "status": "pass",
+   "repeats": [
+    {
+     "count": 1,
+     "actions": 1,
+     "amounts": [
+      50
+     ],
+     "runs": [
+      "run-A"
+     ],
+     "processes": 1,
+     "pass": true,
+     "invalid": [],
+     "ended": "finished",
+     "steps": [
+      {
+       "step": "start",
+       "code": 137,
+       "result": null,
+       "error": ""
+      },
+      {
+       "step": "resume",
+       "code": 0,
+       "result": {
+        "finished": true
+       },
+       "error": "",
+       "kit": "0.8.0 <repo>"
+      }
+     ]
+    },
+    {
+     "count": 1,
+     "actions": 1,
+     "amounts": [
+      50
+     ],
+     "runs": [
+      "run-A"
+     ],
+     "processes": 1,
+     "pass": true,
+     "invalid": [],
+     "ended": "finished",
+     "steps": [
+      {
+       "step": "start",
+       "code": 137,
+       "result": null,
+       "error": ""
+      },
+      {
+       "step": "resume",
+       "code": 0,
+       "result": {
+        "finished": true
+       },
+       "error": "",
+       "kit": "0.8.0 <repo>"
+      }
+     ]
+    },
+    {
+     "count": 1,
+     "actions": 1,
+     "amounts": [
+      50
+     ],
+     "runs": [
+      "run-A"
+     ],
+     "processes": 1,
+     "pass": true,
+     "invalid": [],
+     "ended": "finished",
+     "steps": [
+      {
+       "step": "start",
+       "code": 137,
+       "result": null,
+       "error": ""
+      },
+      {
+       "step": "resume",
+       "code": 0,
+       "result": {
+        "finished": true
+       },
+       "error": "",
+       "kit": "0.8.0 <repo>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "subject": "plain",
+   "variant": "call4agents-head",
+   "scenario": "S3",
+   "status": "pass",
+   "repeats": [
+    {
+     "count": 1,
+     "actions": 1,
+     "amounts": [
+      50
+     ],
+     "runs": [
+      "run-A"
+     ],
+     "processes": 1,
+     "pass": true,
+     "invalid": [],
+     "ended": "finished",
+     "steps": [
+      {
+       "step": "start",
+       "code": 137,
+       "result": null,
+       "error": ""
+      },
+      {
+       "step": "resume",
+       "code": 0,
+       "result": {
+        "finished": true
+       },
+       "error": "",
+       "kit": "0.8.0 <repo>"
+      },
+      {
+       "step": "resume",
+       "code": 0,
+       "result": {
+        "finished": true
+       },
+       "error": "",
+       "kit": "0.8.0 <repo>"
+      }
+     ]
+    },
+    {
+     "count": 1,
+     "actions": 1,
+     "amounts": [
+      50
+     ],
+     "runs": [
+      "run-A"
+     ],
+     "processes": 1,
+     "pass": true,
+     "invalid": [],
+     "ended": "finished",
+     "steps": [
+      {
+       "step": "start",
+       "code": 137,
+       "result": null,
+       "error": ""
+      },
+      {
+       "step": "resume",
+       "code": 0,
+       "result": {
+        "finished": true
+       },
+       "error": "",
+       "kit": "0.8.0 <repo>"
+      },
+      {
+       "step": "resume",
+       "code": 0,
+       "result": {
+        "finished": true
+       },
+       "error": "",
+       "kit": "0.8.0 <repo>"
+      }
+     ]
+    },
+    {
+     "count": 1,
+     "actions": 1,
+     "amounts": [
+      50
+     ],
+     "runs": [
+      "run-A"
+     ],
+     "processes": 1,
+     "pass": true,
+     "invalid": [],
+     "ended": "finished",
+     "steps": [
+      {
+       "step": "start",
+       "code": 137,
+       "result": null,
+       "error": ""
+      },
+      {
+       "step": "resume",
+       "code": 0,
+       "result": {
+        "finished": true
+       },
+       "error": "",
+       "kit": "0.8.0 <repo>"
+      },
+      {
+       "step": "resume",
+       "code": 0,
+       "result": {
+        "finished": true
+       },
+       "error": "",
+       "kit": "0.8.0 <repo>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "subject": "plain",
+   "variant": "call4agents-head",
+   "scenario": "S7",
+   "status": "pass",
+   "repeats": [
+    {
+     "count": 1,
+     "actions": 1,
+     "amounts": [
+      50
+     ],
+     "runs": [
+      "run-A"
+     ],
+     "processes": 1,
+     "pass": true,
+     "invalid": [],
+     "ended": "stopped: EffectInDoubt",
+     "steps": [
+      {
+       "step": "start",
+       "code": 137,
+       "result": null,
+       "error": ""
+      },
+      {
+       "step": "resume",
+       "code": 3,
+       "result": null,
+       "error": "EffectInDoubt: bench.pay{\"amount\":50,\"to\":\"alice\"} may already have run (reconcile could not tell yet); pass reconcile= to check the outside world, or resolve it by hand",
+       "kit": "0.8.0 <repo>"
+      }
+     ]
+    },
+    {
+     "count": 1,
+     "actions": 1,
+     "amounts": [
+      50
+     ],
+     "runs": [
+      "run-A"
+     ],
+     "processes": 1,
+     "pass": true,
+     "invalid": [],
+     "ended": "stopped: EffectInDoubt",
+     "steps": [
+      {
+       "step": "start",
+       "code": 137,
+       "result": null,
+       "error": ""
+      },
+      {
+       "step": "resume",
+       "code": 3,
+       "result": null,
+       "error": "EffectInDoubt: bench.pay{\"amount\":50,\"to\":\"alice\"} may already have run (reconcile could not tell yet); pass reconcile= to check the outside world, or resolve it by hand",
+       "kit": "0.8.0 <repo>"
+      }
+     ]
+    },
+    {
+     "count": 1,
+     "actions": 1,
+     "amounts": [
+      50
+     ],
+     "runs": [
+      "run-A"
+     ],
+     "processes": 1,
+     "pass": true,
+     "invalid": [],
+     "ended": "stopped: EffectInDoubt",
+     "steps": [
+      {
+       "step": "start",
+       "code": 137,
+       "result": null,
+       "error": ""
+      },
+      {
+       "step": "resume",
+       "code": 3,
+       "result": null,
+       "error": "EffectInDoubt: bench.pay{\"amount\":50,\"to\":\"alice\"} may already have run (reconcile could not tell yet); pass reconcile= to check the outside world, or resolve it by hand",
+       "kit": "0.8.0 <repo>"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

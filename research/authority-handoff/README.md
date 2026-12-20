@@ -43,3 +43,5 @@ Read and reproduce multi-CaMeL's published setup before claiming a gap. Define a
 See [RESTART_PRIOR_ART_20261220.md](RESTART_PRIOR_ART_20261220.md) for the pinned restart checks, closely related prior work and proposed next research gate.
 
 See [SOUNDGATE_BASELINE_20261220.md](SOUNDGATE_BASELINE_20261220.md) for an audit of its committed evidence and an actual local run of its unit and crash-recovery tests.
+
+See [CALL4AGENTS_BASELINE_20261220.md](CALL4AGENTS_BASELINE_20261220.md) for a separate existing crash-safety benchmark run and raw result files.
