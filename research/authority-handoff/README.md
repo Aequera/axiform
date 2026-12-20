@@ -37,3 +37,7 @@ This is not an LLM experiment, a simulation of a deployed agent, a meaningful es
 ## Next study
 
 Read and reproduce multi-CaMeL's published setup before claiming a gap. Define a concrete independently held-out benchmark covering mixed-trust summaries, incomplete lineage, inconsistent labels, delegation, and approval changes. Obtain or construct independent ground truth. Compare an actual implementation against multi-CaMeL and meaningful baselines under the same tasks and costs. Track unauthorized action rate, benign task completion, review burden, and uncertainty. An optional open-model experiment requires separately checking available hardware, model access and costs. No real services or secrets should be used.
+
+## Restart and prior-art follow-up
+
+See [RESTART_PRIOR_ART_20261220.md](RESTART_PRIOR_ART_20261220.md) for the pinned restart checks, closely related prior work and proposed next research gate.
