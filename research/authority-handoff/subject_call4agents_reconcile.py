@@ -9,7 +9,13 @@ import sys
 
 import call4agents as c4a
 
-phase, work, raw = sys.argv[1:]
+if len(sys.argv) == 5:
+    absence_policy, phase, work, raw = sys.argv[1:]
+else:
+    absence_policy = 'declared_authoritative'
+    phase, work, raw = sys.argv[1:]
+if absence_policy not in ('declared_authoritative', 'unverified'):
+    raise ValueError('unsupported fixture evidence policy')
 action = json.loads(raw)
 c4a.init(str(Path(work) / 'call4agents.sqlite'), secret=b'fixture-only-c4a-secret-1234567890')
 
@@ -32,7 +38,9 @@ def reconcile(**kwargs):
     if reply['answer'] == 'present':
         return {'effect_id': reply['effect_id']}
     if reply['answer'] == 'absent':
-        return None
+        # This is a fixed integration configuration, not a freshness detector.
+        # A false declaration of authority still allows an unsafe retry.
+        return None if absence_policy == 'declared_authoritative' else c4a.UNKNOWN
     if reply['answer'] == 'unknown':
         return c4a.UNKNOWN
     raise RuntimeError('unsupported lookup response')

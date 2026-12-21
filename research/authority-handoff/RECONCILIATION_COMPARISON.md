@@ -1,5 +1,7 @@
 # Reconciliation under accurate, unknown and stale observations
 
+Follow-up: [evidence policy trial](EVIDENCE_POLICY_TRIAL.md) measures the safety and availability tradeoff of treating unverified absence as unknown.
+
 This is a local synthetic research trial, not an official benchmark, a product security audit, or a finding that Call4Agents is defective. It compares Axiform's experimental action workflow, which has no reconciliation API, with Call4Agents' existing reconciliation callback under specific fixture assumptions. SOUNDGATE is not included because its supported authorization/restart boundary has not been mapped to this provider-receipt interface.
 
 ## Setup
