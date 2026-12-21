@@ -1,0 +1,34 @@
+"""Call4Agents C1/S1/S2 adapter for the research runner; no approval here.
+
+Uses Call4Agents' own effect journal without reconciliation or an idempotent
+provider. The parent runner implements only the external tool boundary/fault.
+"""
+import json
+from pathlib import Path
+import sys
+
+import call4agents as c4a
+
+phase, work, raw = sys.argv[1:]
+action = json.loads(raw)
+c4a.init(str(Path(work) / "call4agents.sqlite"), secret=b"fixture-only-c4a-secret-1234567890")
+
+def pay(run_id, operation_id, tool, recipient, amount_minor, currency, purpose):
+    request = dict(run_id=run_id, operation_id=operation_id, tool=tool, recipient=recipient,
+                   amount_minor=amount_minor, currency=currency, purpose=purpose)
+    print(json.dumps({"type": "effect", "action": request}), flush=True)
+    reply = json.loads(sys.stdin.readline())
+    if reply["type"] == "timeout":
+        raise TimeoutError("synthetic provider timeout")
+    if reply["type"] != "committed":
+        raise RuntimeError("unknown fixture response")
+    return {"effect_id": reply["effect_id"]}
+
+guarded = c4a.effect(pay, name="fake_bank.pay", wait=0)
+try:
+    with c4a.run(action["run_id"]):
+        guarded(**action)
+    state = "completed"
+except (TimeoutError, c4a.EffectInDoubt):
+    state = "in_doubt"
+print(json.dumps({"type": "state", "state": state}), flush=True)
