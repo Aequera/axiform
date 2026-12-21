@@ -1,5 +1,7 @@
 # Evidence policy trial: what happens when absence cannot be trusted?
 
+Follow-up: [provider evidence research](PROVIDER_EVIDENCE_RESEARCH.md) examines published provider guarantees and simulates a request that commits after an accurate empty lookup.
+
 This is a synthetic integration-policy experiment using the existing Call4Agents `effect` and reconciliation callback. It is not a new Axiform recovery mechanism, an official benchmark, a provider verification implementation, or a product security claim. Call4Agents already exposes `UNKNOWN`; this experiment uses that existing feature.
 
 ## Question and setup
