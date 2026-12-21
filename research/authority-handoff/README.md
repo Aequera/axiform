@@ -45,3 +45,5 @@ See [RESTART_PRIOR_ART_20261220.md](RESTART_PRIOR_ART_20261220.md) for the pinne
 See [SOUNDGATE_BASELINE_20261220.md](SOUNDGATE_BASELINE_20261220.md) for an audit of its committed evidence and an actual local run of its unit and crash-recovery tests.
 
 See [CALL4AGENTS_BASELINE_20261220.md](CALL4AGENTS_BASELINE_20261220.md) for a separate existing crash-safety benchmark run and raw result files.
+
+See [AXIFORM_CRASH_TRIAL.md](AXIFORM_CRASH_TRIAL.md) for actual process-exit and controlled-overlap tests of Axiform's separate durable synthetic workflow, and why it cannot yet be faithfully submitted as a Call4Agents benchmark subject.
