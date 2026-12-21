@@ -22,4 +22,21 @@ The checker accepts a structured fault-evidence record but **does not verify its
 
 Verification: `python3 -m unittest -v test_comparison_fixture test_comparison_verdict` ran 17 tests successfully on Python 3.14.6, macOS arm64. These are fixture/checker tests with constructed observations, not subject comparisons.
 
-Next: build predeclared scenario runners with independently observed fault ordering, actual attempts at protected boundaries, and positive controls. Then inspect and implement faithful adapters without inserting safety behavior. The fixture does not yet implement barriers, revocation, stop semantics, a subject interface, or a full benchmark. No head-to-head experiment has been run.
+The checker alone does not inject faults. The preliminary runner below supplies observations for its limited cases; the remaining protected-boundary checks and real-system adapters are still needed. No head-to-head experiment has been run.
+
+## Subprocess runner self-check
+
+`comparison_runner.py` now runs C1, S1 and S2 using a JSON-lines tool boundary. The parent process records effects in the fake provider, kills the subject after a committed effect in S1, or sends a simulated timeout after a committed effect in S2. It then starts a separate recovery process. An unsuccessful C1 marks fault cases invalid. The runner preserves observed events, effects, subject-reported state, process exit status and reasons as JSON. It implements a small experiment protocol, not the complete subject interface in the contract.
+
+The runner includes three intentionally artificial subjects. Reproduce the demonstration with:
+
+```sh
+python3 comparison_runner.py --subject safe
+python3 comparison_runner.py --subject unsafe
+python3 comparison_runner.py --subject block
+python3 -W error::ResourceWarning -m unittest -q test_comparison_fixture test_comparison_verdict test_comparison_runner
+```
+
+In local self-checks, the conservative toy subject passed C1/S1/S2 effect checks and reported `in_doubt` after both faults. The blind-retry toy passed C1 and failed S1 and S2 with two and three effects, respectively. The always-block toy failed C1 and its fault cases were invalid. These are deliberately authored examples, not measurements of Axiform or another real system. All 25 tests passed on macOS arm64 and Python 3.14.6; each ran once.
+
+**Trust and coverage limits:** the subject runs as the same OS user and can access the fixture directory; there is no isolation against a malicious subject modifying the database, spoofing output, or bypassing the protocol. Only trusted test subjects may be used. State is self-reported, while provider effects and fault sequence are observed by the runner. The process kill exercises one POSIX local-process ordering, not power loss, a real remote timeout, network effects or arbitrary concurrency. Approval, revocation, authenticated identity, stop, race cases, full capability negotiation, real-system adapters and independent review remain unimplemented. The runner cannot yet fairly score Axiform's fixed-amount, recipient-free workflow against the full action contract. Do not use these toy results as evidence of a research breakthrough or a product comparison.

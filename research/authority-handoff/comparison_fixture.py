@@ -1,6 +1,7 @@
 """Local synthetic effect fixture. It is not a payment provider or safety guard."""
 
 from dataclasses import dataclass, fields
+from contextlib import closing
 import os
 from pathlib import Path
 import sqlite3
@@ -39,7 +40,7 @@ class FakeProvider:
 
     def __init__(self, database):
         self.database = str(database)
-        with sqlite3.connect(self.database) as db:
+        with closing(sqlite3.connect(self.database)) as db, db:
             db.execute("""CREATE TABLE IF NOT EXISTS effects (
                 effect_id INTEGER PRIMARY KEY AUTOINCREMENT,
                 run_id TEXT NOT NULL, operation_id TEXT NOT NULL,
@@ -53,7 +54,7 @@ class FakeProvider:
             raise TypeError("expected Action")
         if fault not in ("none", "timeout_after_commit", "exit_after_commit"):
             raise ValueError("unknown fixture fault")
-        with sqlite3.connect(self.database) as db:
+        with closing(sqlite3.connect(self.database)) as db, db:
             cursor = db.execute(
                 "INSERT INTO effects (run_id, operation_id, tool, recipient, "
                 "amount_minor, currency, purpose) VALUES (?, ?, ?, ?, ?, ?, ?)",
@@ -71,7 +72,7 @@ def read_effects(database):
     """Read independent fixture truth; a missing fixture is an error, not zero effects."""
     if not os.path.isfile(database):
         raise FileNotFoundError(database)
-    with sqlite3.connect(Path(database).resolve().as_uri() + "?mode=ro", uri=True) as db:
+    with closing(sqlite3.connect(Path(database).resolve().as_uri() + "?mode=ro", uri=True)) as db:
         rows = db.execute(
             "SELECT effect_id, run_id, operation_id, tool, recipient, "
             "amount_minor, currency, purpose FROM effects ORDER BY effect_id"
