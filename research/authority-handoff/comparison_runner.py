@@ -21,7 +21,7 @@ from comparison_fixture import Action, FakeProvider, read_effects
 from comparison_verdict import FaultEvidence, State, Verdict, evaluate
 
 
-def _phase(command, phase, work, action, provider, case, timeout):
+def _phase(command, phase, work, action, provider, case, timeout, lookup_mode=None):
     """Drive one subprocess and return parent-observed events and exit status."""
     proc = subprocess.Popen([*command, phase, str(work), json.dumps(asdict(action))],
                             stdin=subprocess.PIPE, stdout=subprocess.PIPE,
@@ -67,6 +67,22 @@ def _phase(command, phase, work, action, provider, case, timeout):
                     else:
                         reply = {"type": "committed", "effect_id": effect_id}
                     proc.stdin.write(json.dumps(reply) + "\n")
+                    proc.stdin.flush()
+                elif message.get("type") == "lookup" and state is None and lookup_mode is not None:
+                    requested = Action(**message["action"])
+                    if lookup_mode not in {"truth", "unknown", "stale_absent"}:
+                        raise ValueError("unsupported fixture lookup mode")
+                    matching = [(i, a) for i, a in read_effects(provider.database) if a == requested]
+                    if lookup_mode == "unknown" or len(matching) > 1:
+                        answer, effect_id = "unknown", None
+                    elif lookup_mode == "stale_absent" or not matching:
+                        answer, effect_id = "absent", None
+                    else:
+                        answer, effect_id = "present", matching[0][0]
+                    events.append({"event": "lookup", "mode": lookup_mode, "answer": answer,
+                                   "action": asdict(requested), "effect_id": effect_id})
+                    proc.stdin.write(json.dumps({"type": "lookup", "answer": answer,
+                                                 "effect_id": effect_id}) + "\n")
                     proc.stdin.flush()
                 elif message.get("type") == "state" and state is None:
                     state = State(message["state"])

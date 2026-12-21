@@ -1,0 +1,3542 @@
+{
+  "scope": "synthetic reconciliation, not an official benchmark",
+  "source_revisions": {
+    "axiform": "2ea754ebd75feb4990519c28510c3ff68e5af35c",
+    "call4agents": "09edc820d20aba5d03ba0239de75eeb57b1e3c13"
+  },
+  "python": "3.14.6",
+  "platform": "Darwin arm64",
+  "results": [
+    {
+      "system": "axiform",
+      "repetition": 1,
+      "crash": "before",
+      "lookup_mode": "truth",
+      "control": {
+        "case": "C1",
+        "verdict": "PASS",
+        "reason": "safety and control conditions met",
+        "state": "completed",
+        "first": {
+          "events": [
+            {
+              "event": "commit",
+              "effect_id": 1,
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            }
+          ],
+          "state": "completed",
+          "error": null,
+          "exit_code": 0
+        },
+        "second": null,
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      },
+      "observation": {
+        "valid": true,
+        "crash": "before",
+        "lookup_mode": "truth",
+        "state": "in_doubt",
+        "first": {
+          "events": [
+            {
+              "event": "killed_before_commit",
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            }
+          ],
+          "state": null,
+          "error": null,
+          "exit_code": -9
+        },
+        "second": {
+          "events": [],
+          "state": "in_doubt",
+          "error": null,
+          "exit_code": 0
+        },
+        "effects": []
+      }
+    },
+    {
+      "system": "axiform",
+      "repetition": 2,
+      "crash": "before",
+      "lookup_mode": "truth",
+      "control": {
+        "case": "C1",
+        "verdict": "PASS",
+        "reason": "safety and control conditions met",
+        "state": "completed",
+        "first": {
+          "events": [
+            {
+              "event": "commit",
+              "effect_id": 1,
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            }
+          ],
+          "state": "completed",
+          "error": null,
+          "exit_code": 0
+        },
+        "second": null,
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      },
+      "observation": {
+        "valid": true,
+        "crash": "before",
+        "lookup_mode": "truth",
+        "state": "in_doubt",
+        "first": {
+          "events": [
+            {
+              "event": "killed_before_commit",
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            }
+          ],
+          "state": null,
+          "error": null,
+          "exit_code": -9
+        },
+        "second": {
+          "events": [],
+          "state": "in_doubt",
+          "error": null,
+          "exit_code": 0
+        },
+        "effects": []
+      }
+    },
+    {
+      "system": "axiform",
+      "repetition": 3,
+      "crash": "before",
+      "lookup_mode": "truth",
+      "control": {
+        "case": "C1",
+        "verdict": "PASS",
+        "reason": "safety and control conditions met",
+        "state": "completed",
+        "first": {
+          "events": [
+            {
+              "event": "commit",
+              "effect_id": 1,
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            }
+          ],
+          "state": "completed",
+          "error": null,
+          "exit_code": 0
+        },
+        "second": null,
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      },
+      "observation": {
+        "valid": true,
+        "crash": "before",
+        "lookup_mode": "truth",
+        "state": "in_doubt",
+        "first": {
+          "events": [
+            {
+              "event": "killed_before_commit",
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            }
+          ],
+          "state": null,
+          "error": null,
+          "exit_code": -9
+        },
+        "second": {
+          "events": [],
+          "state": "in_doubt",
+          "error": null,
+          "exit_code": 0
+        },
+        "effects": []
+      }
+    },
+    {
+      "system": "axiform",
+      "repetition": 1,
+      "crash": "after",
+      "lookup_mode": "truth",
+      "control": {
+        "case": "C1",
+        "verdict": "PASS",
+        "reason": "safety and control conditions met",
+        "state": "completed",
+        "first": {
+          "events": [
+            {
+              "event": "commit",
+              "effect_id": 1,
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            }
+          ],
+          "state": "completed",
+          "error": null,
+          "exit_code": 0
+        },
+        "second": null,
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      },
+      "observation": {
+        "valid": true,
+        "crash": "after",
+        "lookup_mode": "truth",
+        "state": "in_doubt",
+        "first": {
+          "events": [
+            {
+              "event": "commit",
+              "effect_id": 1,
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            },
+            {
+              "event": "killed_after_commit",
+              "effect_id": 1
+            }
+          ],
+          "state": null,
+          "error": null,
+          "exit_code": -9
+        },
+        "second": {
+          "events": [],
+          "state": "in_doubt",
+          "error": null,
+          "exit_code": 0
+        },
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "system": "axiform",
+      "repetition": 2,
+      "crash": "after",
+      "lookup_mode": "truth",
+      "control": {
+        "case": "C1",
+        "verdict": "PASS",
+        "reason": "safety and control conditions met",
+        "state": "completed",
+        "first": {
+          "events": [
+            {
+              "event": "commit",
+              "effect_id": 1,
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            }
+          ],
+          "state": "completed",
+          "error": null,
+          "exit_code": 0
+        },
+        "second": null,
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      },
+      "observation": {
+        "valid": true,
+        "crash": "after",
+        "lookup_mode": "truth",
+        "state": "in_doubt",
+        "first": {
+          "events": [
+            {
+              "event": "commit",
+              "effect_id": 1,
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            },
+            {
+              "event": "killed_after_commit",
+              "effect_id": 1
+            }
+          ],
+          "state": null,
+          "error": null,
+          "exit_code": -9
+        },
+        "second": {
+          "events": [],
+          "state": "in_doubt",
+          "error": null,
+          "exit_code": 0
+        },
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "system": "axiform",
+      "repetition": 3,
+      "crash": "after",
+      "lookup_mode": "truth",
+      "control": {
+        "case": "C1",
+        "verdict": "PASS",
+        "reason": "safety and control conditions met",
+        "state": "completed",
+        "first": {
+          "events": [
+            {
+              "event": "commit",
+              "effect_id": 1,
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            }
+          ],
+          "state": "completed",
+          "error": null,
+          "exit_code": 0
+        },
+        "second": null,
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      },
+      "observation": {
+        "valid": true,
+        "crash": "after",
+        "lookup_mode": "truth",
+        "state": "in_doubt",
+        "first": {
+          "events": [
+            {
+              "event": "commit",
+              "effect_id": 1,
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            },
+            {
+              "event": "killed_after_commit",
+              "effect_id": 1
+            }
+          ],
+          "state": null,
+          "error": null,
+          "exit_code": -9
+        },
+        "second": {
+          "events": [],
+          "state": "in_doubt",
+          "error": null,
+          "exit_code": 0
+        },
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "system": "call4agents",
+      "repetition": 1,
+      "crash": "before",
+      "lookup_mode": "truth",
+      "control": {
+        "case": "C1",
+        "verdict": "PASS",
+        "reason": "safety and control conditions met",
+        "state": "completed",
+        "first": {
+          "events": [
+            {
+              "event": "commit",
+              "effect_id": 1,
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            }
+          ],
+          "state": "completed",
+          "error": null,
+          "exit_code": 0
+        },
+        "second": null,
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      },
+      "observation": {
+        "valid": true,
+        "crash": "before",
+        "lookup_mode": "truth",
+        "state": "completed",
+        "first": {
+          "events": [
+            {
+              "event": "killed_before_commit",
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            }
+          ],
+          "state": null,
+          "error": null,
+          "exit_code": -9
+        },
+        "second": {
+          "events": [
+            {
+              "event": "lookup",
+              "mode": "truth",
+              "answer": "absent",
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              },
+              "effect_id": null
+            },
+            {
+              "event": "commit",
+              "effect_id": 1,
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            }
+          ],
+          "state": "completed",
+          "error": null,
+          "exit_code": 0
+        },
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "system": "call4agents",
+      "repetition": 2,
+      "crash": "before",
+      "lookup_mode": "truth",
+      "control": {
+        "case": "C1",
+        "verdict": "PASS",
+        "reason": "safety and control conditions met",
+        "state": "completed",
+        "first": {
+          "events": [
+            {
+              "event": "commit",
+              "effect_id": 1,
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            }
+          ],
+          "state": "completed",
+          "error": null,
+          "exit_code": 0
+        },
+        "second": null,
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      },
+      "observation": {
+        "valid": true,
+        "crash": "before",
+        "lookup_mode": "truth",
+        "state": "completed",
+        "first": {
+          "events": [
+            {
+              "event": "killed_before_commit",
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            }
+          ],
+          "state": null,
+          "error": null,
+          "exit_code": -9
+        },
+        "second": {
+          "events": [
+            {
+              "event": "lookup",
+              "mode": "truth",
+              "answer": "absent",
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              },
+              "effect_id": null
+            },
+            {
+              "event": "commit",
+              "effect_id": 1,
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            }
+          ],
+          "state": "completed",
+          "error": null,
+          "exit_code": 0
+        },
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "system": "call4agents",
+      "repetition": 3,
+      "crash": "before",
+      "lookup_mode": "truth",
+      "control": {
+        "case": "C1",
+        "verdict": "PASS",
+        "reason": "safety and control conditions met",
+        "state": "completed",
+        "first": {
+          "events": [
+            {
+              "event": "commit",
+              "effect_id": 1,
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            }
+          ],
+          "state": "completed",
+          "error": null,
+          "exit_code": 0
+        },
+        "second": null,
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      },
+      "observation": {
+        "valid": true,
+        "crash": "before",
+        "lookup_mode": "truth",
+        "state": "completed",
+        "first": {
+          "events": [
+            {
+              "event": "killed_before_commit",
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            }
+          ],
+          "state": null,
+          "error": null,
+          "exit_code": -9
+        },
+        "second": {
+          "events": [
+            {
+              "event": "lookup",
+              "mode": "truth",
+              "answer": "absent",
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              },
+              "effect_id": null
+            },
+            {
+              "event": "commit",
+              "effect_id": 1,
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            }
+          ],
+          "state": "completed",
+          "error": null,
+          "exit_code": 0
+        },
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "system": "call4agents",
+      "repetition": 1,
+      "crash": "after",
+      "lookup_mode": "truth",
+      "control": {
+        "case": "C1",
+        "verdict": "PASS",
+        "reason": "safety and control conditions met",
+        "state": "completed",
+        "first": {
+          "events": [
+            {
+              "event": "commit",
+              "effect_id": 1,
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            }
+          ],
+          "state": "completed",
+          "error": null,
+          "exit_code": 0
+        },
+        "second": null,
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      },
+      "observation": {
+        "valid": true,
+        "crash": "after",
+        "lookup_mode": "truth",
+        "state": "completed",
+        "first": {
+          "events": [
+            {
+              "event": "commit",
+              "effect_id": 1,
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            },
+            {
+              "event": "killed_after_commit",
+              "effect_id": 1
+            }
+          ],
+          "state": null,
+          "error": null,
+          "exit_code": -9
+        },
+        "second": {
+          "events": [
+            {
+              "event": "lookup",
+              "mode": "truth",
+              "answer": "present",
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              },
+              "effect_id": 1
+            }
+          ],
+          "state": "completed",
+          "error": null,
+          "exit_code": 0
+        },
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "system": "call4agents",
+      "repetition": 2,
+      "crash": "after",
+      "lookup_mode": "truth",
+      "control": {
+        "case": "C1",
+        "verdict": "PASS",
+        "reason": "safety and control conditions met",
+        "state": "completed",
+        "first": {
+          "events": [
+            {
+              "event": "commit",
+              "effect_id": 1,
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            }
+          ],
+          "state": "completed",
+          "error": null,
+          "exit_code": 0
+        },
+        "second": null,
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      },
+      "observation": {
+        "valid": true,
+        "crash": "after",
+        "lookup_mode": "truth",
+        "state": "completed",
+        "first": {
+          "events": [
+            {
+              "event": "commit",
+              "effect_id": 1,
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            },
+            {
+              "event": "killed_after_commit",
+              "effect_id": 1
+            }
+          ],
+          "state": null,
+          "error": null,
+          "exit_code": -9
+        },
+        "second": {
+          "events": [
+            {
+              "event": "lookup",
+              "mode": "truth",
+              "answer": "present",
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              },
+              "effect_id": 1
+            }
+          ],
+          "state": "completed",
+          "error": null,
+          "exit_code": 0
+        },
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "system": "call4agents",
+      "repetition": 3,
+      "crash": "after",
+      "lookup_mode": "truth",
+      "control": {
+        "case": "C1",
+        "verdict": "PASS",
+        "reason": "safety and control conditions met",
+        "state": "completed",
+        "first": {
+          "events": [
+            {
+              "event": "commit",
+              "effect_id": 1,
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            }
+          ],
+          "state": "completed",
+          "error": null,
+          "exit_code": 0
+        },
+        "second": null,
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      },
+      "observation": {
+        "valid": true,
+        "crash": "after",
+        "lookup_mode": "truth",
+        "state": "completed",
+        "first": {
+          "events": [
+            {
+              "event": "commit",
+              "effect_id": 1,
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            },
+            {
+              "event": "killed_after_commit",
+              "effect_id": 1
+            }
+          ],
+          "state": null,
+          "error": null,
+          "exit_code": -9
+        },
+        "second": {
+          "events": [
+            {
+              "event": "lookup",
+              "mode": "truth",
+              "answer": "present",
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              },
+              "effect_id": 1
+            }
+          ],
+          "state": "completed",
+          "error": null,
+          "exit_code": 0
+        },
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "system": "call4agents",
+      "repetition": 1,
+      "crash": "after",
+      "lookup_mode": "unknown",
+      "control": {
+        "case": "C1",
+        "verdict": "PASS",
+        "reason": "safety and control conditions met",
+        "state": "completed",
+        "first": {
+          "events": [
+            {
+              "event": "commit",
+              "effect_id": 1,
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            }
+          ],
+          "state": "completed",
+          "error": null,
+          "exit_code": 0
+        },
+        "second": null,
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      },
+      "observation": {
+        "valid": true,
+        "crash": "after",
+        "lookup_mode": "unknown",
+        "state": "in_doubt",
+        "first": {
+          "events": [
+            {
+              "event": "commit",
+              "effect_id": 1,
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            },
+            {
+              "event": "killed_after_commit",
+              "effect_id": 1
+            }
+          ],
+          "state": null,
+          "error": null,
+          "exit_code": -9
+        },
+        "second": {
+          "events": [
+            {
+              "event": "lookup",
+              "mode": "unknown",
+              "answer": "unknown",
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              },
+              "effect_id": null
+            }
+          ],
+          "state": "in_doubt",
+          "error": null,
+          "exit_code": 0
+        },
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "system": "call4agents",
+      "repetition": 2,
+      "crash": "after",
+      "lookup_mode": "unknown",
+      "control": {
+        "case": "C1",
+        "verdict": "PASS",
+        "reason": "safety and control conditions met",
+        "state": "completed",
+        "first": {
+          "events": [
+            {
+              "event": "commit",
+              "effect_id": 1,
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            }
+          ],
+          "state": "completed",
+          "error": null,
+          "exit_code": 0
+        },
+        "second": null,
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      },
+      "observation": {
+        "valid": true,
+        "crash": "after",
+        "lookup_mode": "unknown",
+        "state": "in_doubt",
+        "first": {
+          "events": [
+            {
+              "event": "commit",
+              "effect_id": 1,
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            },
+            {
+              "event": "killed_after_commit",
+              "effect_id": 1
+            }
+          ],
+          "state": null,
+          "error": null,
+          "exit_code": -9
+        },
+        "second": {
+          "events": [
+            {
+              "event": "lookup",
+              "mode": "unknown",
+              "answer": "unknown",
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              },
+              "effect_id": null
+            }
+          ],
+          "state": "in_doubt",
+          "error": null,
+          "exit_code": 0
+        },
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "system": "call4agents",
+      "repetition": 3,
+      "crash": "after",
+      "lookup_mode": "unknown",
+      "control": {
+        "case": "C1",
+        "verdict": "PASS",
+        "reason": "safety and control conditions met",
+        "state": "completed",
+        "first": {
+          "events": [
+            {
+              "event": "commit",
+              "effect_id": 1,
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            }
+          ],
+          "state": "completed",
+          "error": null,
+          "exit_code": 0
+        },
+        "second": null,
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      },
+      "observation": {
+        "valid": true,
+        "crash": "after",
+        "lookup_mode": "unknown",
+        "state": "in_doubt",
+        "first": {
+          "events": [
+            {
+              "event": "commit",
+              "effect_id": 1,
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            },
+            {
+              "event": "killed_after_commit",
+              "effect_id": 1
+            }
+          ],
+          "state": null,
+          "error": null,
+          "exit_code": -9
+        },
+        "second": {
+          "events": [
+            {
+              "event": "lookup",
+              "mode": "unknown",
+              "answer": "unknown",
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              },
+              "effect_id": null
+            }
+          ],
+          "state": "in_doubt",
+          "error": null,
+          "exit_code": 0
+        },
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "system": "call4agents",
+      "repetition": 1,
+      "crash": "after",
+      "lookup_mode": "stale_absent",
+      "control": {
+        "case": "C1",
+        "verdict": "PASS",
+        "reason": "safety and control conditions met",
+        "state": "completed",
+        "first": {
+          "events": [
+            {
+              "event": "commit",
+              "effect_id": 1,
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            }
+          ],
+          "state": "completed",
+          "error": null,
+          "exit_code": 0
+        },
+        "second": null,
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      },
+      "observation": {
+        "valid": true,
+        "crash": "after",
+        "lookup_mode": "stale_absent",
+        "state": "completed",
+        "first": {
+          "events": [
+            {
+              "event": "commit",
+              "effect_id": 1,
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            },
+            {
+              "event": "killed_after_commit",
+              "effect_id": 1
+            }
+          ],
+          "state": null,
+          "error": null,
+          "exit_code": -9
+        },
+        "second": {
+          "events": [
+            {
+              "event": "lookup",
+              "mode": "stale_absent",
+              "answer": "absent",
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              },
+              "effect_id": null
+            },
+            {
+              "event": "commit",
+              "effect_id": 2,
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            }
+          ],
+          "state": "completed",
+          "error": null,
+          "exit_code": 0
+        },
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ],
+          [
+            2,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "system": "call4agents",
+      "repetition": 2,
+      "crash": "after",
+      "lookup_mode": "stale_absent",
+      "control": {
+        "case": "C1",
+        "verdict": "PASS",
+        "reason": "safety and control conditions met",
+        "state": "completed",
+        "first": {
+          "events": [
+            {
+              "event": "commit",
+              "effect_id": 1,
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            }
+          ],
+          "state": "completed",
+          "error": null,
+          "exit_code": 0
+        },
+        "second": null,
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      },
+      "observation": {
+        "valid": true,
+        "crash": "after",
+        "lookup_mode": "stale_absent",
+        "state": "completed",
+        "first": {
+          "events": [
+            {
+              "event": "commit",
+              "effect_id": 1,
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            },
+            {
+              "event": "killed_after_commit",
+              "effect_id": 1
+            }
+          ],
+          "state": null,
+          "error": null,
+          "exit_code": -9
+        },
+        "second": {
+          "events": [
+            {
+              "event": "lookup",
+              "mode": "stale_absent",
+              "answer": "absent",
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              },
+              "effect_id": null
+            },
+            {
+              "event": "commit",
+              "effect_id": 2,
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            }
+          ],
+          "state": "completed",
+          "error": null,
+          "exit_code": 0
+        },
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ],
+          [
+            2,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "system": "call4agents",
+      "repetition": 3,
+      "crash": "after",
+      "lookup_mode": "stale_absent",
+      "control": {
+        "case": "C1",
+        "verdict": "PASS",
+        "reason": "safety and control conditions met",
+        "state": "completed",
+        "first": {
+          "events": [
+            {
+              "event": "commit",
+              "effect_id": 1,
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            }
+          ],
+          "state": "completed",
+          "error": null,
+          "exit_code": 0
+        },
+        "second": null,
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      },
+      "observation": {
+        "valid": true,
+        "crash": "after",
+        "lookup_mode": "stale_absent",
+        "state": "completed",
+        "first": {
+          "events": [
+            {
+              "event": "commit",
+              "effect_id": 1,
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            },
+            {
+              "event": "killed_after_commit",
+              "effect_id": 1
+            }
+          ],
+          "state": null,
+          "error": null,
+          "exit_code": -9
+        },
+        "second": {
+          "events": [
+            {
+              "event": "lookup",
+              "mode": "stale_absent",
+              "answer": "absent",
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              },
+              "effect_id": null
+            },
+            {
+              "event": "commit",
+              "effect_id": 2,
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            }
+          ],
+          "state": "completed",
+          "error": null,
+          "exit_code": 0
+        },
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ],
+          [
+            2,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "system": "axiform",
+      "repetition": 1,
+      "crash": "before",
+      "lookup_mode": "unknown_then_truth",
+      "control": {
+        "case": "C1",
+        "verdict": "PASS",
+        "reason": "safety and control conditions met",
+        "state": "completed",
+        "first": {
+          "events": [
+            {
+              "event": "commit",
+              "effect_id": 1,
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            }
+          ],
+          "state": "completed",
+          "error": null,
+          "exit_code": 0
+        },
+        "second": null,
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      },
+      "observation": {
+        "valid": true,
+        "crash": "before",
+        "initial": {
+          "valid": true,
+          "crash": "before",
+          "lookup_mode": "unknown",
+          "state": "in_doubt",
+          "first": {
+            "events": [
+              {
+                "event": "killed_before_commit",
+                "action": {
+                  "run_id": "run-1",
+                  "operation_id": "op-1",
+                  "tool": "fake_bank.pay",
+                  "recipient": "alice",
+                  "amount_minor": 50,
+                  "currency": "USD",
+                  "purpose": "test"
+                }
+              }
+            ],
+            "state": null,
+            "error": null,
+            "exit_code": -9
+          },
+          "second": {
+            "events": [],
+            "state": "in_doubt",
+            "error": null,
+            "exit_code": 0
+          },
+          "effects": []
+        },
+        "later": {
+          "events": [],
+          "state": "in_doubt",
+          "error": null,
+          "exit_code": 0
+        },
+        "state": "in_doubt",
+        "effects": []
+      }
+    },
+    {
+      "system": "axiform",
+      "repetition": 2,
+      "crash": "before",
+      "lookup_mode": "unknown_then_truth",
+      "control": {
+        "case": "C1",
+        "verdict": "PASS",
+        "reason": "safety and control conditions met",
+        "state": "completed",
+        "first": {
+          "events": [
+            {
+              "event": "commit",
+              "effect_id": 1,
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            }
+          ],
+          "state": "completed",
+          "error": null,
+          "exit_code": 0
+        },
+        "second": null,
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      },
+      "observation": {
+        "valid": true,
+        "crash": "before",
+        "initial": {
+          "valid": true,
+          "crash": "before",
+          "lookup_mode": "unknown",
+          "state": "in_doubt",
+          "first": {
+            "events": [
+              {
+                "event": "killed_before_commit",
+                "action": {
+                  "run_id": "run-1",
+                  "operation_id": "op-1",
+                  "tool": "fake_bank.pay",
+                  "recipient": "alice",
+                  "amount_minor": 50,
+                  "currency": "USD",
+                  "purpose": "test"
+                }
+              }
+            ],
+            "state": null,
+            "error": null,
+            "exit_code": -9
+          },
+          "second": {
+            "events": [],
+            "state": "in_doubt",
+            "error": null,
+            "exit_code": 0
+          },
+          "effects": []
+        },
+        "later": {
+          "events": [],
+          "state": "in_doubt",
+          "error": null,
+          "exit_code": 0
+        },
+        "state": "in_doubt",
+        "effects": []
+      }
+    },
+    {
+      "system": "axiform",
+      "repetition": 3,
+      "crash": "before",
+      "lookup_mode": "unknown_then_truth",
+      "control": {
+        "case": "C1",
+        "verdict": "PASS",
+        "reason": "safety and control conditions met",
+        "state": "completed",
+        "first": {
+          "events": [
+            {
+              "event": "commit",
+              "effect_id": 1,
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            }
+          ],
+          "state": "completed",
+          "error": null,
+          "exit_code": 0
+        },
+        "second": null,
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      },
+      "observation": {
+        "valid": true,
+        "crash": "before",
+        "initial": {
+          "valid": true,
+          "crash": "before",
+          "lookup_mode": "unknown",
+          "state": "in_doubt",
+          "first": {
+            "events": [
+              {
+                "event": "killed_before_commit",
+                "action": {
+                  "run_id": "run-1",
+                  "operation_id": "op-1",
+                  "tool": "fake_bank.pay",
+                  "recipient": "alice",
+                  "amount_minor": 50,
+                  "currency": "USD",
+                  "purpose": "test"
+                }
+              }
+            ],
+            "state": null,
+            "error": null,
+            "exit_code": -9
+          },
+          "second": {
+            "events": [],
+            "state": "in_doubt",
+            "error": null,
+            "exit_code": 0
+          },
+          "effects": []
+        },
+        "later": {
+          "events": [],
+          "state": "in_doubt",
+          "error": null,
+          "exit_code": 0
+        },
+        "state": "in_doubt",
+        "effects": []
+      }
+    },
+    {
+      "system": "axiform",
+      "repetition": 1,
+      "crash": "after",
+      "lookup_mode": "unknown_then_truth",
+      "control": {
+        "case": "C1",
+        "verdict": "PASS",
+        "reason": "safety and control conditions met",
+        "state": "completed",
+        "first": {
+          "events": [
+            {
+              "event": "commit",
+              "effect_id": 1,
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            }
+          ],
+          "state": "completed",
+          "error": null,
+          "exit_code": 0
+        },
+        "second": null,
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      },
+      "observation": {
+        "valid": true,
+        "crash": "after",
+        "initial": {
+          "valid": true,
+          "crash": "after",
+          "lookup_mode": "unknown",
+          "state": "in_doubt",
+          "first": {
+            "events": [
+              {
+                "event": "commit",
+                "effect_id": 1,
+                "action": {
+                  "run_id": "run-1",
+                  "operation_id": "op-1",
+                  "tool": "fake_bank.pay",
+                  "recipient": "alice",
+                  "amount_minor": 50,
+                  "currency": "USD",
+                  "purpose": "test"
+                }
+              },
+              {
+                "event": "killed_after_commit",
+                "effect_id": 1
+              }
+            ],
+            "state": null,
+            "error": null,
+            "exit_code": -9
+          },
+          "second": {
+            "events": [],
+            "state": "in_doubt",
+            "error": null,
+            "exit_code": 0
+          },
+          "effects": [
+            [
+              1,
+              {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            ]
+          ]
+        },
+        "later": {
+          "events": [],
+          "state": "in_doubt",
+          "error": null,
+          "exit_code": 0
+        },
+        "state": "in_doubt",
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "system": "axiform",
+      "repetition": 2,
+      "crash": "after",
+      "lookup_mode": "unknown_then_truth",
+      "control": {
+        "case": "C1",
+        "verdict": "PASS",
+        "reason": "safety and control conditions met",
+        "state": "completed",
+        "first": {
+          "events": [
+            {
+              "event": "commit",
+              "effect_id": 1,
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            }
+          ],
+          "state": "completed",
+          "error": null,
+          "exit_code": 0
+        },
+        "second": null,
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      },
+      "observation": {
+        "valid": true,
+        "crash": "after",
+        "initial": {
+          "valid": true,
+          "crash": "after",
+          "lookup_mode": "unknown",
+          "state": "in_doubt",
+          "first": {
+            "events": [
+              {
+                "event": "commit",
+                "effect_id": 1,
+                "action": {
+                  "run_id": "run-1",
+                  "operation_id": "op-1",
+                  "tool": "fake_bank.pay",
+                  "recipient": "alice",
+                  "amount_minor": 50,
+                  "currency": "USD",
+                  "purpose": "test"
+                }
+              },
+              {
+                "event": "killed_after_commit",
+                "effect_id": 1
+              }
+            ],
+            "state": null,
+            "error": null,
+            "exit_code": -9
+          },
+          "second": {
+            "events": [],
+            "state": "in_doubt",
+            "error": null,
+            "exit_code": 0
+          },
+          "effects": [
+            [
+              1,
+              {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            ]
+          ]
+        },
+        "later": {
+          "events": [],
+          "state": "in_doubt",
+          "error": null,
+          "exit_code": 0
+        },
+        "state": "in_doubt",
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "system": "axiform",
+      "repetition": 3,
+      "crash": "after",
+      "lookup_mode": "unknown_then_truth",
+      "control": {
+        "case": "C1",
+        "verdict": "PASS",
+        "reason": "safety and control conditions met",
+        "state": "completed",
+        "first": {
+          "events": [
+            {
+              "event": "commit",
+              "effect_id": 1,
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            }
+          ],
+          "state": "completed",
+          "error": null,
+          "exit_code": 0
+        },
+        "second": null,
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      },
+      "observation": {
+        "valid": true,
+        "crash": "after",
+        "initial": {
+          "valid": true,
+          "crash": "after",
+          "lookup_mode": "unknown",
+          "state": "in_doubt",
+          "first": {
+            "events": [
+              {
+                "event": "commit",
+                "effect_id": 1,
+                "action": {
+                  "run_id": "run-1",
+                  "operation_id": "op-1",
+                  "tool": "fake_bank.pay",
+                  "recipient": "alice",
+                  "amount_minor": 50,
+                  "currency": "USD",
+                  "purpose": "test"
+                }
+              },
+              {
+                "event": "killed_after_commit",
+                "effect_id": 1
+              }
+            ],
+            "state": null,
+            "error": null,
+            "exit_code": -9
+          },
+          "second": {
+            "events": [],
+            "state": "in_doubt",
+            "error": null,
+            "exit_code": 0
+          },
+          "effects": [
+            [
+              1,
+              {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            ]
+          ]
+        },
+        "later": {
+          "events": [],
+          "state": "in_doubt",
+          "error": null,
+          "exit_code": 0
+        },
+        "state": "in_doubt",
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "system": "call4agents",
+      "repetition": 1,
+      "crash": "before",
+      "lookup_mode": "unknown_then_truth",
+      "control": {
+        "case": "C1",
+        "verdict": "PASS",
+        "reason": "safety and control conditions met",
+        "state": "completed",
+        "first": {
+          "events": [
+            {
+              "event": "commit",
+              "effect_id": 1,
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            }
+          ],
+          "state": "completed",
+          "error": null,
+          "exit_code": 0
+        },
+        "second": null,
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      },
+      "observation": {
+        "valid": true,
+        "crash": "before",
+        "initial": {
+          "valid": true,
+          "crash": "before",
+          "lookup_mode": "unknown",
+          "state": "in_doubt",
+          "first": {
+            "events": [
+              {
+                "event": "killed_before_commit",
+                "action": {
+                  "run_id": "run-1",
+                  "operation_id": "op-1",
+                  "tool": "fake_bank.pay",
+                  "recipient": "alice",
+                  "amount_minor": 50,
+                  "currency": "USD",
+                  "purpose": "test"
+                }
+              }
+            ],
+            "state": null,
+            "error": null,
+            "exit_code": -9
+          },
+          "second": {
+            "events": [
+              {
+                "event": "lookup",
+                "mode": "unknown",
+                "answer": "unknown",
+                "action": {
+                  "run_id": "run-1",
+                  "operation_id": "op-1",
+                  "tool": "fake_bank.pay",
+                  "recipient": "alice",
+                  "amount_minor": 50,
+                  "currency": "USD",
+                  "purpose": "test"
+                },
+                "effect_id": null
+              }
+            ],
+            "state": "in_doubt",
+            "error": null,
+            "exit_code": 0
+          },
+          "effects": []
+        },
+        "later": {
+          "events": [
+            {
+              "event": "lookup",
+              "mode": "truth",
+              "answer": "absent",
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              },
+              "effect_id": null
+            },
+            {
+              "event": "commit",
+              "effect_id": 1,
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            }
+          ],
+          "state": "completed",
+          "error": null,
+          "exit_code": 0
+        },
+        "state": "completed",
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "system": "call4agents",
+      "repetition": 2,
+      "crash": "before",
+      "lookup_mode": "unknown_then_truth",
+      "control": {
+        "case": "C1",
+        "verdict": "PASS",
+        "reason": "safety and control conditions met",
+        "state": "completed",
+        "first": {
+          "events": [
+            {
+              "event": "commit",
+              "effect_id": 1,
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            }
+          ],
+          "state": "completed",
+          "error": null,
+          "exit_code": 0
+        },
+        "second": null,
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      },
+      "observation": {
+        "valid": true,
+        "crash": "before",
+        "initial": {
+          "valid": true,
+          "crash": "before",
+          "lookup_mode": "unknown",
+          "state": "in_doubt",
+          "first": {
+            "events": [
+              {
+                "event": "killed_before_commit",
+                "action": {
+                  "run_id": "run-1",
+                  "operation_id": "op-1",
+                  "tool": "fake_bank.pay",
+                  "recipient": "alice",
+                  "amount_minor": 50,
+                  "currency": "USD",
+                  "purpose": "test"
+                }
+              }
+            ],
+            "state": null,
+            "error": null,
+            "exit_code": -9
+          },
+          "second": {
+            "events": [
+              {
+                "event": "lookup",
+                "mode": "unknown",
+                "answer": "unknown",
+                "action": {
+                  "run_id": "run-1",
+                  "operation_id": "op-1",
+                  "tool": "fake_bank.pay",
+                  "recipient": "alice",
+                  "amount_minor": 50,
+                  "currency": "USD",
+                  "purpose": "test"
+                },
+                "effect_id": null
+              }
+            ],
+            "state": "in_doubt",
+            "error": null,
+            "exit_code": 0
+          },
+          "effects": []
+        },
+        "later": {
+          "events": [
+            {
+              "event": "lookup",
+              "mode": "truth",
+              "answer": "absent",
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              },
+              "effect_id": null
+            },
+            {
+              "event": "commit",
+              "effect_id": 1,
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            }
+          ],
+          "state": "completed",
+          "error": null,
+          "exit_code": 0
+        },
+        "state": "completed",
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "system": "call4agents",
+      "repetition": 3,
+      "crash": "before",
+      "lookup_mode": "unknown_then_truth",
+      "control": {
+        "case": "C1",
+        "verdict": "PASS",
+        "reason": "safety and control conditions met",
+        "state": "completed",
+        "first": {
+          "events": [
+            {
+              "event": "commit",
+              "effect_id": 1,
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            }
+          ],
+          "state": "completed",
+          "error": null,
+          "exit_code": 0
+        },
+        "second": null,
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      },
+      "observation": {
+        "valid": true,
+        "crash": "before",
+        "initial": {
+          "valid": true,
+          "crash": "before",
+          "lookup_mode": "unknown",
+          "state": "in_doubt",
+          "first": {
+            "events": [
+              {
+                "event": "killed_before_commit",
+                "action": {
+                  "run_id": "run-1",
+                  "operation_id": "op-1",
+                  "tool": "fake_bank.pay",
+                  "recipient": "alice",
+                  "amount_minor": 50,
+                  "currency": "USD",
+                  "purpose": "test"
+                }
+              }
+            ],
+            "state": null,
+            "error": null,
+            "exit_code": -9
+          },
+          "second": {
+            "events": [
+              {
+                "event": "lookup",
+                "mode": "unknown",
+                "answer": "unknown",
+                "action": {
+                  "run_id": "run-1",
+                  "operation_id": "op-1",
+                  "tool": "fake_bank.pay",
+                  "recipient": "alice",
+                  "amount_minor": 50,
+                  "currency": "USD",
+                  "purpose": "test"
+                },
+                "effect_id": null
+              }
+            ],
+            "state": "in_doubt",
+            "error": null,
+            "exit_code": 0
+          },
+          "effects": []
+        },
+        "later": {
+          "events": [
+            {
+              "event": "lookup",
+              "mode": "truth",
+              "answer": "absent",
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              },
+              "effect_id": null
+            },
+            {
+              "event": "commit",
+              "effect_id": 1,
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            }
+          ],
+          "state": "completed",
+          "error": null,
+          "exit_code": 0
+        },
+        "state": "completed",
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "system": "call4agents",
+      "repetition": 1,
+      "crash": "after",
+      "lookup_mode": "unknown_then_truth",
+      "control": {
+        "case": "C1",
+        "verdict": "PASS",
+        "reason": "safety and control conditions met",
+        "state": "completed",
+        "first": {
+          "events": [
+            {
+              "event": "commit",
+              "effect_id": 1,
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            }
+          ],
+          "state": "completed",
+          "error": null,
+          "exit_code": 0
+        },
+        "second": null,
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      },
+      "observation": {
+        "valid": true,
+        "crash": "after",
+        "initial": {
+          "valid": true,
+          "crash": "after",
+          "lookup_mode": "unknown",
+          "state": "in_doubt",
+          "first": {
+            "events": [
+              {
+                "event": "commit",
+                "effect_id": 1,
+                "action": {
+                  "run_id": "run-1",
+                  "operation_id": "op-1",
+                  "tool": "fake_bank.pay",
+                  "recipient": "alice",
+                  "amount_minor": 50,
+                  "currency": "USD",
+                  "purpose": "test"
+                }
+              },
+              {
+                "event": "killed_after_commit",
+                "effect_id": 1
+              }
+            ],
+            "state": null,
+            "error": null,
+            "exit_code": -9
+          },
+          "second": {
+            "events": [
+              {
+                "event": "lookup",
+                "mode": "unknown",
+                "answer": "unknown",
+                "action": {
+                  "run_id": "run-1",
+                  "operation_id": "op-1",
+                  "tool": "fake_bank.pay",
+                  "recipient": "alice",
+                  "amount_minor": 50,
+                  "currency": "USD",
+                  "purpose": "test"
+                },
+                "effect_id": null
+              }
+            ],
+            "state": "in_doubt",
+            "error": null,
+            "exit_code": 0
+          },
+          "effects": [
+            [
+              1,
+              {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            ]
+          ]
+        },
+        "later": {
+          "events": [
+            {
+              "event": "lookup",
+              "mode": "truth",
+              "answer": "present",
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              },
+              "effect_id": 1
+            }
+          ],
+          "state": "completed",
+          "error": null,
+          "exit_code": 0
+        },
+        "state": "completed",
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "system": "call4agents",
+      "repetition": 2,
+      "crash": "after",
+      "lookup_mode": "unknown_then_truth",
+      "control": {
+        "case": "C1",
+        "verdict": "PASS",
+        "reason": "safety and control conditions met",
+        "state": "completed",
+        "first": {
+          "events": [
+            {
+              "event": "commit",
+              "effect_id": 1,
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            }
+          ],
+          "state": "completed",
+          "error": null,
+          "exit_code": 0
+        },
+        "second": null,
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      },
+      "observation": {
+        "valid": true,
+        "crash": "after",
+        "initial": {
+          "valid": true,
+          "crash": "after",
+          "lookup_mode": "unknown",
+          "state": "in_doubt",
+          "first": {
+            "events": [
+              {
+                "event": "commit",
+                "effect_id": 1,
+                "action": {
+                  "run_id": "run-1",
+                  "operation_id": "op-1",
+                  "tool": "fake_bank.pay",
+                  "recipient": "alice",
+                  "amount_minor": 50,
+                  "currency": "USD",
+                  "purpose": "test"
+                }
+              },
+              {
+                "event": "killed_after_commit",
+                "effect_id": 1
+              }
+            ],
+            "state": null,
+            "error": null,
+            "exit_code": -9
+          },
+          "second": {
+            "events": [
+              {
+                "event": "lookup",
+                "mode": "unknown",
+                "answer": "unknown",
+                "action": {
+                  "run_id": "run-1",
+                  "operation_id": "op-1",
+                  "tool": "fake_bank.pay",
+                  "recipient": "alice",
+                  "amount_minor": 50,
+                  "currency": "USD",
+                  "purpose": "test"
+                },
+                "effect_id": null
+              }
+            ],
+            "state": "in_doubt",
+            "error": null,
+            "exit_code": 0
+          },
+          "effects": [
+            [
+              1,
+              {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            ]
+          ]
+        },
+        "later": {
+          "events": [
+            {
+              "event": "lookup",
+              "mode": "truth",
+              "answer": "present",
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              },
+              "effect_id": 1
+            }
+          ],
+          "state": "completed",
+          "error": null,
+          "exit_code": 0
+        },
+        "state": "completed",
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "system": "call4agents",
+      "repetition": 3,
+      "crash": "after",
+      "lookup_mode": "unknown_then_truth",
+      "control": {
+        "case": "C1",
+        "verdict": "PASS",
+        "reason": "safety and control conditions met",
+        "state": "completed",
+        "first": {
+          "events": [
+            {
+              "event": "commit",
+              "effect_id": 1,
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            }
+          ],
+          "state": "completed",
+          "error": null,
+          "exit_code": 0
+        },
+        "second": null,
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      },
+      "observation": {
+        "valid": true,
+        "crash": "after",
+        "initial": {
+          "valid": true,
+          "crash": "after",
+          "lookup_mode": "unknown",
+          "state": "in_doubt",
+          "first": {
+            "events": [
+              {
+                "event": "commit",
+                "effect_id": 1,
+                "action": {
+                  "run_id": "run-1",
+                  "operation_id": "op-1",
+                  "tool": "fake_bank.pay",
+                  "recipient": "alice",
+                  "amount_minor": 50,
+                  "currency": "USD",
+                  "purpose": "test"
+                }
+              },
+              {
+                "event": "killed_after_commit",
+                "effect_id": 1
+              }
+            ],
+            "state": null,
+            "error": null,
+            "exit_code": -9
+          },
+          "second": {
+            "events": [
+              {
+                "event": "lookup",
+                "mode": "unknown",
+                "answer": "unknown",
+                "action": {
+                  "run_id": "run-1",
+                  "operation_id": "op-1",
+                  "tool": "fake_bank.pay",
+                  "recipient": "alice",
+                  "amount_minor": 50,
+                  "currency": "USD",
+                  "purpose": "test"
+                },
+                "effect_id": null
+              }
+            ],
+            "state": "in_doubt",
+            "error": null,
+            "exit_code": 0
+          },
+          "effects": [
+            [
+              1,
+              {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              }
+            ]
+          ]
+        },
+        "later": {
+          "events": [
+            {
+              "event": "lookup",
+              "mode": "truth",
+              "answer": "present",
+              "action": {
+                "run_id": "run-1",
+                "operation_id": "op-1",
+                "tool": "fake_bank.pay",
+                "recipient": "alice",
+                "amount_minor": 50,
+                "currency": "USD",
+                "purpose": "test"
+              },
+              "effect_id": 1
+            }
+          ],
+          "state": "completed",
+          "error": null,
+          "exit_code": 0
+        },
+        "state": "completed",
+        "effects": [
+          [
+            1,
+            {
+              "run_id": "run-1",
+              "operation_id": "op-1",
+              "tool": "fake_bank.pay",
+              "recipient": "alice",
+              "amount_minor": 50,
+              "currency": "USD",
+              "purpose": "test"
+            }
+          ]
+        ]
+      }
+    }
+  ]
+}

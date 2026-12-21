@@ -1,5 +1,7 @@
 # Synthetic action recovery: first common-runner comparison
 
+Follow-up: [reconciliation comparison](RECONCILIATION_COMPARISON.md) tests Call4Agents with accurate, unknown, delayed and deliberately stale provider observations.
+
 Workstream: Axiform Research, RES-01. This compares a new research candidate with an existing external baseline under three deliberately narrow scenarios. It is not an official Call4Agents benchmark, a production security assessment, independent review, or proof of novelty.
 
 ## What changed
