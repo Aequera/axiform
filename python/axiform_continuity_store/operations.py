@@ -4,6 +4,16 @@ import json
 from .store import _identifier
 
 
+def operation_fingerprint(action_fields):
+    """Fingerprint synthetic action data only; this does not provide secrecy."""
+    if not isinstance(action_fields, dict):
+        raise ValueError('action fields must be a dictionary')
+    canonical = json.dumps(action_fields, sort_keys=True, separators=(',', ':'), ensure_ascii=True, allow_nan=False)
+    if len(canonical.encode()) > 4096:
+        raise ValueError('action fields exceed the synthetic limit')
+    return hashlib.sha256(canonical.encode()).hexdigest()
+
+
 def bind_operation(store, task_id, step_name, operation_key, provider, account, action_fields):
     """Record a payload fingerprint once. Never pass secrets or personal data.
 
@@ -13,12 +23,7 @@ def bind_operation(store, task_id, step_name, operation_key, provider, account, 
     for value, label in ((task_id, 'task ID'), (step_name, 'step'), (operation_key, 'key'),
                          (provider, 'provider'), (account, 'account')):
         _identifier(value, label)
-    if not isinstance(action_fields, dict):
-        raise ValueError('action fields must be a dictionary')
-    canonical = json.dumps(action_fields, sort_keys=True, separators=(',', ':'), ensure_ascii=True, allow_nan=False)
-    if len(canonical.encode()) > 4096:
-        raise ValueError('action fields exceed the synthetic limit')
-    digest = hashlib.sha256(canonical.encode()).hexdigest()
+    digest = operation_fingerprint(action_fields)
     def reserve():
         step = store.db.execute('SELECT status FROM steps WHERE task_id=? AND name=?', (task_id, step_name)).fetchone()
         if step is None or step['status'] != 'pending':

@@ -116,12 +116,15 @@ class Store:
             self._event('task_created', task_id)
         self._transaction(create)
 
-    def begin_step(self, task_id, step_name, key):
+    def begin_step(self, task_id, step_name, key, *, expected_binding=None):
         _identifier(task_id, 'task ID'); _identifier(step_name, 'step name'); _identifier(key, 'operation key')
         def begin():
             if self.db.execute("SELECT 1 FROM handoffs WHERE task_id=? AND state='queued'", (task_id,)).fetchone():
                 raise ValueError('task is handed off; no new action may be dispatched')
-            reservation = self.db.execute('SELECT operation_key FROM operation_bindings WHERE task_id=? AND step_name=?', (task_id, step_name)).fetchone()
+            reservation = self.db.execute('SELECT operation_key,provider,account,fingerprint FROM operation_bindings WHERE task_id=? AND step_name=?', (task_id, step_name)).fetchone()
+            if expected_binding is not None and (reservation is None or
+                    (reservation['provider'], reservation['account'], reservation['fingerprint']) != expected_binding):
+                raise ValueError('action does not match the reserved operation')
             if reservation is not None and reservation['operation_key'] != key:
                 raise ValueError('operation key does not match the reserved step')
             owner = self.db.execute('SELECT task_id,step_name FROM operation_bindings WHERE operation_key=?', (key,)).fetchone()
