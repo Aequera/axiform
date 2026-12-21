@@ -94,6 +94,17 @@ class RecoveryDecisionTests(unittest.TestCase):
             with self.subTest(item=item):
                 self.assertEqual(decide(item).recommendation, Recommendation.REVIEW)
 
+    def test_recommendation_must_be_recomputed_after_stop_or_authority_change(self):
+        permitted = replace(self.context, key_guarantee=self.key)
+        old = decide(permitted)
+        self.assertEqual(old.recommendation, Recommendation.RETRY_SAME_KEY)
+        self.assertEqual(decide(replace(permitted, stopped=Signal.YES)).recommendation,
+                         Recommendation.WAIT)
+        self.assertEqual(decide(replace(permitted, authority_current=Signal.NO)).recommendation,
+                         Recommendation.WAIT)
+        # A previously returned recommendation cannot enforce a changed state.
+        self.assertEqual(old.recommendation, Recommendation.RETRY_SAME_KEY)
+
 
 if __name__ == '__main__':
     unittest.main()
