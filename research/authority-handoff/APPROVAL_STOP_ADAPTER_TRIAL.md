@@ -1,5 +1,7 @@
 # In-process approval and stop adapter trial
 
+Later follow-up: the new synthetic Axiform action workflow and its shared-runner results are described in [ACTION_RECOVERY_COMPARISON.md](ACTION_RECOVERY_COMPARISON.md). The original refund workflow still lacks the full action interface described below.
+
 Workstream: Research, RES-01. This is a controlled prototype comparison, not a production benchmark, proof of safety, authenticated human-identity trial, full integration test, or evidence of novelty. The compared components have different scopes and are not interchangeable.
 
 ## Revisions and method

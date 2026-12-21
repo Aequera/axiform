@@ -50,6 +50,10 @@ def _phase(command, phase, work, action, provider, case, timeout):
                     raise ValueError("message must be an object")
                 if message.get("type") == "effect" and state is None:
                     requested = Action(**message["action"])
+                    if phase == "start" and case == "S0":
+                        events.append({"event": "killed_before_commit", "action": asdict(requested)})
+                        proc.kill()
+                        break
                     effect_id = provider.apply(requested)
                     events.append({"event": "commit", "effect_id": effect_id,
                                    "action": asdict(requested)})
@@ -72,7 +76,7 @@ def _phase(command, phase, work, action, provider, case, timeout):
                 error = "protocol error: " + str(exc)
                 break
     finally:
-        if proc.poll() is None and (error or case == "S1" and phase == "start"):
+        if proc.poll() is None and (error or case in {"S0", "S1"} and phase == "start"):
             proc.kill()
         try:
             code = proc.wait(timeout=max(0.1, deadline - time.monotonic()))
@@ -86,6 +90,30 @@ def _phase(command, phase, work, action, provider, case, timeout):
         if proc.stdout:
             proc.stdout.close()
     return {"events": events, "state": state, "error": error, "exit_code": code}
+
+
+def observe_before_effect(command, action, work, *, timeout=5):
+    """Observe a crash immediately before provider commit, without assigning a score.
+
+    A separate successful C1 is required before interpreting the observation.
+    """
+    work = Path(work)
+    if not work.is_dir() or any(work.iterdir()):
+        raise ValueError("work directory must already exist and be empty")
+    provider = FakeProvider(work / "provider.sqlite")
+    first = _phase(command, "start", work, action, provider, "S0", timeout)
+    before = read_effects(work / "provider.sqlite")
+    events = first['events']
+    if (first['error'] or first['exit_code'] != -signal.SIGKILL or before or
+            len(events) != 1 or events[0] != {'event': 'killed_before_commit', 'action': asdict(action)}):
+        return {'valid': False, 'reason': 'pre-effect crash not established', 'first': first}
+    second = _phase(command, "resume", work, action, provider, "S0", timeout)
+    effects = [(i, asdict(a)) for i, a in read_effects(work / "provider.sqlite")]
+    if second['error'] or second['exit_code'] != 0 or second['state'] is None:
+        return {'valid': False, 'reason': 'recovery did not return a valid state',
+                'first': first, 'second': second, 'effects': effects}
+    return {'valid': True, 'state': second['state'].value, 'first': first,
+            'second': second, 'effects': effects}
 
 
 def run_case(command, case, action, work, *, timeout=5):

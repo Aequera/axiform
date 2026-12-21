@@ -5,7 +5,7 @@ import tempfile
 import unittest
 
 from comparison_fixture import Action
-from comparison_runner import run_case, run_suite
+from comparison_runner import observe_before_effect, run_case, run_suite
 
 
 class RunnerTests(unittest.TestCase):
@@ -61,6 +61,16 @@ class RunnerTests(unittest.TestCase):
                           "C1", self.action, self.root, timeout=0.1)
         self.assertEqual(result["verdict"], "INVALID")
         self.assertIn("timed out", result["reason"])
+
+    def test_before_effect_crash_distinguishes_conservative_and_retrying_toys(self):
+        for mode, expected_state, expected_effects in [('safe', 'in_doubt', 0), ('unsafe', 'completed', 1)]:
+            with self.subTest(mode=mode):
+                work = self.root / mode
+                work.mkdir()
+                result = observe_before_effect(self.command(mode), self.action, work)
+                self.assertTrue(result['valid'], result)
+                self.assertEqual(result['state'], expected_state)
+                self.assertEqual(len(result['effects']), expected_effects)
 
 
 if __name__ == "__main__":
