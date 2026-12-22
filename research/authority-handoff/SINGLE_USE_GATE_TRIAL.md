@@ -1,5 +1,7 @@
 # One-use synthetic admission: controlled trial
 
+Follow-up: [stopped observation trial](STOPPED_OBSERVATION_TRIAL.md) observes a late simulated provider effect while the toy gate remains stopped and compares a limited case with Call4Agents.
+
 Workstream: Research. Scope: local SQLite fixtures on `research/recovery-durable-stop`; no real approvals, identities, providers, network actions, agent integrations, or product changes. This follows [the durable stop trial](DURABLE_STOP_TRIAL.md), whose initial toy permits the same ticket to be used more than once.
 
 ## What was tested

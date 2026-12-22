@@ -14,6 +14,7 @@ class SingleUseToyGate(DurableToyGate):
         super().__init__(path)
         with closing(sqlite3.connect(self.path, timeout=10)) as db, db:
             db.execute('CREATE TABLE IF NOT EXISTS toy_tickets (id INTEGER PRIMARY KEY AUTOINCREMENT, epoch INTEGER NOT NULL, action TEXT NOT NULL, used INTEGER NOT NULL DEFAULT 0)')
+            db.execute('CREATE TABLE IF NOT EXISTS toy_admissions (ticket_id INTEGER PRIMARY KEY, epoch INTEGER NOT NULL, action TEXT NOT NULL, kind TEXT NOT NULL)')
 
     def issue(self, action):
         with closing(sqlite3.connect(self.path, timeout=10)) as db:
@@ -36,6 +37,8 @@ class SingleUseToyGate(DurableToyGate):
                 db.rollback()
                 return False
             db.execute('UPDATE toy_tickets SET used=1 WHERE id=?', (ticket_id,))
+            db.execute('INSERT INTO toy_admissions VALUES (?,?,?,?)',
+                       (ticket_id, epoch, action, 'local' if local else 'external'))
             db.execute('INSERT INTO events(kind,action) VALUES (?,?)', ('admit_once_local' if local else 'admit_once_external', action))
             if local:
                 db.execute('INSERT INTO local_effects VALUES (?)', (action,))
