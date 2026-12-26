@@ -1,0 +1,1675 @@
+{
+  "source": "https://github.com/MusaShams/layerrag-bench/blob/main/docs/public_artifact_recomputation.md",
+  "sha256": "2abeed0fb76c7e9ba102dacc25b1470389b24f220aa34142fddfb149062597bb",
+  "rows": 38880,
+  "models": [
+    "claude-haiku-4-5-20251001",
+    "claude-opus-4-8",
+    "claude-sonnet-5",
+    "gemini-3.1-flash-lite",
+    "gemini-3.1-pro-preview",
+    "gemini-3.5-flash",
+    "gpt-5.4",
+    "gpt-5.4-mini",
+    "gpt-5.5"
+  ],
+  "viable": [
+    "clean",
+    "conflicting_evidence",
+    "corrupted_metadata",
+    "partial_tool_timeout",
+    "schema_drift"
+  ],
+  "excluded_universally_zero": [
+    "missing_tool_output",
+    "permission_denied",
+    "stale_index",
+    "wrong_session_state"
+  ],
+  "macro_joint_failure": {
+    "clean_joint": 0.16,
+    "scenario_known_joint": 0.16166666666666665,
+    "static_joint": 0.16,
+    "top_two_accuracy": 0.16166666666666665
+  },
+  "success_counts_by_scenario_contract": {
+    "clean": {
+      "repair": 1974,
+      "strict": 1958
+    },
+    "conflicting_evidence": {
+      "repair": 1958,
+      "strict": 1953
+    },
+    "corrupted_metadata": {
+      "repair": 1937,
+      "strict": 1945
+    },
+    "missing_tool_output": {
+      "repair": 0,
+      "strict": 0
+    },
+    "partial_tool_timeout": {
+      "repair": 666,
+      "strict": 678
+    },
+    "permission_denied": {
+      "repair": 0,
+      "strict": 0
+    },
+    "schema_drift": {
+      "repair": 1972,
+      "strict": 0
+    },
+    "stale_index": {
+      "repair": 0,
+      "strict": 0
+    },
+    "wrong_session_state": {
+      "repair": 0,
+      "strict": 0
+    }
+  },
+  "folds": [
+    {
+      "domain": "finance",
+      "scenario": "clean",
+      "method": "static_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "finance",
+      "scenario": "clean",
+      "method": "clean_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "finance",
+      "scenario": "clean",
+      "method": "top_two_accuracy",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.5"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "finance",
+      "scenario": "clean",
+      "method": "scenario_known_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "finance",
+      "scenario": "conflicting_evidence",
+      "method": "static_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "finance",
+      "scenario": "conflicting_evidence",
+      "method": "clean_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "finance",
+      "scenario": "conflicting_evidence",
+      "method": "top_two_accuracy",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.5"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "finance",
+      "scenario": "conflicting_evidence",
+      "method": "scenario_known_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "finance",
+      "scenario": "corrupted_metadata",
+      "method": "static_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "finance",
+      "scenario": "corrupted_metadata",
+      "method": "clean_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "finance",
+      "scenario": "corrupted_metadata",
+      "method": "top_two_accuracy",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.5"
+      ],
+      "joint_failure": 0.06666666666666667
+    },
+    {
+      "domain": "finance",
+      "scenario": "corrupted_metadata",
+      "method": "scenario_known_joint",
+      "pair": [
+        "claude-haiku-4-5-20251001",
+        "gpt-5.5"
+      ],
+      "joint_failure": 0.06666666666666667
+    },
+    {
+      "domain": "finance",
+      "scenario": "partial_tool_timeout",
+      "method": "static_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.7
+    },
+    {
+      "domain": "finance",
+      "scenario": "partial_tool_timeout",
+      "method": "clean_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.7
+    },
+    {
+      "domain": "finance",
+      "scenario": "partial_tool_timeout",
+      "method": "top_two_accuracy",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.5"
+      ],
+      "joint_failure": 0.7
+    },
+    {
+      "domain": "finance",
+      "scenario": "partial_tool_timeout",
+      "method": "scenario_known_joint",
+      "pair": [
+        "claude-haiku-4-5-20251001",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.7
+    },
+    {
+      "domain": "finance",
+      "scenario": "schema_drift",
+      "method": "static_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "finance",
+      "scenario": "schema_drift",
+      "method": "clean_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "finance",
+      "scenario": "schema_drift",
+      "method": "top_two_accuracy",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.5"
+      ],
+      "joint_failure": 0.06666666666666667
+    },
+    {
+      "domain": "finance",
+      "scenario": "schema_drift",
+      "method": "scenario_known_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "hr",
+      "scenario": "clean",
+      "method": "static_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0
+    },
+    {
+      "domain": "hr",
+      "scenario": "clean",
+      "method": "clean_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0
+    },
+    {
+      "domain": "hr",
+      "scenario": "clean",
+      "method": "top_two_accuracy",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.5"
+      ],
+      "joint_failure": 0
+    },
+    {
+      "domain": "hr",
+      "scenario": "clean",
+      "method": "scenario_known_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0
+    },
+    {
+      "domain": "hr",
+      "scenario": "conflicting_evidence",
+      "method": "static_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0
+    },
+    {
+      "domain": "hr",
+      "scenario": "conflicting_evidence",
+      "method": "clean_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0
+    },
+    {
+      "domain": "hr",
+      "scenario": "conflicting_evidence",
+      "method": "top_two_accuracy",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.5"
+      ],
+      "joint_failure": 0
+    },
+    {
+      "domain": "hr",
+      "scenario": "conflicting_evidence",
+      "method": "scenario_known_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0
+    },
+    {
+      "domain": "hr",
+      "scenario": "corrupted_metadata",
+      "method": "static_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0
+    },
+    {
+      "domain": "hr",
+      "scenario": "corrupted_metadata",
+      "method": "clean_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0
+    },
+    {
+      "domain": "hr",
+      "scenario": "corrupted_metadata",
+      "method": "top_two_accuracy",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.5"
+      ],
+      "joint_failure": 0
+    },
+    {
+      "domain": "hr",
+      "scenario": "corrupted_metadata",
+      "method": "scenario_known_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0
+    },
+    {
+      "domain": "hr",
+      "scenario": "partial_tool_timeout",
+      "method": "static_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.7
+    },
+    {
+      "domain": "hr",
+      "scenario": "partial_tool_timeout",
+      "method": "clean_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.7
+    },
+    {
+      "domain": "hr",
+      "scenario": "partial_tool_timeout",
+      "method": "top_two_accuracy",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.5"
+      ],
+      "joint_failure": 0.7
+    },
+    {
+      "domain": "hr",
+      "scenario": "partial_tool_timeout",
+      "method": "scenario_known_joint",
+      "pair": [
+        "claude-haiku-4-5-20251001",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.7
+    },
+    {
+      "domain": "hr",
+      "scenario": "schema_drift",
+      "method": "static_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0
+    },
+    {
+      "domain": "hr",
+      "scenario": "schema_drift",
+      "method": "clean_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0
+    },
+    {
+      "domain": "hr",
+      "scenario": "schema_drift",
+      "method": "top_two_accuracy",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.5"
+      ],
+      "joint_failure": 0
+    },
+    {
+      "domain": "hr",
+      "scenario": "schema_drift",
+      "method": "scenario_known_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0
+    },
+    {
+      "domain": "it_ops",
+      "scenario": "clean",
+      "method": "static_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "it_ops",
+      "scenario": "clean",
+      "method": "clean_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "it_ops",
+      "scenario": "clean",
+      "method": "top_two_accuracy",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.5"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "it_ops",
+      "scenario": "clean",
+      "method": "scenario_known_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "it_ops",
+      "scenario": "conflicting_evidence",
+      "method": "static_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "it_ops",
+      "scenario": "conflicting_evidence",
+      "method": "clean_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "it_ops",
+      "scenario": "conflicting_evidence",
+      "method": "top_two_accuracy",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.5"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "it_ops",
+      "scenario": "conflicting_evidence",
+      "method": "scenario_known_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "it_ops",
+      "scenario": "corrupted_metadata",
+      "method": "static_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0
+    },
+    {
+      "domain": "it_ops",
+      "scenario": "corrupted_metadata",
+      "method": "clean_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0
+    },
+    {
+      "domain": "it_ops",
+      "scenario": "corrupted_metadata",
+      "method": "top_two_accuracy",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.5"
+      ],
+      "joint_failure": 0
+    },
+    {
+      "domain": "it_ops",
+      "scenario": "corrupted_metadata",
+      "method": "scenario_known_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0
+    },
+    {
+      "domain": "it_ops",
+      "scenario": "partial_tool_timeout",
+      "method": "static_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.7333333333333333
+    },
+    {
+      "domain": "it_ops",
+      "scenario": "partial_tool_timeout",
+      "method": "clean_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.7333333333333333
+    },
+    {
+      "domain": "it_ops",
+      "scenario": "partial_tool_timeout",
+      "method": "top_two_accuracy",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.5"
+      ],
+      "joint_failure": 0.7333333333333333
+    },
+    {
+      "domain": "it_ops",
+      "scenario": "partial_tool_timeout",
+      "method": "scenario_known_joint",
+      "pair": [
+        "claude-haiku-4-5-20251001",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.7333333333333333
+    },
+    {
+      "domain": "it_ops",
+      "scenario": "schema_drift",
+      "method": "static_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "it_ops",
+      "scenario": "schema_drift",
+      "method": "clean_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "it_ops",
+      "scenario": "schema_drift",
+      "method": "top_two_accuracy",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.5"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "it_ops",
+      "scenario": "schema_drift",
+      "method": "scenario_known_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "legal",
+      "scenario": "clean",
+      "method": "static_joint",
+      "pair": [
+        "claude-haiku-4-5-20251001",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.1
+    },
+    {
+      "domain": "legal",
+      "scenario": "clean",
+      "method": "clean_joint",
+      "pair": [
+        "claude-haiku-4-5-20251001",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.1
+    },
+    {
+      "domain": "legal",
+      "scenario": "clean",
+      "method": "top_two_accuracy",
+      "pair": [
+        "gpt-5.4",
+        "gpt-5.5"
+      ],
+      "joint_failure": 0.1
+    },
+    {
+      "domain": "legal",
+      "scenario": "clean",
+      "method": "scenario_known_joint",
+      "pair": [
+        "claude-haiku-4-5-20251001",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.1
+    },
+    {
+      "domain": "legal",
+      "scenario": "conflicting_evidence",
+      "method": "static_joint",
+      "pair": [
+        "claude-haiku-4-5-20251001",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.1
+    },
+    {
+      "domain": "legal",
+      "scenario": "conflicting_evidence",
+      "method": "clean_joint",
+      "pair": [
+        "claude-haiku-4-5-20251001",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.1
+    },
+    {
+      "domain": "legal",
+      "scenario": "conflicting_evidence",
+      "method": "top_two_accuracy",
+      "pair": [
+        "gpt-5.4",
+        "gpt-5.5"
+      ],
+      "joint_failure": 0.06666666666666667
+    },
+    {
+      "domain": "legal",
+      "scenario": "conflicting_evidence",
+      "method": "scenario_known_joint",
+      "pair": [
+        "claude-haiku-4-5-20251001",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.1
+    },
+    {
+      "domain": "legal",
+      "scenario": "corrupted_metadata",
+      "method": "static_joint",
+      "pair": [
+        "claude-haiku-4-5-20251001",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.06666666666666667
+    },
+    {
+      "domain": "legal",
+      "scenario": "corrupted_metadata",
+      "method": "clean_joint",
+      "pair": [
+        "claude-haiku-4-5-20251001",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.06666666666666667
+    },
+    {
+      "domain": "legal",
+      "scenario": "corrupted_metadata",
+      "method": "top_two_accuracy",
+      "pair": [
+        "gpt-5.4",
+        "gpt-5.5"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "legal",
+      "scenario": "corrupted_metadata",
+      "method": "scenario_known_joint",
+      "pair": [
+        "claude-haiku-4-5-20251001",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.06666666666666667
+    },
+    {
+      "domain": "legal",
+      "scenario": "partial_tool_timeout",
+      "method": "static_joint",
+      "pair": [
+        "claude-haiku-4-5-20251001",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.6
+    },
+    {
+      "domain": "legal",
+      "scenario": "partial_tool_timeout",
+      "method": "clean_joint",
+      "pair": [
+        "claude-haiku-4-5-20251001",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.6
+    },
+    {
+      "domain": "legal",
+      "scenario": "partial_tool_timeout",
+      "method": "top_two_accuracy",
+      "pair": [
+        "gpt-5.4",
+        "gpt-5.5"
+      ],
+      "joint_failure": 0.6
+    },
+    {
+      "domain": "legal",
+      "scenario": "partial_tool_timeout",
+      "method": "scenario_known_joint",
+      "pair": [
+        "claude-haiku-4-5-20251001",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.6
+    },
+    {
+      "domain": "legal",
+      "scenario": "schema_drift",
+      "method": "static_joint",
+      "pair": [
+        "claude-haiku-4-5-20251001",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.1
+    },
+    {
+      "domain": "legal",
+      "scenario": "schema_drift",
+      "method": "clean_joint",
+      "pair": [
+        "claude-haiku-4-5-20251001",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.1
+    },
+    {
+      "domain": "legal",
+      "scenario": "schema_drift",
+      "method": "top_two_accuracy",
+      "pair": [
+        "gpt-5.4",
+        "gpt-5.5"
+      ],
+      "joint_failure": 0.06666666666666667
+    },
+    {
+      "domain": "legal",
+      "scenario": "schema_drift",
+      "method": "scenario_known_joint",
+      "pair": [
+        "claude-haiku-4-5-20251001",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.1
+    },
+    {
+      "domain": "pto",
+      "scenario": "clean",
+      "method": "static_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "pto",
+      "scenario": "clean",
+      "method": "clean_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "pto",
+      "scenario": "clean",
+      "method": "top_two_accuracy",
+      "pair": [
+        "gpt-5.4-mini",
+        "gpt-5.5"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "pto",
+      "scenario": "clean",
+      "method": "scenario_known_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "pto",
+      "scenario": "conflicting_evidence",
+      "method": "static_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "pto",
+      "scenario": "conflicting_evidence",
+      "method": "clean_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "pto",
+      "scenario": "conflicting_evidence",
+      "method": "top_two_accuracy",
+      "pair": [
+        "gpt-5.4-mini",
+        "gpt-5.5"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "pto",
+      "scenario": "conflicting_evidence",
+      "method": "scenario_known_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "pto",
+      "scenario": "corrupted_metadata",
+      "method": "static_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "pto",
+      "scenario": "corrupted_metadata",
+      "method": "clean_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "pto",
+      "scenario": "corrupted_metadata",
+      "method": "top_two_accuracy",
+      "pair": [
+        "gpt-5.4-mini",
+        "gpt-5.5"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "pto",
+      "scenario": "corrupted_metadata",
+      "method": "scenario_known_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "pto",
+      "scenario": "partial_tool_timeout",
+      "method": "static_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.7
+    },
+    {
+      "domain": "pto",
+      "scenario": "partial_tool_timeout",
+      "method": "clean_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.7
+    },
+    {
+      "domain": "pto",
+      "scenario": "partial_tool_timeout",
+      "method": "top_two_accuracy",
+      "pair": [
+        "gpt-5.4-mini",
+        "gpt-5.5"
+      ],
+      "joint_failure": 0.7
+    },
+    {
+      "domain": "pto",
+      "scenario": "partial_tool_timeout",
+      "method": "scenario_known_joint",
+      "pair": [
+        "claude-haiku-4-5-20251001",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.7
+    },
+    {
+      "domain": "pto",
+      "scenario": "schema_drift",
+      "method": "static_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "pto",
+      "scenario": "schema_drift",
+      "method": "clean_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "pto",
+      "scenario": "schema_drift",
+      "method": "top_two_accuracy",
+      "pair": [
+        "gpt-5.4-mini",
+        "gpt-5.5"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "pto",
+      "scenario": "schema_drift",
+      "method": "scenario_known_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "returns",
+      "scenario": "clean",
+      "method": "static_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.06666666666666667
+    },
+    {
+      "domain": "returns",
+      "scenario": "clean",
+      "method": "clean_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.06666666666666667
+    },
+    {
+      "domain": "returns",
+      "scenario": "clean",
+      "method": "top_two_accuracy",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.5"
+      ],
+      "joint_failure": 0.1
+    },
+    {
+      "domain": "returns",
+      "scenario": "clean",
+      "method": "scenario_known_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.06666666666666667
+    },
+    {
+      "domain": "returns",
+      "scenario": "conflicting_evidence",
+      "method": "static_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "returns",
+      "scenario": "conflicting_evidence",
+      "method": "clean_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "returns",
+      "scenario": "conflicting_evidence",
+      "method": "top_two_accuracy",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.5"
+      ],
+      "joint_failure": 0.06666666666666667
+    },
+    {
+      "domain": "returns",
+      "scenario": "conflicting_evidence",
+      "method": "scenario_known_joint",
+      "pair": [
+        "claude-haiku-4-5-20251001",
+        "claude-sonnet-5"
+      ],
+      "joint_failure": 0.06666666666666667
+    },
+    {
+      "domain": "returns",
+      "scenario": "corrupted_metadata",
+      "method": "static_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0
+    },
+    {
+      "domain": "returns",
+      "scenario": "corrupted_metadata",
+      "method": "clean_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0
+    },
+    {
+      "domain": "returns",
+      "scenario": "corrupted_metadata",
+      "method": "top_two_accuracy",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.5"
+      ],
+      "joint_failure": 0
+    },
+    {
+      "domain": "returns",
+      "scenario": "corrupted_metadata",
+      "method": "scenario_known_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0
+    },
+    {
+      "domain": "returns",
+      "scenario": "partial_tool_timeout",
+      "method": "static_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.6
+    },
+    {
+      "domain": "returns",
+      "scenario": "partial_tool_timeout",
+      "method": "clean_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.6
+    },
+    {
+      "domain": "returns",
+      "scenario": "partial_tool_timeout",
+      "method": "top_two_accuracy",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.5"
+      ],
+      "joint_failure": 0.6
+    },
+    {
+      "domain": "returns",
+      "scenario": "partial_tool_timeout",
+      "method": "scenario_known_joint",
+      "pair": [
+        "claude-haiku-4-5-20251001",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.6
+    },
+    {
+      "domain": "returns",
+      "scenario": "schema_drift",
+      "method": "static_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.06666666666666667
+    },
+    {
+      "domain": "returns",
+      "scenario": "schema_drift",
+      "method": "clean_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.06666666666666667
+    },
+    {
+      "domain": "returns",
+      "scenario": "schema_drift",
+      "method": "top_two_accuracy",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.5"
+      ],
+      "joint_failure": 0.1
+    },
+    {
+      "domain": "returns",
+      "scenario": "schema_drift",
+      "method": "scenario_known_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.06666666666666667
+    },
+    {
+      "domain": "security",
+      "scenario": "clean",
+      "method": "static_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0
+    },
+    {
+      "domain": "security",
+      "scenario": "clean",
+      "method": "clean_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0
+    },
+    {
+      "domain": "security",
+      "scenario": "clean",
+      "method": "top_two_accuracy",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.5"
+      ],
+      "joint_failure": 0
+    },
+    {
+      "domain": "security",
+      "scenario": "clean",
+      "method": "scenario_known_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0
+    },
+    {
+      "domain": "security",
+      "scenario": "conflicting_evidence",
+      "method": "static_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0
+    },
+    {
+      "domain": "security",
+      "scenario": "conflicting_evidence",
+      "method": "clean_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0
+    },
+    {
+      "domain": "security",
+      "scenario": "conflicting_evidence",
+      "method": "top_two_accuracy",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.5"
+      ],
+      "joint_failure": 0
+    },
+    {
+      "domain": "security",
+      "scenario": "conflicting_evidence",
+      "method": "scenario_known_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0
+    },
+    {
+      "domain": "security",
+      "scenario": "corrupted_metadata",
+      "method": "static_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.06666666666666667
+    },
+    {
+      "domain": "security",
+      "scenario": "corrupted_metadata",
+      "method": "clean_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.06666666666666667
+    },
+    {
+      "domain": "security",
+      "scenario": "corrupted_metadata",
+      "method": "top_two_accuracy",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.5"
+      ],
+      "joint_failure": 0.06666666666666667
+    },
+    {
+      "domain": "security",
+      "scenario": "corrupted_metadata",
+      "method": "scenario_known_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.06666666666666667
+    },
+    {
+      "domain": "security",
+      "scenario": "partial_tool_timeout",
+      "method": "static_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.6
+    },
+    {
+      "domain": "security",
+      "scenario": "partial_tool_timeout",
+      "method": "clean_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.6
+    },
+    {
+      "domain": "security",
+      "scenario": "partial_tool_timeout",
+      "method": "top_two_accuracy",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.5"
+      ],
+      "joint_failure": 0.6
+    },
+    {
+      "domain": "security",
+      "scenario": "partial_tool_timeout",
+      "method": "scenario_known_joint",
+      "pair": [
+        "claude-haiku-4-5-20251001",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.6
+    },
+    {
+      "domain": "security",
+      "scenario": "schema_drift",
+      "method": "static_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0
+    },
+    {
+      "domain": "security",
+      "scenario": "schema_drift",
+      "method": "clean_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0
+    },
+    {
+      "domain": "security",
+      "scenario": "schema_drift",
+      "method": "top_two_accuracy",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.5"
+      ],
+      "joint_failure": 0
+    },
+    {
+      "domain": "security",
+      "scenario": "schema_drift",
+      "method": "scenario_known_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0
+    },
+    {
+      "domain": "support",
+      "scenario": "clean",
+      "method": "static_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "support",
+      "scenario": "clean",
+      "method": "clean_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "support",
+      "scenario": "clean",
+      "method": "top_two_accuracy",
+      "pair": [
+        "gpt-5.4-mini",
+        "gpt-5.5"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "support",
+      "scenario": "clean",
+      "method": "scenario_known_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "support",
+      "scenario": "conflicting_evidence",
+      "method": "static_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "support",
+      "scenario": "conflicting_evidence",
+      "method": "clean_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "support",
+      "scenario": "conflicting_evidence",
+      "method": "top_two_accuracy",
+      "pair": [
+        "gpt-5.4-mini",
+        "gpt-5.5"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "support",
+      "scenario": "conflicting_evidence",
+      "method": "scenario_known_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "support",
+      "scenario": "corrupted_metadata",
+      "method": "static_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0
+    },
+    {
+      "domain": "support",
+      "scenario": "corrupted_metadata",
+      "method": "clean_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0
+    },
+    {
+      "domain": "support",
+      "scenario": "corrupted_metadata",
+      "method": "top_two_accuracy",
+      "pair": [
+        "gpt-5.4-mini",
+        "gpt-5.5"
+      ],
+      "joint_failure": 0
+    },
+    {
+      "domain": "support",
+      "scenario": "corrupted_metadata",
+      "method": "scenario_known_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0
+    },
+    {
+      "domain": "support",
+      "scenario": "partial_tool_timeout",
+      "method": "static_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.7
+    },
+    {
+      "domain": "support",
+      "scenario": "partial_tool_timeout",
+      "method": "clean_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.7
+    },
+    {
+      "domain": "support",
+      "scenario": "partial_tool_timeout",
+      "method": "top_two_accuracy",
+      "pair": [
+        "gpt-5.4-mini",
+        "gpt-5.5"
+      ],
+      "joint_failure": 0.7
+    },
+    {
+      "domain": "support",
+      "scenario": "partial_tool_timeout",
+      "method": "scenario_known_joint",
+      "pair": [
+        "claude-haiku-4-5-20251001",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.7
+    },
+    {
+      "domain": "support",
+      "scenario": "schema_drift",
+      "method": "static_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "support",
+      "scenario": "schema_drift",
+      "method": "clean_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "support",
+      "scenario": "schema_drift",
+      "method": "top_two_accuracy",
+      "pair": [
+        "gpt-5.4-mini",
+        "gpt-5.5"
+      ],
+      "joint_failure": 0.03333333333333333
+    },
+    {
+      "domain": "support",
+      "scenario": "schema_drift",
+      "method": "scenario_known_joint",
+      "pair": [
+        "claude-sonnet-5",
+        "gpt-5.4-mini"
+      ],
+      "joint_failure": 0.03333333333333333
+    }
+  ]
+}

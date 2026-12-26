@@ -1,0 +1,443 @@
+{
+  "matched_items": {
+    "arc_challenge": 476,
+    "classeval": 91,
+    "gpqa": 192,
+    "humaneval": 158,
+    "logiqa": 484,
+    "mathqa": 471,
+    "mbpp": 375,
+    "mmlu": 477,
+    "truthfulqa_mc1": 441
+  },
+  "methods": {
+    "best_different_conditions": {
+      "macro_joint_failure": 0.13607161410946578,
+      "selection_counts": {
+        "('gemini-3.1-pro-preview', 'gemini-3.5-flash', 'sequence_spaces', 'fmt_quotes')": 5,
+        "('gemini-3.1-pro-preview', 'gemini-3.5-flash', 'fmt_newlines', 'fmt_quotes')": 3,
+        "('gemini-3.1-pro-preview', 'gemini-3.5-flash', 'baseline', 'fmt_quotes')": 1
+      }
+    },
+    "best_joint_model_input": {
+      "macro_joint_failure": 0.13607161410946578,
+      "selection_counts": {
+        "('gemini-3.1-pro-preview', 'gemini-3.5-flash', 'sequence_spaces', 'fmt_quotes')": 5,
+        "('gemini-3.1-pro-preview', 'gemini-3.5-flash', 'fmt_newlines', 'fmt_quotes')": 3,
+        "('gemini-3.1-pro-preview', 'gemini-3.5-flash', 'baseline', 'fmt_quotes')": 1
+      }
+    },
+    "best_pair_clean": {
+      "macro_joint_failure": 0.13969753746222158,
+      "selection_counts": {
+        "('gemini-3.1-pro-preview', 'gemini-3.5-flash', 'baseline', 'baseline')": 8,
+        "('gemini-3.1-flash-lite', 'gemini-3.1-pro-preview', 'baseline', 'baseline')": 1
+      }
+    },
+    "best_shared_condition": {
+      "macro_joint_failure": 0.1339367132840035,
+      "selection_counts": {
+        "('gemini-3.1-pro-preview', 'gemini-3.5-flash', 'fmt_quotes', 'fmt_quotes')": 8,
+        "('gemini-3.1-pro-preview', 'gemini-3.5-flash', 'fmt_newlines', 'fmt_newlines')": 1
+      }
+    }
+  },
+  "folds": [
+    {
+      "benchmark": "arc_challenge",
+      "method": "best_pair_clean",
+      "model_condition_policy": [
+        "gemini-3.1-pro-preview",
+        "gemini-3.5-flash",
+        "baseline",
+        "baseline"
+      ],
+      "joint_failure": 0.014705882352941176
+    },
+    {
+      "benchmark": "arc_challenge",
+      "method": "best_shared_condition",
+      "model_condition_policy": [
+        "gemini-3.1-pro-preview",
+        "gemini-3.5-flash",
+        "fmt_quotes",
+        "fmt_quotes"
+      ],
+      "joint_failure": 0.014705882352941176
+    },
+    {
+      "benchmark": "arc_challenge",
+      "method": "best_joint_model_input",
+      "model_condition_policy": [
+        "gemini-3.1-pro-preview",
+        "gemini-3.5-flash",
+        "sequence_spaces",
+        "fmt_quotes"
+      ],
+      "joint_failure": 0.01680672268907563
+    },
+    {
+      "benchmark": "arc_challenge",
+      "method": "best_different_conditions",
+      "model_condition_policy": [
+        "gemini-3.1-pro-preview",
+        "gemini-3.5-flash",
+        "sequence_spaces",
+        "fmt_quotes"
+      ],
+      "joint_failure": 0.01680672268907563
+    },
+    {
+      "benchmark": "classeval",
+      "method": "best_pair_clean",
+      "model_condition_policy": [
+        "gemini-3.1-pro-preview",
+        "gemini-3.5-flash",
+        "baseline",
+        "baseline"
+      ],
+      "joint_failure": 0.37362637362637363
+    },
+    {
+      "benchmark": "classeval",
+      "method": "best_shared_condition",
+      "model_condition_policy": [
+        "gemini-3.1-pro-preview",
+        "gemini-3.5-flash",
+        "fmt_quotes",
+        "fmt_quotes"
+      ],
+      "joint_failure": 0.3626373626373626
+    },
+    {
+      "benchmark": "classeval",
+      "method": "best_joint_model_input",
+      "model_condition_policy": [
+        "gemini-3.1-pro-preview",
+        "gemini-3.5-flash",
+        "fmt_newlines",
+        "fmt_quotes"
+      ],
+      "joint_failure": 0.37362637362637363
+    },
+    {
+      "benchmark": "classeval",
+      "method": "best_different_conditions",
+      "model_condition_policy": [
+        "gemini-3.1-pro-preview",
+        "gemini-3.5-flash",
+        "fmt_newlines",
+        "fmt_quotes"
+      ],
+      "joint_failure": 0.37362637362637363
+    },
+    {
+      "benchmark": "gpqa",
+      "method": "best_pair_clean",
+      "model_condition_policy": [
+        "gemini-3.1-pro-preview",
+        "gemini-3.5-flash",
+        "baseline",
+        "baseline"
+      ],
+      "joint_failure": 0.234375
+    },
+    {
+      "benchmark": "gpqa",
+      "method": "best_shared_condition",
+      "model_condition_policy": [
+        "gemini-3.1-pro-preview",
+        "gemini-3.5-flash",
+        "fmt_quotes",
+        "fmt_quotes"
+      ],
+      "joint_failure": 0.22395833333333334
+    },
+    {
+      "benchmark": "gpqa",
+      "method": "best_joint_model_input",
+      "model_condition_policy": [
+        "gemini-3.1-pro-preview",
+        "gemini-3.5-flash",
+        "sequence_spaces",
+        "fmt_quotes"
+      ],
+      "joint_failure": 0.234375
+    },
+    {
+      "benchmark": "gpqa",
+      "method": "best_different_conditions",
+      "model_condition_policy": [
+        "gemini-3.1-pro-preview",
+        "gemini-3.5-flash",
+        "sequence_spaces",
+        "fmt_quotes"
+      ],
+      "joint_failure": 0.234375
+    },
+    {
+      "benchmark": "humaneval",
+      "method": "best_pair_clean",
+      "model_condition_policy": [
+        "gemini-3.1-pro-preview",
+        "gemini-3.5-flash",
+        "baseline",
+        "baseline"
+      ],
+      "joint_failure": 0.02531645569620253
+    },
+    {
+      "benchmark": "humaneval",
+      "method": "best_shared_condition",
+      "model_condition_policy": [
+        "gemini-3.1-pro-preview",
+        "gemini-3.5-flash",
+        "fmt_quotes",
+        "fmt_quotes"
+      ],
+      "joint_failure": 0.0189873417721519
+    },
+    {
+      "benchmark": "humaneval",
+      "method": "best_joint_model_input",
+      "model_condition_policy": [
+        "gemini-3.1-pro-preview",
+        "gemini-3.5-flash",
+        "sequence_spaces",
+        "fmt_quotes"
+      ],
+      "joint_failure": 0.0189873417721519
+    },
+    {
+      "benchmark": "humaneval",
+      "method": "best_different_conditions",
+      "model_condition_policy": [
+        "gemini-3.1-pro-preview",
+        "gemini-3.5-flash",
+        "sequence_spaces",
+        "fmt_quotes"
+      ],
+      "joint_failure": 0.0189873417721519
+    },
+    {
+      "benchmark": "logiqa",
+      "method": "best_pair_clean",
+      "model_condition_policy": [
+        "gemini-3.1-flash-lite",
+        "gemini-3.1-pro-preview",
+        "baseline",
+        "baseline"
+      ],
+      "joint_failure": 0.22933884297520662
+    },
+    {
+      "benchmark": "logiqa",
+      "method": "best_shared_condition",
+      "model_condition_policy": [
+        "gemini-3.1-pro-preview",
+        "gemini-3.5-flash",
+        "fmt_quotes",
+        "fmt_quotes"
+      ],
+      "joint_failure": 0.18801652892561985
+    },
+    {
+      "benchmark": "logiqa",
+      "method": "best_joint_model_input",
+      "model_condition_policy": [
+        "gemini-3.1-pro-preview",
+        "gemini-3.5-flash",
+        "baseline",
+        "fmt_quotes"
+      ],
+      "joint_failure": 0.19008264462809918
+    },
+    {
+      "benchmark": "logiqa",
+      "method": "best_different_conditions",
+      "model_condition_policy": [
+        "gemini-3.1-pro-preview",
+        "gemini-3.5-flash",
+        "baseline",
+        "fmt_quotes"
+      ],
+      "joint_failure": 0.19008264462809918
+    },
+    {
+      "benchmark": "mathqa",
+      "method": "best_pair_clean",
+      "model_condition_policy": [
+        "gemini-3.1-pro-preview",
+        "gemini-3.5-flash",
+        "baseline",
+        "baseline"
+      ],
+      "joint_failure": 0.16560509554140126
+    },
+    {
+      "benchmark": "mathqa",
+      "method": "best_shared_condition",
+      "model_condition_policy": [
+        "gemini-3.1-pro-preview",
+        "gemini-3.5-flash",
+        "fmt_newlines",
+        "fmt_newlines"
+      ],
+      "joint_failure": 0.18683651804670912
+    },
+    {
+      "benchmark": "mathqa",
+      "method": "best_joint_model_input",
+      "model_condition_policy": [
+        "gemini-3.1-pro-preview",
+        "gemini-3.5-flash",
+        "fmt_newlines",
+        "fmt_quotes"
+      ],
+      "joint_failure": 0.16772823779193205
+    },
+    {
+      "benchmark": "mathqa",
+      "method": "best_different_conditions",
+      "model_condition_policy": [
+        "gemini-3.1-pro-preview",
+        "gemini-3.5-flash",
+        "fmt_newlines",
+        "fmt_quotes"
+      ],
+      "joint_failure": 0.16772823779193205
+    },
+    {
+      "benchmark": "mbpp",
+      "method": "best_pair_clean",
+      "model_condition_policy": [
+        "gemini-3.1-pro-preview",
+        "gemini-3.5-flash",
+        "baseline",
+        "baseline"
+      ],
+      "joint_failure": 0.13066666666666665
+    },
+    {
+      "benchmark": "mbpp",
+      "method": "best_shared_condition",
+      "model_condition_policy": [
+        "gemini-3.1-pro-preview",
+        "gemini-3.5-flash",
+        "fmt_quotes",
+        "fmt_quotes"
+      ],
+      "joint_failure": 0.13066666666666665
+    },
+    {
+      "benchmark": "mbpp",
+      "method": "best_joint_model_input",
+      "model_condition_policy": [
+        "gemini-3.1-pro-preview",
+        "gemini-3.5-flash",
+        "sequence_spaces",
+        "fmt_quotes"
+      ],
+      "joint_failure": 0.13066666666666665
+    },
+    {
+      "benchmark": "mbpp",
+      "method": "best_different_conditions",
+      "model_condition_policy": [
+        "gemini-3.1-pro-preview",
+        "gemini-3.5-flash",
+        "sequence_spaces",
+        "fmt_quotes"
+      ],
+      "joint_failure": 0.13066666666666665
+    },
+    {
+      "benchmark": "mmlu",
+      "method": "best_pair_clean",
+      "model_condition_policy": [
+        "gemini-3.1-pro-preview",
+        "gemini-3.5-flash",
+        "baseline",
+        "baseline"
+      ],
+      "joint_failure": 0.05870020964360587
+    },
+    {
+      "benchmark": "mmlu",
+      "method": "best_shared_condition",
+      "model_condition_policy": [
+        "gemini-3.1-pro-preview",
+        "gemini-3.5-flash",
+        "fmt_quotes",
+        "fmt_quotes"
+      ],
+      "joint_failure": 0.05241090146750524
+    },
+    {
+      "benchmark": "mmlu",
+      "method": "best_joint_model_input",
+      "model_condition_policy": [
+        "gemini-3.1-pro-preview",
+        "gemini-3.5-flash",
+        "fmt_newlines",
+        "fmt_quotes"
+      ],
+      "joint_failure": 0.06289308176100629
+    },
+    {
+      "benchmark": "mmlu",
+      "method": "best_different_conditions",
+      "model_condition_policy": [
+        "gemini-3.1-pro-preview",
+        "gemini-3.5-flash",
+        "fmt_newlines",
+        "fmt_quotes"
+      ],
+      "joint_failure": 0.06289308176100629
+    },
+    {
+      "benchmark": "truthfulqa_mc1",
+      "method": "best_pair_clean",
+      "model_condition_policy": [
+        "gemini-3.1-pro-preview",
+        "gemini-3.5-flash",
+        "baseline",
+        "baseline"
+      ],
+      "joint_failure": 0.024943310657596373
+    },
+    {
+      "benchmark": "truthfulqa_mc1",
+      "method": "best_shared_condition",
+      "model_condition_policy": [
+        "gemini-3.1-pro-preview",
+        "gemini-3.5-flash",
+        "fmt_quotes",
+        "fmt_quotes"
+      ],
+      "joint_failure": 0.027210884353741496
+    },
+    {
+      "benchmark": "truthfulqa_mc1",
+      "method": "best_joint_model_input",
+      "model_condition_policy": [
+        "gemini-3.1-pro-preview",
+        "gemini-3.5-flash",
+        "sequence_spaces",
+        "fmt_quotes"
+      ],
+      "joint_failure": 0.02947845804988662
+    },
+    {
+      "benchmark": "truthfulqa_mc1",
+      "method": "best_different_conditions",
+      "model_condition_policy": [
+        "gemini-3.1-pro-preview",
+        "gemini-3.5-flash",
+        "sequence_spaces",
+        "fmt_quotes"
+      ],
+      "joint_failure": 0.02947845804988662
+    }
+  ]
+}

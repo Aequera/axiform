@@ -1,0 +1,3086 @@
+{
+  "stress": {
+    "macro": {
+      "same": 0.01089331871208423,
+      "different": 0.00952485883744522,
+      "delta": 0.001368459874639009
+    },
+    "by_benchmark": {
+      "arc_challenge": {
+        "same": 0.0011026964578536003,
+        "different": 0.0004473003828344866,
+        "delta": 0.0006553960750191138
+      },
+      "classeval": {
+        "same": 0.00923845485248994,
+        "different": 0.0061574066609154324,
+        "delta": 0.003081048191574507
+      },
+      "gpqa": {
+        "same": 0.028346876383303347,
+        "different": 0.026051546238456572,
+        "delta": 0.002295330144846775
+      },
+      "humaneval": {
+        "same": 0.0023555978511587434,
+        "different": 0.0014915874290991338,
+        "delta": 0.0008640104220596099
+      },
+      "logiqa": {
+        "same": 0.008865948049137281,
+        "different": 0.008304672817978916,
+        "delta": 0.0005612752311583646
+      },
+      "mathqa": {
+        "same": 0.034762337822326225,
+        "different": 0.03255332282130976,
+        "delta": 0.0022090150010164677
+      },
+      "mbpp": {
+        "same": 0.0032792146387289832,
+        "different": 0.0025438089593164594,
+        "delta": 0.0007354056794125237
+      },
+      "mmlu": {
+        "same": 0.0030773383227809706,
+        "different": 0.0020871882292154494,
+        "delta": 0.000990150093565521
+      },
+      "truthfulqa_mc1": {
+        "same": 0.007011404030978966,
+        "different": 0.006086895997880768,
+        "delta": 0.0009245080330981982
+      }
+    },
+    "cells": 135,
+    "groups": [
+      {
+        "benchmark": "arc_challenge",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gemini-3.1-pro-preview"
+        ],
+        "n": 374,
+        "same": 0.000445632798573975,
+        "different": 0.00071301247771836,
+        "delta": -0.00026737967914438503
+      },
+      {
+        "benchmark": "arc_challenge",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gemini-3.5-flash"
+        ],
+        "n": 461,
+        "same": 0.0007230657989877079,
+        "different": 0.00014461315979754158,
+        "delta": 0.0005784526391901663
+      },
+      {
+        "benchmark": "arc_challenge",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 456,
+        "same": 0.0010964912280701754,
+        "different": 0,
+        "delta": 0.0010964912280701754
+      },
+      {
+        "benchmark": "arc_challenge",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 461,
+        "same": 0.0007230657989877079,
+        "different": 0.00028922631959508316,
+        "delta": 0.0004338394793926247
+      },
+      {
+        "benchmark": "arc_challenge",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 446,
+        "same": 0.0018684603886397607,
+        "different": 7.473841554559044e-05,
+        "delta": 0.0017937219730941702
+      },
+      {
+        "benchmark": "arc_challenge",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gemini-3.5-flash"
+        ],
+        "n": 378,
+        "same": 0.001763668430335097,
+        "different": 0.0007936507936507937,
+        "delta": 0.0009700176366843033
+      },
+      {
+        "benchmark": "arc_challenge",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 374,
+        "same": 0.0017825311942959,
+        "different": 0.00142602495543672,
+        "delta": 0.00035650623885917997
+      },
+      {
+        "benchmark": "arc_challenge",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 375,
+        "same": 0.0017777777777777776,
+        "different": 0.0007111111111111111,
+        "delta": 0.0010666666666666665
+      },
+      {
+        "benchmark": "arc_challenge",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 366,
+        "same": 0.0022768670309653914,
+        "different": 0.0018214936247723133,
+        "delta": 0.0004553734061930781
+      },
+      {
+        "benchmark": "arc_challenge",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 458,
+        "same": 0.00036390101892285295,
+        "different": 0.00043668122270742354,
+        "delta": -7.278020378457059e-05
+      },
+      {
+        "benchmark": "arc_challenge",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 462,
+        "same": 0.00036075036075036075,
+        "different": 0,
+        "delta": 0.00036075036075036075
+      },
+      {
+        "benchmark": "arc_challenge",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 449,
+        "same": 0.0007423904974016332,
+        "different": 0,
+        "delta": 0.0007423904974016332
+      },
+      {
+        "benchmark": "arc_challenge",
+        "pair": [
+          "gpt-5-2025-08-07",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 456,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "arc_challenge",
+        "pair": [
+          "gpt-5-2025-08-07",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 446,
+        "same": 0.0014947683109118085,
+        "different": 0.00014947683109118088,
+        "delta": 0.0013452914798206277
+      },
+      {
+        "benchmark": "arc_challenge",
+        "pair": [
+          "gpt-5.4-2026-03-05",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 446,
+        "same": 0.0011210762331838565,
+        "different": 0.00014947683109118088,
+        "delta": 0.0009715994020926756
+      },
+      {
+        "benchmark": "classeval",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gemini-3.1-pro-preview"
+        ],
+        "n": 44,
+        "same": 0.01893939393939394,
+        "different": 0.01515151515151515,
+        "delta": 0.0037878787878787897
+      },
+      {
+        "benchmark": "classeval",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gemini-3.5-flash"
+        ],
+        "n": 42,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "classeval",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 38,
+        "same": 0.03070175438596491,
+        "different": 0.02543859649122807,
+        "delta": 0.005263157894736841
+      },
+      {
+        "benchmark": "classeval",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 38,
+        "same": 0.0043859649122807015,
+        "different": 0,
+        "delta": 0.0043859649122807015
+      },
+      {
+        "benchmark": "classeval",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 36,
+        "same": 0.032407407407407406,
+        "different": 0.022222222222222223,
+        "delta": 0.010185185185185183
+      },
+      {
+        "benchmark": "classeval",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gemini-3.5-flash"
+        ],
+        "n": 50,
+        "same": 0,
+        "different": 0.0026666666666666666,
+        "delta": -0.0026666666666666666
+      },
+      {
+        "benchmark": "classeval",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 39,
+        "same": 0.01282051282051282,
+        "different": 0.006837606837606838,
+        "delta": 0.0059829059829059825
+      },
+      {
+        "benchmark": "classeval",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 44,
+        "same": 0.007575757575757575,
+        "different": 0.0037878787878787876,
+        "delta": 0.0037878787878787876
+      },
+      {
+        "benchmark": "classeval",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 40,
+        "same": 0.008333333333333333,
+        "different": 0.005833333333333334,
+        "delta": 0.0024999999999999996
+      },
+      {
+        "benchmark": "classeval",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 38,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "classeval",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 42,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "classeval",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 38,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "classeval",
+        "pair": [
+          "gpt-5-2025-08-07",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 36,
+        "same": 0.004629629629629629,
+        "different": 0,
+        "delta": 0.004629629629629629
+      },
+      {
+        "benchmark": "classeval",
+        "pair": [
+          "gpt-5-2025-08-07",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 35,
+        "same": 0.009523809523809523,
+        "different": 0.008571428571428572,
+        "delta": 0.0009523809523809511
+      },
+      {
+        "benchmark": "classeval",
+        "pair": [
+          "gpt-5.4-2026-03-05",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 36,
+        "same": 0.009259259259259259,
+        "different": 0.001851851851851852,
+        "delta": 0.007407407407407407
+      },
+      {
+        "benchmark": "gpqa",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gemini-3.1-pro-preview"
+        ],
+        "n": 75,
+        "same": 0.042222222222222223,
+        "different": 0.04044444444444444,
+        "delta": 0.001777777777777781
+      },
+      {
+        "benchmark": "gpqa",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gemini-3.5-flash"
+        ],
+        "n": 89,
+        "same": 0.011235955056179775,
+        "different": 0.00449438202247191,
+        "delta": 0.006741573033707865
+      },
+      {
+        "benchmark": "gpqa",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 78,
+        "same": 0.017094017094017092,
+        "different": 0.007692307692307692,
+        "delta": 0.0094017094017094
+      },
+      {
+        "benchmark": "gpqa",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 87,
+        "same": 0.005747126436781609,
+        "different": 0.0022988505747126436,
+        "delta": 0.0034482758620689655
+      },
+      {
+        "benchmark": "gpqa",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 71,
+        "same": 0.02112676056338028,
+        "different": 0.020187793427230045,
+        "delta": 0.0009389671361502358
+      },
+      {
+        "benchmark": "gpqa",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gemini-3.5-flash"
+        ],
+        "n": 78,
+        "same": 0.023504273504273504,
+        "different": 0.01581196581196581,
+        "delta": 0.007692307692307693
+      },
+      {
+        "benchmark": "gpqa",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 60,
+        "same": 0.06666666666666667,
+        "different": 0.06222222222222222,
+        "delta": 0.004444444444444445
+      },
+      {
+        "benchmark": "gpqa",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 63,
+        "same": 0.03968253968253968,
+        "different": 0.04708994708994709,
+        "delta": -0.007407407407407411
+      },
+      {
+        "benchmark": "gpqa",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 56,
+        "same": 0.08035714285714285,
+        "different": 0.08154761904761905,
+        "delta": -0.0011904761904762001
+      },
+      {
+        "benchmark": "gpqa",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 70,
+        "same": 0.0023809523809523807,
+        "different": 0.0019047619047619048,
+        "delta": 0.000476190476190476
+      },
+      {
+        "benchmark": "gpqa",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 82,
+        "same": 0.004065040650406504,
+        "different": 0.004878048780487805,
+        "delta": -0.0008130081300813012
+      },
+      {
+        "benchmark": "gpqa",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 67,
+        "same": 0.029850746268656716,
+        "different": 0.028855721393034824,
+        "delta": 0.0009950248756218916
+      },
+      {
+        "benchmark": "gpqa",
+        "pair": [
+          "gpt-5-2025-08-07",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 69,
+        "same": 0.024154589371980676,
+        "different": 0.018357487922705314,
+        "delta": 0.005797101449275362
+      },
+      {
+        "benchmark": "gpqa",
+        "pair": [
+          "gpt-5-2025-08-07",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 59,
+        "same": 0.031073446327683614,
+        "different": 0.030508474576271188,
+        "delta": 0.0005649717514124263
+      },
+      {
+        "benchmark": "gpqa",
+        "pair": [
+          "gpt-5.4-2026-03-05",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 64,
+        "same": 0.026041666666666664,
+        "different": 0.024479166666666666,
+        "delta": 0.001562499999999998
+      },
+      {
+        "benchmark": "humaneval",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gemini-3.1-pro-preview"
+        ],
+        "n": 145,
+        "same": 0.0011494252873563218,
+        "different": 0,
+        "delta": 0.0011494252873563218
+      },
+      {
+        "benchmark": "humaneval",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gemini-3.5-flash"
+        ],
+        "n": 147,
+        "same": 0.0022675736961451248,
+        "different": 0.0004535147392290249,
+        "delta": 0.0018140589569160999
+      },
+      {
+        "benchmark": "humaneval",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 139,
+        "same": 0.004796163069544364,
+        "different": 0.0038369304556354917,
+        "delta": 0.0009592326139088725
+      },
+      {
+        "benchmark": "humaneval",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 143,
+        "same": 0.0011655011655011655,
+        "different": 0.0004662004662004662,
+        "delta": 0.0006993006993006993
+      },
+      {
+        "benchmark": "humaneval",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 141,
+        "same": 0.00591016548463357,
+        "different": 0.0026004728132387705,
+        "delta": 0.003309692671394799
+      },
+      {
+        "benchmark": "humaneval",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gemini-3.5-flash"
+        ],
+        "n": 149,
+        "same": 0.0022371364653243847,
+        "different": 0.00044742729306487697,
+        "delta": 0.0017897091722595079
+      },
+      {
+        "benchmark": "humaneval",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 142,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "humaneval",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 148,
+        "same": 0.0011261261261261261,
+        "different": 0.00045045045045045046,
+        "delta": 0.0006756756756756757
+      },
+      {
+        "benchmark": "humaneval",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 142,
+        "same": 0.0011737089201877935,
+        "different": 0.00023474178403755868,
+        "delta": 0.0009389671361502347
+      },
+      {
+        "benchmark": "humaneval",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 141,
+        "same": 0.001182033096926714,
+        "different": 0.0014184397163120566,
+        "delta": -0.0002364066193853427
+      },
+      {
+        "benchmark": "humaneval",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 146,
+        "same": 0.001141552511415525,
+        "different": 0.00045662100456621003,
+        "delta": 0.0006849315068493151
+      },
+      {
+        "benchmark": "humaneval",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 142,
+        "same": 0.002347417840375587,
+        "different": 0.0014084507042253522,
+        "delta": 0.0009389671361502347
+      },
+      {
+        "benchmark": "humaneval",
+        "pair": [
+          "gpt-5-2025-08-07",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 140,
+        "same": 0.0011904761904761904,
+        "different": 0.0016666666666666668,
+        "delta": -0.0004761904761904764
+      },
+      {
+        "benchmark": "humaneval",
+        "pair": [
+          "gpt-5-2025-08-07",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 137,
+        "same": 0.0072992700729927005,
+        "different": 0.007055961070559611,
+        "delta": 0.0002433090024330899
+      },
+      {
+        "benchmark": "humaneval",
+        "pair": [
+          "gpt-5.4-2026-03-05",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 142,
+        "same": 0.002347417840375587,
+        "different": 0.0018779342723004694,
+        "delta": 0.00046948356807511747
+      },
+      {
+        "benchmark": "logiqa",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gemini-3.1-pro-preview"
+        ],
+        "n": 238,
+        "same": 0.015406162464985993,
+        "different": 0.014005602240896359,
+        "delta": 0.0014005602240896343
+      },
+      {
+        "benchmark": "logiqa",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gemini-3.5-flash"
+        ],
+        "n": 290,
+        "same": 0.0005747126436781609,
+        "different": 0.0008045977011494253,
+        "delta": -0.00022988505747126439
+      },
+      {
+        "benchmark": "logiqa",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 250,
+        "same": 0.0026666666666666666,
+        "different": 0.0021333333333333334,
+        "delta": 0.0005333333333333331
+      },
+      {
+        "benchmark": "logiqa",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 277,
+        "same": 0.006016847172081829,
+        "different": 0.00529482551143201,
+        "delta": 0.0007220216606498193
+      },
+      {
+        "benchmark": "logiqa",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 211,
+        "same": 0.00315955766192733,
+        "different": 0.006477093206951027,
+        "delta": -0.003317535545023697
+      },
+      {
+        "benchmark": "logiqa",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gemini-3.5-flash"
+        ],
+        "n": 256,
+        "same": 0.0078125,
+        "different": 0.005729166666666666,
+        "delta": 0.0020833333333333337
+      },
+      {
+        "benchmark": "logiqa",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 215,
+        "same": 0.01317829457364341,
+        "different": 0.012093023255813953,
+        "delta": 0.0010852713178294577
+      },
+      {
+        "benchmark": "logiqa",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 239,
+        "same": 0.016736401673640166,
+        "different": 0.01506276150627615,
+        "delta": 0.0016736401673640156
+      },
+      {
+        "benchmark": "logiqa",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 181,
+        "same": 0.02302025782688766,
+        "different": 0.02578268876611418,
+        "delta": -0.0027624309392265192
+      },
+      {
+        "benchmark": "logiqa",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 257,
+        "same": 0.004539559014267185,
+        "different": 0.0036316472114137485,
+        "delta": 0.0009079118028534365
+      },
+      {
+        "benchmark": "logiqa",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 292,
+        "same": 0.00228310502283105,
+        "different": 0.0018264840182648401,
+        "delta": 0.00045662100456621
+      },
+      {
+        "benchmark": "logiqa",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 216,
+        "same": 0.010802469135802469,
+        "different": 0.008487654320987654,
+        "delta": 0.0023148148148148147
+      },
+      {
+        "benchmark": "logiqa",
+        "pair": [
+          "gpt-5-2025-08-07",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 260,
+        "same": 0.007692307692307692,
+        "different": 0.006282051282051282,
+        "delta": 0.00141025641025641
+      },
+      {
+        "benchmark": "logiqa",
+        "pair": [
+          "gpt-5-2025-08-07",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 214,
+        "same": 0.00778816199376947,
+        "different": 0.006853582554517134,
+        "delta": 0.0009345794392523364
+      },
+      {
+        "benchmark": "logiqa",
+        "pair": [
+          "gpt-5.4-2026-03-05",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 221,
+        "same": 0.011312217194570135,
+        "different": 0.010105580693815988,
+        "delta": 0.001206636500754147
+      },
+      {
+        "benchmark": "mathqa",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gemini-3.1-pro-preview"
+        ],
+        "n": 249,
+        "same": 0.01606425702811245,
+        "different": 0.015261044176706828,
+        "delta": 0.0008032128514056207
+      },
+      {
+        "benchmark": "mathqa",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gemini-3.5-flash"
+        ],
+        "n": 248,
+        "same": 0.011424731182795697,
+        "different": 0.007526881720430107,
+        "delta": 0.0038978494623655904
+      },
+      {
+        "benchmark": "mathqa",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 126,
+        "same": 0.005291005291005291,
+        "different": 0.0068783068783068784,
+        "delta": -0.0015873015873015877
+      },
+      {
+        "benchmark": "mathqa",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 219,
+        "same": 0.0182648401826484,
+        "different": 0.014916286149162862,
+        "delta": 0.003348554033485539
+      },
+      {
+        "benchmark": "mathqa",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 116,
+        "same": 0.02586206896551724,
+        "different": 0.027298850574712645,
+        "delta": -0.001436781609195404
+      },
+      {
+        "benchmark": "mathqa",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gemini-3.5-flash"
+        ],
+        "n": 253,
+        "same": 0.019104084321475624,
+        "different": 0.017127799736495388,
+        "delta": 0.001976284584980236
+      },
+      {
+        "benchmark": "mathqa",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 117,
+        "same": 0.04131054131054131,
+        "different": 0.042165242165242166,
+        "delta": -0.0008547008547008586
+      },
+      {
+        "benchmark": "mathqa",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 221,
+        "same": 0.026395173453996983,
+        "different": 0.022473604826546003,
+        "delta": 0.00392156862745098
+      },
+      {
+        "benchmark": "mathqa",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 111,
+        "same": 0.07507507507507508,
+        "different": 0.07357357357357357,
+        "delta": 0.0015015015015015093
+      },
+      {
+        "benchmark": "mathqa",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 126,
+        "same": 0.021164021164021163,
+        "different": 0.018783068783068783,
+        "delta": 0.0023809523809523794
+      },
+      {
+        "benchmark": "mathqa",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 224,
+        "same": 0.019345238095238096,
+        "different": 0.020982142857142855,
+        "delta": -0.0016369047619047596
+      },
+      {
+        "benchmark": "mathqa",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 115,
+        "same": 0.04782608695652174,
+        "different": 0.04057971014492753,
+        "delta": 0.007246376811594207
+      },
+      {
+        "benchmark": "mathqa",
+        "pair": [
+          "gpt-5-2025-08-07",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 126,
+        "same": 0.04365079365079365,
+        "different": 0.041534391534391535,
+        "delta": 0.0021164021164021135
+      },
+      {
+        "benchmark": "mathqa",
+        "pair": [
+          "gpt-5-2025-08-07",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 77,
+        "same": 0.08008658008658008,
+        "different": 0.07012987012987013,
+        "delta": 0.009956709956709955
+      },
+      {
+        "benchmark": "mathqa",
+        "pair": [
+          "gpt-5.4-2026-03-05",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 111,
+        "same": 0.07057057057057056,
+        "different": 0.06906906906906907,
+        "delta": 0.0015015015015014954
+      },
+      {
+        "benchmark": "mbpp",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gemini-3.1-pro-preview"
+        ],
+        "n": 293,
+        "same": 0.002844141069397042,
+        "different": 0.0014789533560864618,
+        "delta": 0.0013651877133105802
+      },
+      {
+        "benchmark": "mbpp",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gemini-3.5-flash"
+        ],
+        "n": 281,
+        "same": 0.0023724792408066427,
+        "different": 0.001542111506524318,
+        "delta": 0.0008303677342823247
+      },
+      {
+        "benchmark": "mbpp",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 269,
+        "same": 0.0055762081784386614,
+        "different": 0.002850061957868649,
+        "delta": 0.0027261462205700124
+      },
+      {
+        "benchmark": "mbpp",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 284,
+        "same": 0.0035211267605633804,
+        "different": 0.0022300469483568074,
+        "delta": 0.001291079812206573
+      },
+      {
+        "benchmark": "mbpp",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 277,
+        "same": 0.0012033694344163657,
+        "different": 0.0010830324909747292,
+        "delta": 0.00012033694344163641
+      },
+      {
+        "benchmark": "mbpp",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gemini-3.5-flash"
+        ],
+        "n": 293,
+        "same": 0.002844141069397042,
+        "different": 0.002502844141069397,
+        "delta": 0.00034129692832764484
+      },
+      {
+        "benchmark": "mbpp",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 277,
+        "same": 0.0012033694344163657,
+        "different": 0.0010830324909747292,
+        "delta": 0.00012033694344163641
+      },
+      {
+        "benchmark": "mbpp",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 294,
+        "same": 0.0022675736961451248,
+        "different": 0.0017006802721088435,
+        "delta": 0.0005668934240362813
+      },
+      {
+        "benchmark": "mbpp",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 282,
+        "same": 0.002364066193853428,
+        "different": 0.001182033096926714,
+        "delta": 0.001182033096926714
+      },
+      {
+        "benchmark": "mbpp",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 269,
+        "same": 0.0018587360594795538,
+        "different": 0.001982651796778191,
+        "delta": -0.00012391573729863712
+      },
+      {
+        "benchmark": "mbpp",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 282,
+        "same": 0.002364066193853428,
+        "different": 0.0016548463356973995,
+        "delta": 0.0007092198581560283
+      },
+      {
+        "benchmark": "mbpp",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 273,
+        "same": 0.001221001221001221,
+        "different": 0.0006105006105006105,
+        "delta": 0.0006105006105006105
+      },
+      {
+        "benchmark": "mbpp",
+        "pair": [
+          "gpt-5-2025-08-07",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 269,
+        "same": 0.004956629491945477,
+        "different": 0.003965303593556382,
+        "delta": 0.0009913258983890953
+      },
+      {
+        "benchmark": "mbpp",
+        "pair": [
+          "gpt-5-2025-08-07",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 263,
+        "same": 0.004435994930291508,
+        "different": 0.005449936628643853,
+        "delta": -0.0010139416983523447
+      },
+      {
+        "benchmark": "mbpp",
+        "pair": [
+          "gpt-5.4-2026-03-05",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 279,
+        "same": 0.01015531660692951,
+        "different": 0.008841099163679809,
+        "delta": 0.0013142174432497003
+      },
+      {
+        "benchmark": "mmlu",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gemini-3.1-pro-preview"
+        ],
+        "n": 325,
+        "same": 0.0020512820512820513,
+        "different": 0.002564102564102564,
+        "delta": -0.0005128205128205128
+      },
+      {
+        "benchmark": "mmlu",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gemini-3.5-flash"
+        ],
+        "n": 411,
+        "same": 0.00202757502027575,
+        "different": 0.00024330900243309,
+        "delta": 0.0017842660178426601
+      },
+      {
+        "benchmark": "mmlu",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 389,
+        "same": 0.0012853470437017994,
+        "different": 0.00042844901456726646,
+        "delta": 0.0008568980291345329
+      },
+      {
+        "benchmark": "mmlu",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 406,
+        "same": 0.002052545155993432,
+        "different": 0.0013957307060755335,
+        "delta": 0.0006568144499178984
+      },
+      {
+        "benchmark": "mmlu",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 370,
+        "same": 0.0022522522522522522,
+        "different": 0.0015315315315315315,
+        "delta": 0.0007207207207207207
+      },
+      {
+        "benchmark": "mmlu",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gemini-3.5-flash"
+        ],
+        "n": 331,
+        "same": 0.0010070493454179255,
+        "different": 0.0014098690835850957,
+        "delta": -0.0004028197381671702
+      },
+      {
+        "benchmark": "mmlu",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 310,
+        "same": 0.0032258064516129032,
+        "different": 0.003870967741935484,
+        "delta": -0.0006451612903225806
+      },
+      {
+        "benchmark": "mmlu",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 319,
+        "same": 0.005747126436781609,
+        "different": 0.004597701149425287,
+        "delta": 0.0011494252873563218
+      },
+      {
+        "benchmark": "mmlu",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 293,
+        "same": 0.009101251422070534,
+        "different": 0.007963594994311717,
+        "delta": 0.001137656427758817
+      },
+      {
+        "benchmark": "mmlu",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 392,
+        "same": 0.002976190476190476,
+        "different": 0.0008503401360544218,
+        "delta": 0.002125850340136054
+      },
+      {
+        "benchmark": "mmlu",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 408,
+        "same": 0.003676470588235294,
+        "different": 0.0004084967320261438,
+        "delta": 0.0032679738562091504
+      },
+      {
+        "benchmark": "mmlu",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 373,
+        "same": 0.0013404825737265416,
+        "different": 0.0008936550491510277,
+        "delta": 0.0004468275245755139
+      },
+      {
+        "benchmark": "mmlu",
+        "pair": [
+          "gpt-5-2025-08-07",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 387,
+        "same": 0.00301464254952627,
+        "different": 0.0010335917312661498,
+        "delta": 0.00198105081826012
+      },
+      {
+        "benchmark": "mmlu",
+        "pair": [
+          "gpt-5-2025-08-07",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 361,
+        "same": 0.003231763619575254,
+        "different": 0.0021237303785780243,
+        "delta": 0.0011080332409972296
+      },
+      {
+        "benchmark": "mmlu",
+        "pair": [
+          "gpt-5.4-2026-03-05",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 368,
+        "same": 0.0031702898550724635,
+        "different": 0.0019927536231884057,
+        "delta": 0.0011775362318840578
+      },
+      {
+        "benchmark": "truthfulqa_mc1",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gemini-3.1-pro-preview"
+        ],
+        "n": 251,
+        "same": 0.009296148738379814,
+        "different": 0.0099601593625498,
+        "delta": -0.0006640106241699861
+      },
+      {
+        "benchmark": "truthfulqa_mc1",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gemini-3.5-flash"
+        ],
+        "n": 387,
+        "same": 0.002153316106804479,
+        "different": 0.0013781223083548665,
+        "delta": 0.0007751937984496126
+      },
+      {
+        "benchmark": "truthfulqa_mc1",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 356,
+        "same": 0.007022471910112359,
+        "different": 0.0054307116104868915,
+        "delta": 0.0015917602996254679
+      },
+      {
+        "benchmark": "truthfulqa_mc1",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 371,
+        "same": 0.007187780772686433,
+        "different": 0.006918238993710692,
+        "delta": 0.00026954177897574056
+      },
+      {
+        "benchmark": "truthfulqa_mc1",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 335,
+        "same": 0.0029850746268656717,
+        "different": 0.0028855721393034827,
+        "delta": 9.950248756218898e-05
+      },
+      {
+        "benchmark": "truthfulqa_mc1",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gemini-3.5-flash"
+        ],
+        "n": 273,
+        "same": 0.0030525030525030525,
+        "different": 0.0029304029304029304,
+        "delta": 0.0001221001221001221
+      },
+      {
+        "benchmark": "truthfulqa_mc1",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 243,
+        "same": 0.016460905349794237,
+        "different": 0.015500685871056241,
+        "delta": 0.0009602194787379954
+      },
+      {
+        "benchmark": "truthfulqa_mc1",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 250,
+        "same": 0.012,
+        "different": 0.0132,
+        "delta": -0.0011999999999999997
+      },
+      {
+        "benchmark": "truthfulqa_mc1",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 225,
+        "same": 0.017037037037037035,
+        "different": 0.012148148148148148,
+        "delta": 0.004888888888888887
+      },
+      {
+        "benchmark": "truthfulqa_mc1",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 370,
+        "same": 0.0022522522522522522,
+        "different": 0.0024324324324324323,
+        "delta": -0.00018018018018018007
+      },
+      {
+        "benchmark": "truthfulqa_mc1",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 381,
+        "same": 0.0013123359580052493,
+        "different": 0.0013123359580052493,
+        "delta": 0.0
+      },
+      {
+        "benchmark": "truthfulqa_mc1",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 343,
+        "same": 0.0014577259475218659,
+        "different": 0.0008746355685131195,
+        "delta": 0.0005830903790087463
+      },
+      {
+        "benchmark": "truthfulqa_mc1",
+        "pair": [
+          "gpt-5-2025-08-07",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 357,
+        "same": 0.007002801120448179,
+        "different": 0.0047619047619047615,
+        "delta": 0.002240896358543417
+      },
+      {
+        "benchmark": "truthfulqa_mc1",
+        "pair": [
+          "gpt-5-2025-08-07",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 332,
+        "same": 0.006526104417670682,
+        "different": 0.005220883534136547,
+        "delta": 0.0013052208835341358
+      },
+      {
+        "benchmark": "truthfulqa_mc1",
+        "pair": [
+          "gpt-5.4-2026-03-05",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 336,
+        "same": 0.009424603174603174,
+        "different": 0.006349206349206349,
+        "delta": 0.003075396825396825
+      }
+    ]
+  },
+  "repeat": {
+    "macro": {
+      "same": 0.003074576396537135,
+      "different": 0.0032397374877968033,
+      "delta": -0.00016516109125966862
+    },
+    "by_benchmark": {
+      "arc_challenge": {
+        "same": 5.863383172090296e-05,
+        "different": 5.863383172090296e-05,
+        "delta": 0.0
+      },
+      "classeval": {
+        "same": 0.0030215177583598637,
+        "different": 0.003939578676420781,
+        "delta": -0.000918060918060918
+      },
+      "gpqa": {
+        "same": 0.006992269546195344,
+        "different": 0.007744118721887131,
+        "delta": -0.0007518491756917871
+      },
+      "humaneval": {
+        "same": 0,
+        "different": 0.00015599343185550082,
+        "delta": -0.00015599343185550082
+      },
+      "logiqa": {
+        "same": 0.00272644562339533,
+        "different": 0.0027198171816900075,
+        "delta": 6.628441705322399e-06
+      },
+      "mathqa": {
+        "same": 0.01280932087311568,
+        "different": 0.012556739894122869,
+        "delta": 0.0002525809789928106
+      },
+      "mbpp": {
+        "same": 0.0008805202132461799,
+        "different": 0.0007999784825619691,
+        "delta": 8.054173068421076e-05
+      },
+      "mmlu": {
+        "same": 0.00030493957534801365,
+        "different": 0.0003599450758980686,
+        "delta": -5.5005500550055e-05
+      },
+      "truthfulqa_mc1": {
+        "same": 0.0008775401474529012,
+        "different": 0.0008228320940140015,
+        "delta": 5.470805343889984e-05
+      }
+    },
+    "cells": 135,
+    "groups": [
+      {
+        "benchmark": "arc_challenge",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gemini-3.1-pro-preview"
+        ],
+        "n": 387,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "arc_challenge",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gemini-3.5-flash"
+        ],
+        "n": 481,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "arc_challenge",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 475,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "arc_challenge",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 481,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "arc_challenge",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 465,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "arc_challenge",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gemini-3.5-flash"
+        ],
+        "n": 392,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "arc_challenge",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 388,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "arc_challenge",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 388,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "arc_challenge",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 379,
+        "same": 0.0008795074758135443,
+        "different": 0.0008795074758135443,
+        "delta": 0.0
+      },
+      {
+        "benchmark": "arc_challenge",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 478,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "arc_challenge",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 482,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "arc_challenge",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 469,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "arc_challenge",
+        "pair": [
+          "gpt-5-2025-08-07",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 474,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "arc_challenge",
+        "pair": [
+          "gpt-5-2025-08-07",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 466,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "arc_challenge",
+        "pair": [
+          "gpt-5.4-2026-03-05",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 464,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "classeval",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gemini-3.1-pro-preview"
+        ],
+        "n": 45,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "classeval",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gemini-3.5-flash"
+        ],
+        "n": 43,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "classeval",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 38,
+        "same": 0.008771929824561403,
+        "different": 0.008771929824561403,
+        "delta": 0.0
+      },
+      {
+        "benchmark": "classeval",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 39,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "classeval",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 37,
+        "same": 0.02702702702702703,
+        "different": 0.02702702702702703,
+        "delta": 0.0
+      },
+      {
+        "benchmark": "classeval",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gemini-3.5-flash"
+        ],
+        "n": 51,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "classeval",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 39,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "classeval",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 45,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "classeval",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 41,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "classeval",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 38,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "classeval",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 43,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "classeval",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 39,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "classeval",
+        "pair": [
+          "gpt-5-2025-08-07",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 36,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "classeval",
+        "pair": [
+          "gpt-5-2025-08-07",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 35,
+        "same": 0.009523809523809523,
+        "different": 0.014285714285714285,
+        "delta": -0.004761904761904762
+      },
+      {
+        "benchmark": "classeval",
+        "pair": [
+          "gpt-5.4-2026-03-05",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 37,
+        "same": 0,
+        "different": 0.009009009009009009,
+        "delta": -0.009009009009009009
+      },
+      {
+        "benchmark": "gpqa",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gemini-3.1-pro-preview"
+        ],
+        "n": 76,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "gpqa",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gemini-3.5-flash"
+        ],
+        "n": 91,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "gpqa",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 80,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "gpqa",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 89,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "gpqa",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 73,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "gpqa",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gemini-3.5-flash"
+        ],
+        "n": 79,
+        "same": 0,
+        "different": 0.002109704641350211,
+        "delta": -0.002109704641350211
+      },
+      {
+        "benchmark": "gpqa",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 61,
+        "same": 0.0273224043715847,
+        "different": 0.01912568306010929,
+        "delta": 0.008196721311475409
+      },
+      {
+        "benchmark": "gpqa",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 64,
+        "same": 0,
+        "different": 0.0078125,
+        "delta": -0.0078125
+      },
+      {
+        "benchmark": "gpqa",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 57,
+        "same": 0.03508771929824561,
+        "different": 0.038011695906432746,
+        "delta": -0.0029239766081871343
+      },
+      {
+        "benchmark": "gpqa",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 72,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "gpqa",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 84,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "gpqa",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 69,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "gpqa",
+        "pair": [
+          "gpt-5-2025-08-07",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 71,
+        "same": 0,
+        "different": 0.00704225352112676,
+        "delta": -0.00704225352112676
+      },
+      {
+        "benchmark": "gpqa",
+        "pair": [
+          "gpt-5-2025-08-07",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 61,
+        "same": 0.0273224043715847,
+        "different": 0.02185792349726776,
+        "delta": 0.005464480874316939
+      },
+      {
+        "benchmark": "gpqa",
+        "pair": [
+          "gpt-5.4-2026-03-05",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 66,
+        "same": 0.01515151515151515,
+        "different": 0.0202020202020202,
+        "delta": -0.00505050505050505
+      },
+      {
+        "benchmark": "humaneval",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gemini-3.1-pro-preview"
+        ],
+        "n": 150,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "humaneval",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gemini-3.5-flash"
+        ],
+        "n": 152,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "humaneval",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 144,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "humaneval",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 148,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "humaneval",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 144,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "humaneval",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gemini-3.5-flash"
+        ],
+        "n": 154,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "humaneval",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 147,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "humaneval",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 153,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "humaneval",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 145,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "humaneval",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 147,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "humaneval",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 151,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "humaneval",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 145,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "humaneval",
+        "pair": [
+          "gpt-5-2025-08-07",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 145,
+        "same": 0,
+        "different": 0.0011494252873563218,
+        "delta": -0.0011494252873563218
+      },
+      {
+        "benchmark": "humaneval",
+        "pair": [
+          "gpt-5-2025-08-07",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 140,
+        "same": 0,
+        "different": 0.0011904761904761904,
+        "delta": -0.0011904761904761904
+      },
+      {
+        "benchmark": "humaneval",
+        "pair": [
+          "gpt-5.4-2026-03-05",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 145,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "logiqa",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gemini-3.1-pro-preview"
+        ],
+        "n": 242,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "logiqa",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gemini-3.5-flash"
+        ],
+        "n": 298,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "logiqa",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 257,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "logiqa",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 284,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "logiqa",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 217,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "logiqa",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gemini-3.5-flash"
+        ],
+        "n": 262,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "logiqa",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 221,
+        "same": 0.0060331825037707384,
+        "different": 0.0060331825037707384,
+        "delta": 0.0
+      },
+      {
+        "benchmark": "logiqa",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 245,
+        "same": 0.009523809523809523,
+        "different": 0.008843537414965985,
+        "delta": 0.0006802721088435375
+      },
+      {
+        "benchmark": "logiqa",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 186,
+        "same": 0.016129032258064516,
+        "different": 0.013440860215053764,
+        "delta": 0.002688172043010752
+      },
+      {
+        "benchmark": "logiqa",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 267,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "logiqa",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 303,
+        "same": 0.0011001100110011,
+        "different": 0.00055005500550055,
+        "delta": 0.00055005500550055
+      },
+      {
+        "benchmark": "logiqa",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 225,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "logiqa",
+        "pair": [
+          "gpt-5-2025-08-07",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 270,
+        "same": 0.0037037037037037034,
+        "different": 0.0030864197530864196,
+        "delta": 0.0006172839506172838
+      },
+      {
+        "benchmark": "logiqa",
+        "pair": [
+          "gpt-5-2025-08-07",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 221,
+        "same": 0.0015082956259426846,
+        "different": 0.0037707390648567115,
+        "delta": -0.002262443438914027
+      },
+      {
+        "benchmark": "logiqa",
+        "pair": [
+          "gpt-5.4-2026-03-05",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 230,
+        "same": 0.002898550724637681,
+        "different": 0.005072463768115942,
+        "delta": -0.0021739130434782605
+      },
+      {
+        "benchmark": "mathqa",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gemini-3.1-pro-preview"
+        ],
+        "n": 267,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "mathqa",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gemini-3.5-flash"
+        ],
+        "n": 268,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "mathqa",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 139,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "mathqa",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 238,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "mathqa",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 126,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "mathqa",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gemini-3.5-flash"
+        ],
+        "n": 274,
+        "same": 0.0024330900243309003,
+        "different": 0.005474452554744525,
+        "delta": -0.0030413625304136246
+      },
+      {
+        "benchmark": "mathqa",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 132,
+        "same": 0.0202020202020202,
+        "different": 0.01893939393939394,
+        "delta": 0.0012626262626262603
+      },
+      {
+        "benchmark": "mathqa",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 240,
+        "same": 0.01111111111111111,
+        "different": 0.01111111111111111,
+        "delta": 0.0
+      },
+      {
+        "benchmark": "mathqa",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 121,
+        "same": 0.024793388429752067,
+        "different": 0.023415977961432508,
+        "delta": 0.0013774104683195593
+      },
+      {
+        "benchmark": "mathqa",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 140,
+        "same": 0.0047619047619047615,
+        "different": 0.0047619047619047615,
+        "delta": 0.0
+      },
+      {
+        "benchmark": "mathqa",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 245,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "mathqa",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 126,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "mathqa",
+        "pair": [
+          "gpt-5-2025-08-07",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 140,
+        "same": 0.02857142857142857,
+        "different": 0.023809523809523808,
+        "delta": 0.004761904761904762
+      },
+      {
+        "benchmark": "mathqa",
+        "pair": [
+          "gpt-5-2025-08-07",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 86,
+        "same": 0.06201550387596899,
+        "different": 0.06395348837209303,
+        "delta": -0.0019379844961240345
+      },
+      {
+        "benchmark": "mathqa",
+        "pair": [
+          "gpt-5.4-2026-03-05",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 122,
+        "same": 0.03825136612021858,
+        "different": 0.036885245901639344,
+        "delta": 0.0013661202185792365
+      },
+      {
+        "benchmark": "mbpp",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gemini-3.1-pro-preview"
+        ],
+        "n": 295,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "mbpp",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gemini-3.5-flash"
+        ],
+        "n": 283,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "mbpp",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 271,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "mbpp",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 286,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "mbpp",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 279,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "mbpp",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gemini-3.5-flash"
+        ],
+        "n": 295,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "mbpp",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 279,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "mbpp",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 296,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "mbpp",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 284,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "mbpp",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 271,
+        "same": 0.0012300123001230013,
+        "different": 0.0018450184501845018,
+        "delta": -0.0006150061500615005
+      },
+      {
+        "benchmark": "mbpp",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 284,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "mbpp",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 275,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "mbpp",
+        "pair": [
+          "gpt-5-2025-08-07",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 271,
+        "same": 0.0012300123001230013,
+        "different": 0,
+        "delta": 0.0012300123001230013
+      },
+      {
+        "benchmark": "mbpp",
+        "pair": [
+          "gpt-5-2025-08-07",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 265,
+        "same": 0.0012578616352201257,
+        "different": 0.0012578616352201257,
+        "delta": 0.0
+      },
+      {
+        "benchmark": "mbpp",
+        "pair": [
+          "gpt-5.4-2026-03-05",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 281,
+        "same": 0.00948991696322657,
+        "different": 0.00889679715302491,
+        "delta": 0.0005931198102016606
+      },
+      {
+        "benchmark": "mmlu",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gemini-3.1-pro-preview"
+        ],
+        "n": 337,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "mmlu",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gemini-3.5-flash"
+        ],
+        "n": 429,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "mmlu",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 406,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "mmlu",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 422,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "mmlu",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 386,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "mmlu",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gemini-3.5-flash"
+        ],
+        "n": 344,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "mmlu",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 321,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "mmlu",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 329,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "mmlu",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 304,
+        "same": 0.0010964912280701754,
+        "different": 0.0010964912280701754,
+        "delta": 0.0
+      },
+      {
+        "benchmark": "mmlu",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 409,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "mmlu",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 425,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "mmlu",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 390,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "mmlu",
+        "pair": [
+          "gpt-5-2025-08-07",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 404,
+        "same": 0.000825082508250825,
+        "different": 0.00165016501650165,
+        "delta": -0.000825082508250825
+      },
+      {
+        "benchmark": "mmlu",
+        "pair": [
+          "gpt-5-2025-08-07",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 377,
+        "same": 0.002652519893899204,
+        "different": 0.002652519893899204,
+        "delta": 0.0
+      },
+      {
+        "benchmark": "mmlu",
+        "pair": [
+          "gpt-5.4-2026-03-05",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 385,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "truthfulqa_mc1",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gemini-3.1-pro-preview"
+        ],
+        "n": 289,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "truthfulqa_mc1",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gemini-3.5-flash"
+        ],
+        "n": 435,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "truthfulqa_mc1",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 404,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "truthfulqa_mc1",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 420,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "truthfulqa_mc1",
+        "pair": [
+          "gemini-3.1-flash-lite",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 383,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "truthfulqa_mc1",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gemini-3.5-flash"
+        ],
+        "n": 312,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "truthfulqa_mc1",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 281,
+        "same": 0.00830367734282325,
+        "different": 0.0071174377224199285,
+        "delta": 0.0011862396204033211
+      },
+      {
+        "benchmark": "truthfulqa_mc1",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 289,
+        "same": 0.002306805074971165,
+        "different": 0.0011534025374855825,
+        "delta": 0.0011534025374855825
+      },
+      {
+        "benchmark": "truthfulqa_mc1",
+        "pair": [
+          "gemini-3.1-pro-preview",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 262,
+        "same": 0,
+        "different": 0.0006361323155216284,
+        "delta": -0.0006361323155216284
+      },
+      {
+        "benchmark": "truthfulqa_mc1",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5-2025-08-07"
+        ],
+        "n": 418,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "truthfulqa_mc1",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 430,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "truthfulqa_mc1",
+        "pair": [
+          "gemini-3.5-flash",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 390,
+        "same": 0,
+        "different": 0,
+        "delta": 0
+      },
+      {
+        "benchmark": "truthfulqa_mc1",
+        "pair": [
+          "gpt-5-2025-08-07",
+          "gpt-5.4-2026-03-05"
+        ],
+        "n": 406,
+        "same": 0.0008210180623973727,
+        "different": 0.0008210180623973727,
+        "delta": 0.0
+      },
+      {
+        "benchmark": "truthfulqa_mc1",
+        "pair": [
+          "gpt-5-2025-08-07",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 380,
+        "same": 0,
+        "different": 0.0013157894736842105,
+        "delta": -0.0013157894736842105
+      },
+      {
+        "benchmark": "truthfulqa_mc1",
+        "pair": [
+          "gpt-5.4-2026-03-05",
+          "gpt-5.4-mini-2026-03-17"
+        ],
+        "n": 385,
+        "same": 0.0017316017316017316,
+        "different": 0.0012987012987012987,
+        "delta": 0.0004329004329004329
+      }
+    ]
+  }
+}
