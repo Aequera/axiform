@@ -1,9 +1,25 @@
 """Synthetic durable coordinator trial around provider fence acknowledgement."""
 import sqlite3
+from contextlib import contextmanager
 import tempfile
 import unittest
 from pathlib import Path
 from threading import Lock
+
+
+@contextmanager
+def db_connect(path):
+    db = sqlite3.connect(path, timeout=2)
+    try:
+        db.execute("PRAGMA busy_timeout=2000")
+        yield db
+    except Exception:
+        db.rollback()
+        raise
+    else:
+        db.commit()
+    finally:
+        db.close()
 
 
 class Provider:
@@ -35,9 +51,7 @@ class DurableCoordinator:
             db.execute("CREATE TABLE IF NOT EXISTS control (action TEXT PRIMARY KEY, epoch INTEGER NOT NULL, stopped INTEGER NOT NULL, fence_state TEXT NOT NULL)")
 
     def connect(self):
-        db = sqlite3.connect(self.path, timeout=2)
-        db.execute("PRAGMA busy_timeout=2000")
-        return db
+        return db_connect(self.path)
 
     def authorize(self, action):
         with self.connect() as db:
