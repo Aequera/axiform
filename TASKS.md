@@ -1,12 +1,13 @@
 # Axiform task register
 
-**Current work — December 27, 2026**
+**Current work — December 28, 2026**
 
 | ID | Owner | State | Next action |
 | --- | --- | --- | --- |
-| HQ-03 | HQ | Current | Maintain the canonical repository and [25-study research index](research/README.md); leave separate prototype histories intact. |
+| HQ-03 | HQ | Current | Maintain the canonical repository and [public research index](research/README.md); leave separate prototype histories intact. |
 | RES-02 | Research | In progress | Evaluate unresolved effects without stable authoritative receipts; native state and retry baselines now tested in isolated fixtures. |
 | RES-03 | Research | Gated | Preserve reproducibility, publish verified observations, and abandon hypotheses failing the predeclared gate. |
+| HQ-04 | HQ | Review | Repository-quality PR: dedicated branch from current main; README, evidence replay, CI controls, issue/PR templates, branch review. Accept after local replay and verified PR checks; preserve experimental branches and concurrent local changes. |
 | INT-01 | HQ / Control | Gated | Assess experimental branches individually; verify before integration or deployment. |
 
 The historical task register follows; it is retained for provenance and is not a statement that all older tasks remain current.
