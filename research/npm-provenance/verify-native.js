@@ -1,8 +1,10 @@
 // Uses existing sigstore npm library. Input files are DSSE bundles, not package payloads.
 // No package is installed or executed by this script. Cache TUF metadata in a local temp dir.
-const fs = require('node:fs');
-const path = require('node:path');
-const sigstore = require(process.env.SIGSTORE_MODULE || 'sigstore');
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+const loadModule = createRequire(import.meta.url);
+const sigstore = loadModule(process.env.SIGSTORE_MODULE || 'sigstore');
 const dir = process.argv[2];
 if (!dir) throw Error('Provide directory containing only provenance bundles');
 (async () => {
