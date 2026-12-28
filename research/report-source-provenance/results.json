@@ -1,0 +1,23 @@
+{
+  "fine_grain": {
+    "groups": 419,
+    "missing_canonical_id_rows": 175,
+    "missing_id_with_raw_label": 175,
+    "multi_evaluation_ids": 201,
+    "multi_known_canonical_org_ids": 16,
+    "multi_records": 201,
+    "multi_source_paths": 201,
+    "rows": 684
+  },
+  "native": {
+    "computed_multi": 62,
+    "count_mismatch": 0,
+    "flag_mismatch": 0,
+    "groups": 323,
+    "inconsistent": 0,
+    "native_multi": 62,
+    "rows": 684,
+    "rows_count_mismatch": 0,
+    "scope_exclusions": 0
+  }
+}

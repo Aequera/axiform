@@ -42,6 +42,7 @@
 | 034 | Reproducible aggregate-only pixel audit of two published METR evaluation outcome charts, 39 anonymous bars per dataset. Displayed median confirmed attempt share about 99.7% versus 88.5%, median possible share 100% versus 92.0%; authors already discuss refusal/coverage differences. | Equal-weight chart-bar medians, not exact count or risk/recall, no gated scores or individual traces. Standard denominator accounting, no new mechanism. [Reproduction](evaluation-coverage/README.md). |
 | 035 | Exact constructed two-group robust monitoring example with costly perfect independent context witness. Maximin recall .10 without witness, .72 always query, .75 selectively query at per-group benign cost .10; exact LP and proof agree. | Synthetic parameters not empirical safety metrics; conventional robust optimization explains the result, no novel method. [Reproduction](witness-budget/README.md). |
 | 036 | Version-pinned aggregate denominator audit: 267 rows reconcile internally; 14 joint-max rows contain 3,013 evaluated labels versus published design of 3,010. | Same exact cohort not established; cause unresolved, no verified data error or new method. See [count-only replay](denominator-provenance/README.md). |
+| 037 | Pinned evaluation reporting metadata: 684 records, 419 metric-level groups, 201 multi-record groups. Native benchmark-level reporting-source count reconstructed across 323 groups, 62 multi-source, zero mismatches. | Ordinary distinct-count and documented grouping baseline match exactly; no proof of independent observation or novel method. [Count-only replay](report-source-provenance/README.md). |
 
 ## Sources and methods
 
@@ -86,6 +87,8 @@
 
 - **036:** [ACL paper](https://aclanthology.org/2026.findings-acl.116/), [pinned aggregate count replay and limits](denominator-provenance/README.md). No raw task data or individual model results.
 
+- **037:** [Evaluation Cards](https://arxiv.org/abs/2606.09809), [pinned identity metadata and native count replay](report-source-provenance/README.md). No score, individual result or raw task examples.
+
 ## Decision and next experiment
 
 Research question: can independent evidence across heterogeneous action providers resolve otherwise ambiguous safety and recovery decisions without unjustified approval? [Authorization Evidence Chains](https://www.ietf.org/archive/id/draft-schrock-ep-authorization-evidence-chain-00.html), [Agent Security Finality](https://datatracker.ietf.org/doc/html/draft-das-agent-security-finality-00), [Auditable Claims about AI Agents](https://arxiv.org/abs/2610.07459), and transactional/idempotency protocols are substantial prior art.
@@ -102,4 +105,6 @@ Trial 034 quantifies the report’s disclosed coverage differences, without infe
 
 Trial 036 illustrates why an evaluation denominator needs versioned inclusion and completion provenance: a count difference without cohort identity cannot establish a dataset error or an altered safety estimate. Native count reconciliation and manifest accounting are the baseline. The actual jointly measured independent evidence/deadline gap remains open.
 
-This log summarizes 36 studies. Public trial 01–05 code, evening study source manifests, selected normalized metadata and reproducible local fixtures are linked above. Not every historical analysis package or raw observation is present. Third-party source datasets and artifact payloads are not redistributed.
+Trial 037 confirms the native reporting-source semantics by exact replay on the selected metadata cohort. A reporting organization identity is not proof of a distinct upstream observation, independently obtained evidence or delivery before a deadline. No new technique over ordinary provenance counting.
+
+This log summarizes 37 studies. Public trial 01–05 code, evening study source manifests, selected normalized metadata and reproducible local fixtures are linked above. Not every historical analysis package or raw observation is present. Third-party source datasets and artifact payloads are not redistributed.
