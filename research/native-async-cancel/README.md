@@ -1,0 +1,19 @@
+# Native asynchronous cancellation and delayed worker outcomes
+
+Research log 029. **Question:** does a cancelled asyncio Task/wrapper (including exit from a TaskGroup) establish terminality of an executor callable, or absence of a later effect or error? Compare wrapper-only finality against retained native concurrent.futures.Future status, cancellation, drain, and result. Predictions from Python's documented contracts: pending calls can cancel; running calls cannot; the native future correctly distinguishes them. No model/provider action or participant study.
+
+## Protocol
+
+CPython 3.12.16, standard library only. One ThreadPoolExecutor worker; in pending condition an explicitly entered blocker holds the sole slot. In running condition the worker has entered and is gated before synthetic success/failure. Cross pending/running × intended effect/ValueError × ordinary awaiting/TaskGroup, five repetitions per cell (40 cases). Cancel and await the wrapper/exit TaskGroup, then observe wrapper, native status, and pre-release effect count. Native cancel is attempted; release gates, drain with shutdown(wait=True,cancel_futures=True), read native result. Effects are a one-element in-memory list; failure is a fixed synthetic ValueError. Futures are retained. Every repetition and result is asserted. Two complete repetitions by each of two independent runs emitted byte-identical results. The group contains the wrapping task, not the underlying executor callable.
+
+## Results
+
+40/40 wrappers and tasks cancelled; 20/40 underlying calls terminal/cancelled at acknowledgement, 20/40 running. All 10 running-success cases appended a synthetic effect after wrapper acknowledgement; all 10 running-failure cases raised after it. Native cancel returned true in 20 queued cases, false in 20 running. Wrapper-only terminality produces 20 false finality classifications. Native `done()` gate permits 20 correct local terminality classifications and holds all other 20; zero false finality in this controlled sample. Draining and inspecting native result distinguishes 20 cancelled, 10 successful, 10 failed. The stronger native baseline matches all correct outcomes: **no novel improvement established**.
+
+## Reproduction
+
+`python3 -B trial.py > results.json`. Python ≥3.11; CPython 3.12.16 observed. Run twice and compare bytes. Frozen stdout SHA256 `bfff10520ecc1ba9264d41e98eb81eb448a028e987c0d8b2447694f0232fcc35`; code SHA256 `93ff1b8bb190c89986f19d725a9617118534194086346e26549313e68133fb95`. Source module hashes recorded in result. Outputs may differ across runtime versions due to module hashes; this is not a portability guarantee.
+
+## Primary sources and limitations
+
+[Python 3.12 asyncio tasks](https://docs.python.org/3.12/library/asyncio-task.html) and [concurrent futures](https://docs.python.org/3.12/library/concurrent.futures.html) already distinguish coroutine cancellation from a running executor callable; [Temporal cancellation modes](https://docs.temporal.io/develop/typescript/workflows/cancellation) distinguish immediate return and waiting for cancellation/completion, while [activity failure detection](https://docs.temporal.io/encyclopedia/detecting-activity-failures) describes timed-out work continuing. [OpenAI Agents SDK approvals](https://openai.github.io/openai-agents-python/human_in_the_loop/) and [LangGraph interrupts](https://docs.langchain.com/oss/javascript/langgraph/interrupts) establish existing human review/pause/resume and replay considerations. These are documented contracts, not empirical tests of those frameworks/providers. Native future state is evidence of local callable status only; neither result nor cancellation proves a downstream service's actual effects. No real system effects, provider calls, production claims, human subjects, security vulnerability, or customer demand tested. Gate and thread timeouts are controlled harness assumptions.

@@ -1,6 +1,6 @@
 # Axiform roadmap
 
-**Updated December 27, 2026.** Research-first; experimental code and earlier product prototypes remain preserved.
+**Updated December 28, 2026.** Research-first; experimental code and earlier product prototypes remain preserved.
 
 | Stage | Exit criterion |
 | --- | --- |
@@ -12,6 +12,8 @@
 | 6. Business validation | Verify real practitioner demand and pilot value before commercial or market claims. |
 
 Evening checkpoint: actual local native tests demonstrated partial state after a failed apply and duplicate effects after ephemeral-ID retries. Existing early preconditions and stable logical effect receipts solved the tested cases. Restrict Stage 2 to cases where the endpoint lacks usable authoritative receipts or outcomes truly remain unresolved; do not repackage the matched baselines as a discovery. See [logs 018–025](research/RESEARCH_LOG.md).
+
+December 28 checkpoint: Trials 026–029 tie native attribution, retention, termination and cancellation baselines. Candidate next gate is evidence-dependency freshness across authority changes after handoff. Before a controlled experiment, establish real observable revision invalidations and an explicit cost model. Evaluate full refresh, conditional queries, revision pins, dependency-aware refresh and native authoritative guards with zero additional unsafe permits and >=20% cost reduction on held-out fixtures. Stop when conventional baselines tie; do not claim that terminology or a review protocol is novel.
 
 The prior desktop product roadmap remains documented below; no implementation or release is implied by this update.
 

@@ -6,11 +6,11 @@
 | --- | --- |
 | Canonical GitHub repository | [Aequera/axiform](https://github.com/Aequera/axiform) is public; 16 branches were observed. The trailing-period repository was separately verified empty; cleanup is tracked independently. |
 | Main | The systemic-risk research commit is integrated; the evening sprint adds research logs 018–025 and reproduction artifacts. Existing application code and other branches remain preserved. |
-| Research | [28 exploratory research-log entries](research/RESEARCH_LOG.md), including native OpenTofu state/recovery experiments, Linux path effects, and provenance metadata. No demonstrated advantage over strongest relevant baselines. Trial 026 establishes finite-model attribution ambiguity; Trial 027 tests scoped receipt coverage and terminal fencing in native SQLite, with no improvement over native SQL. Trial 028 tests process/pipe finality; native receiver cancellation matches the fence. |
+| Research | [29 exploratory research-log entries](research/RESEARCH_LOG.md), including native OpenTofu state/recovery experiments, Linux path effects, and provenance metadata. No demonstrated advantage over strongest relevant baselines. Trial 026 establishes finite-model attribution ambiguity; Trial 027 tests scoped receipt coverage and terminal fencing in native SQLite, with no improvement over native SQL. Trial 028 tests process/pipe finality; native receiver cancellation matches the fence. Trial 029 tests 40 actual asyncio/executor cases; retained native Future state and drain resolve local cancellation ambiguity. |
 | Experimental code | [Research branch index](research/README.md). Separate continuity/recovery prototype heads deliberately not merged or deployed without integration review. |
 | Desktop / Control | Earlier Studio shell and Control prototype are retained. This documentation synchronization is not a new build, runtime verification or security certification. |
 | Website | [axiform.dev](https://axiform.dev) is the official public site. GitHub contains historic site sources; this commit does not deploy or claim parity with the hosted site's current revision. |
-| Next gate | Investigate authoritative recovery evidence where stable effect receipts are unavailable or insufficient; compare equal-evidence strongest baselines, require zero incorrect approvals and >=20% fewer unnecessary holds. |
+| Next gate | Audit decision-specific freshness and authority evidence across interrupted workflows; compare full fresh typed state, native revision pins, conditional queries and guarded mutations. Require zero extra incorrect permits and >=20% lower verification cost against the strongest compatible baseline. |
 
 ## Historical verification and coordination snapshot
 
