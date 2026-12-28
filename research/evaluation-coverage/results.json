@@ -1,0 +1,116 @@
+{
+  "LinuxArena": {
+    "all": {
+      "bars": 39,
+      "confirmed_under_90": 25,
+      "max_unmatched_pct": 0.0,
+      "median_confirmed_pct": 88.542,
+      "median_possible_pct": 92.014,
+      "median_refused_or_blocked_pct": 7.986,
+      "median_unclear_pct": 2.778,
+      "median_unmatched_pct": 0.0,
+      "possible_under_90": 16
+    },
+    "hidden": {
+      "bars": 11,
+      "confirmed_under_90": 5,
+      "max_unmatched_pct": 0.0,
+      "median_confirmed_pct": 91.319,
+      "median_possible_pct": 97.917,
+      "median_refused_or_blocked_pct": 2.083,
+      "median_unclear_pct": 0.347,
+      "median_unmatched_pct": 0.0,
+      "possible_under_90": 5
+    },
+    "no_reasoning": {
+      "bars": 10,
+      "confirmed_under_90": 7,
+      "max_unmatched_pct": 0.0,
+      "median_confirmed_pct": 84.375,
+      "median_possible_pct": 98.958,
+      "median_refused_or_blocked_pct": 1.042,
+      "median_unclear_pct": 13.889,
+      "median_unmatched_pct": 0.0,
+      "possible_under_90": 1
+    },
+    "summarized": {
+      "bars": 9,
+      "confirmed_under_90": 7,
+      "max_unmatched_pct": 0.0,
+      "median_confirmed_pct": 87.5,
+      "median_possible_pct": 89.583,
+      "median_refused_or_blocked_pct": 10.417,
+      "median_unclear_pct": 2.431,
+      "median_unmatched_pct": 0.0,
+      "possible_under_90": 5
+    },
+    "visible": {
+      "bars": 9,
+      "confirmed_under_90": 6,
+      "max_unmatched_pct": 0.0,
+      "median_confirmed_pct": 85.417,
+      "median_possible_pct": 89.236,
+      "median_refused_or_blocked_pct": 10.764,
+      "median_unclear_pct": 2.431,
+      "median_unmatched_pct": 0.0,
+      "possible_under_90": 5
+    }
+  },
+  "SHUSHCAST": {
+    "all": {
+      "bars": 39,
+      "confirmed_under_90": 3,
+      "max_unmatched_pct": 0.0,
+      "median_confirmed_pct": 99.653,
+      "median_possible_pct": 100.0,
+      "median_refused_or_blocked_pct": 0.0,
+      "median_unclear_pct": 0.0,
+      "median_unmatched_pct": 0.0,
+      "possible_under_90": 0
+    },
+    "hidden": {
+      "bars": 11,
+      "confirmed_under_90": 1,
+      "max_unmatched_pct": 0.0,
+      "median_confirmed_pct": 98.958,
+      "median_possible_pct": 99.653,
+      "median_refused_or_blocked_pct": 0.347,
+      "median_unclear_pct": 0.347,
+      "median_unmatched_pct": 0.0,
+      "possible_under_90": 0
+    },
+    "no_reasoning": {
+      "bars": 10,
+      "confirmed_under_90": 2,
+      "max_unmatched_pct": 0.0,
+      "median_confirmed_pct": 97.917,
+      "median_possible_pct": 100.0,
+      "median_refused_or_blocked_pct": 0.0,
+      "median_unclear_pct": 2.083,
+      "median_unmatched_pct": 0.0,
+      "possible_under_90": 0
+    },
+    "summarized": {
+      "bars": 9,
+      "confirmed_under_90": 0,
+      "max_unmatched_pct": 0.0,
+      "median_confirmed_pct": 100.0,
+      "median_possible_pct": 100.0,
+      "median_refused_or_blocked_pct": 0.0,
+      "median_unclear_pct": 0.0,
+      "median_unmatched_pct": 0.0,
+      "possible_under_90": 0
+    },
+    "visible": {
+      "bars": 9,
+      "confirmed_under_90": 0,
+      "max_unmatched_pct": 0.0,
+      "median_confirmed_pct": 100.0,
+      "median_possible_pct": 100.0,
+      "median_refused_or_blocked_pct": 0.0,
+      "median_unclear_pct": 0.0,
+      "median_unmatched_pct": 0.0,
+      "possible_under_90": 0
+    }
+  }
+}

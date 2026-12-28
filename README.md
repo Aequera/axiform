@@ -9,6 +9,7 @@ Axiform is an independent research initiative investigating how AI-mediated acti
 ## Latest work — December 28, 2026
 
 - **28 public research-log entries:** [findings, source references, limitations and next steps](research/RESEARCH_LOG.md).
+- **Evaluation evidence coverage and context cost:** [Trial 034](research/evaluation-coverage/README.md) is a secondary aggregate chart audit; [Trial 035](research/witness-budget/README.md) is an exact illustrative robust LP. Both are explained by established methods, not discoveries.
 - **Independent witness completeness:** [Trial 032](research/witness-completeness/README.md) shows 16 exact finite worlds sharing observed audit evidence but differing risk; standard partial-identification bounds explain the result. [Trial 033](research/benign-review-budget/README.md) reanalyzes 267 public aggregate records: pooled review workload can obscure group differences; no new method or safety guarantee.
 - **Multi-registry release evidence:** [Trial 031](research/release-reconciliation/README.md) audits six stable releases and supplementary failed runs; native registry reconciliation explains observed partial publication and attempt mismatch. Leaf-key checks are not full cryptographic verification.
 - **Approval-evidence freshness:** [Trial 030](research/review-freshness/README.md) compares public review-event revisions and real conditional reads; native revision pins detect all six targeted invalidations, and conditional reads avoid 4,179 response-body bytes. No novel advantage.
