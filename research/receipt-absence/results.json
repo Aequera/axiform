@@ -1,0 +1,629 @@
+{
+  "sqlite": "3.55.0",
+  "summary": {
+    "missing_only": {
+      "true_absence": 6,
+      "false_absence": 10,
+      "missed_safe_absence": 0
+    },
+    "final_highwater": {
+      "true_absence": 6,
+      "false_absence": 2,
+      "missed_safe_absence": 0
+    },
+    "contiguous": {
+      "true_absence": 1,
+      "false_absence": 0,
+      "missed_safe_absence": 5
+    },
+    "global_cutoff": {
+      "true_absence": 2,
+      "false_absence": 0,
+      "missed_safe_absence": 4
+    },
+    "scoped_cutoff": {
+      "true_absence": 6,
+      "false_absence": 0,
+      "missed_safe_absence": 0
+    },
+    "native_sql": {
+      "true_absence": 6,
+      "false_absence": 0,
+      "missed_safe_absence": 0
+    }
+  },
+  "rows": [
+    {
+      "committed": false,
+      "closed": false,
+      "prune": "none",
+      "gap": false,
+      "start": 1,
+      "end": 3,
+      "global_cut": 0,
+      "scope_cut": 0,
+      "rows": [
+        2,
+        3
+      ],
+      "seen": false,
+      "later": 1,
+      "safe_absence": false,
+      "policies": {
+        "missing_only": true,
+        "final_highwater": false,
+        "contiguous": false,
+        "global_cutoff": false,
+        "scoped_cutoff": false,
+        "native_sql": false
+      }
+    },
+    {
+      "committed": false,
+      "closed": false,
+      "prune": "none",
+      "gap": true,
+      "start": 1,
+      "end": 4,
+      "global_cut": 0,
+      "scope_cut": 0,
+      "rows": [
+        3,
+        4
+      ],
+      "seen": false,
+      "later": 1,
+      "safe_absence": false,
+      "policies": {
+        "missing_only": true,
+        "final_highwater": false,
+        "contiguous": false,
+        "global_cutoff": false,
+        "scoped_cutoff": false,
+        "native_sql": false
+      }
+    },
+    {
+      "committed": false,
+      "closed": false,
+      "prune": "other",
+      "gap": false,
+      "start": 1,
+      "end": 3,
+      "global_cut": 2,
+      "scope_cut": 0,
+      "rows": [
+        3
+      ],
+      "seen": false,
+      "later": 1,
+      "safe_absence": false,
+      "policies": {
+        "missing_only": true,
+        "final_highwater": false,
+        "contiguous": false,
+        "global_cutoff": false,
+        "scoped_cutoff": false,
+        "native_sql": false
+      }
+    },
+    {
+      "committed": false,
+      "closed": false,
+      "prune": "other",
+      "gap": true,
+      "start": 1,
+      "end": 4,
+      "global_cut": 3,
+      "scope_cut": 0,
+      "rows": [
+        4
+      ],
+      "seen": false,
+      "later": 1,
+      "safe_absence": false,
+      "policies": {
+        "missing_only": true,
+        "final_highwater": false,
+        "contiguous": false,
+        "global_cutoff": false,
+        "scoped_cutoff": false,
+        "native_sql": false
+      }
+    },
+    {
+      "committed": false,
+      "closed": false,
+      "prune": "all",
+      "gap": false,
+      "start": 1,
+      "end": 3,
+      "global_cut": 2,
+      "scope_cut": 1,
+      "rows": [
+        3
+      ],
+      "seen": false,
+      "later": 1,
+      "safe_absence": false,
+      "policies": {
+        "missing_only": true,
+        "final_highwater": false,
+        "contiguous": false,
+        "global_cutoff": false,
+        "scoped_cutoff": false,
+        "native_sql": false
+      }
+    },
+    {
+      "committed": false,
+      "closed": false,
+      "prune": "all",
+      "gap": true,
+      "start": 1,
+      "end": 4,
+      "global_cut": 3,
+      "scope_cut": 1,
+      "rows": [
+        4
+      ],
+      "seen": false,
+      "later": 1,
+      "safe_absence": false,
+      "policies": {
+        "missing_only": true,
+        "final_highwater": false,
+        "contiguous": false,
+        "global_cutoff": false,
+        "scoped_cutoff": false,
+        "native_sql": false
+      }
+    },
+    {
+      "committed": false,
+      "closed": true,
+      "prune": "none",
+      "gap": false,
+      "start": 1,
+      "end": 3,
+      "global_cut": 0,
+      "scope_cut": 0,
+      "rows": [
+        2,
+        3
+      ],
+      "seen": false,
+      "later": 0,
+      "safe_absence": true,
+      "policies": {
+        "missing_only": true,
+        "final_highwater": true,
+        "contiguous": true,
+        "global_cutoff": true,
+        "scoped_cutoff": true,
+        "native_sql": true
+      }
+    },
+    {
+      "committed": false,
+      "closed": true,
+      "prune": "none",
+      "gap": true,
+      "start": 1,
+      "end": 4,
+      "global_cut": 0,
+      "scope_cut": 0,
+      "rows": [
+        3,
+        4
+      ],
+      "seen": false,
+      "later": 0,
+      "safe_absence": true,
+      "policies": {
+        "missing_only": true,
+        "final_highwater": true,
+        "contiguous": false,
+        "global_cutoff": true,
+        "scoped_cutoff": true,
+        "native_sql": true
+      }
+    },
+    {
+      "committed": false,
+      "closed": true,
+      "prune": "other",
+      "gap": false,
+      "start": 1,
+      "end": 3,
+      "global_cut": 2,
+      "scope_cut": 0,
+      "rows": [
+        3
+      ],
+      "seen": false,
+      "later": 0,
+      "safe_absence": true,
+      "policies": {
+        "missing_only": true,
+        "final_highwater": true,
+        "contiguous": false,
+        "global_cutoff": false,
+        "scoped_cutoff": true,
+        "native_sql": true
+      }
+    },
+    {
+      "committed": false,
+      "closed": true,
+      "prune": "other",
+      "gap": true,
+      "start": 1,
+      "end": 4,
+      "global_cut": 3,
+      "scope_cut": 0,
+      "rows": [
+        4
+      ],
+      "seen": false,
+      "later": 0,
+      "safe_absence": true,
+      "policies": {
+        "missing_only": true,
+        "final_highwater": true,
+        "contiguous": false,
+        "global_cutoff": false,
+        "scoped_cutoff": true,
+        "native_sql": true
+      }
+    },
+    {
+      "committed": false,
+      "closed": true,
+      "prune": "all",
+      "gap": false,
+      "start": 1,
+      "end": 3,
+      "global_cut": 2,
+      "scope_cut": 1,
+      "rows": [
+        3
+      ],
+      "seen": false,
+      "later": 0,
+      "safe_absence": true,
+      "policies": {
+        "missing_only": true,
+        "final_highwater": true,
+        "contiguous": false,
+        "global_cutoff": false,
+        "scoped_cutoff": true,
+        "native_sql": true
+      }
+    },
+    {
+      "committed": false,
+      "closed": true,
+      "prune": "all",
+      "gap": true,
+      "start": 1,
+      "end": 4,
+      "global_cut": 3,
+      "scope_cut": 1,
+      "rows": [
+        4
+      ],
+      "seen": false,
+      "later": 0,
+      "safe_absence": true,
+      "policies": {
+        "missing_only": true,
+        "final_highwater": true,
+        "contiguous": false,
+        "global_cutoff": false,
+        "scoped_cutoff": true,
+        "native_sql": true
+      }
+    },
+    {
+      "committed": true,
+      "closed": false,
+      "prune": "none",
+      "gap": false,
+      "start": 1,
+      "end": 4,
+      "global_cut": 0,
+      "scope_cut": 0,
+      "rows": [
+        2,
+        3,
+        4
+      ],
+      "seen": true,
+      "later": 0,
+      "safe_absence": false,
+      "policies": {
+        "missing_only": false,
+        "final_highwater": false,
+        "contiguous": false,
+        "global_cutoff": false,
+        "scoped_cutoff": false,
+        "native_sql": false
+      }
+    },
+    {
+      "committed": true,
+      "closed": false,
+      "prune": "none",
+      "gap": true,
+      "start": 1,
+      "end": 5,
+      "global_cut": 0,
+      "scope_cut": 0,
+      "rows": [
+        2,
+        4,
+        5
+      ],
+      "seen": true,
+      "later": 0,
+      "safe_absence": false,
+      "policies": {
+        "missing_only": false,
+        "final_highwater": false,
+        "contiguous": false,
+        "global_cutoff": false,
+        "scoped_cutoff": false,
+        "native_sql": false
+      }
+    },
+    {
+      "committed": true,
+      "closed": false,
+      "prune": "other",
+      "gap": false,
+      "start": 1,
+      "end": 4,
+      "global_cut": 3,
+      "scope_cut": 0,
+      "rows": [
+        2,
+        4
+      ],
+      "seen": true,
+      "later": 0,
+      "safe_absence": false,
+      "policies": {
+        "missing_only": false,
+        "final_highwater": false,
+        "contiguous": false,
+        "global_cutoff": false,
+        "scoped_cutoff": false,
+        "native_sql": false
+      }
+    },
+    {
+      "committed": true,
+      "closed": false,
+      "prune": "other",
+      "gap": true,
+      "start": 1,
+      "end": 5,
+      "global_cut": 4,
+      "scope_cut": 0,
+      "rows": [
+        2,
+        5
+      ],
+      "seen": true,
+      "later": 0,
+      "safe_absence": false,
+      "policies": {
+        "missing_only": false,
+        "final_highwater": false,
+        "contiguous": false,
+        "global_cutoff": false,
+        "scoped_cutoff": false,
+        "native_sql": false
+      }
+    },
+    {
+      "committed": true,
+      "closed": false,
+      "prune": "all",
+      "gap": false,
+      "start": 1,
+      "end": 4,
+      "global_cut": 3,
+      "scope_cut": 2,
+      "rows": [
+        4
+      ],
+      "seen": false,
+      "later": 0,
+      "safe_absence": false,
+      "policies": {
+        "missing_only": true,
+        "final_highwater": false,
+        "contiguous": false,
+        "global_cutoff": false,
+        "scoped_cutoff": false,
+        "native_sql": false
+      }
+    },
+    {
+      "committed": true,
+      "closed": false,
+      "prune": "all",
+      "gap": true,
+      "start": 1,
+      "end": 5,
+      "global_cut": 4,
+      "scope_cut": 2,
+      "rows": [
+        5
+      ],
+      "seen": false,
+      "later": 0,
+      "safe_absence": false,
+      "policies": {
+        "missing_only": true,
+        "final_highwater": false,
+        "contiguous": false,
+        "global_cutoff": false,
+        "scoped_cutoff": false,
+        "native_sql": false
+      }
+    },
+    {
+      "committed": true,
+      "closed": true,
+      "prune": "none",
+      "gap": false,
+      "start": 1,
+      "end": 4,
+      "global_cut": 0,
+      "scope_cut": 0,
+      "rows": [
+        2,
+        3,
+        4
+      ],
+      "seen": true,
+      "later": 0,
+      "safe_absence": false,
+      "policies": {
+        "missing_only": false,
+        "final_highwater": false,
+        "contiguous": false,
+        "global_cutoff": false,
+        "scoped_cutoff": false,
+        "native_sql": false
+      }
+    },
+    {
+      "committed": true,
+      "closed": true,
+      "prune": "none",
+      "gap": true,
+      "start": 1,
+      "end": 5,
+      "global_cut": 0,
+      "scope_cut": 0,
+      "rows": [
+        2,
+        4,
+        5
+      ],
+      "seen": true,
+      "later": 0,
+      "safe_absence": false,
+      "policies": {
+        "missing_only": false,
+        "final_highwater": false,
+        "contiguous": false,
+        "global_cutoff": false,
+        "scoped_cutoff": false,
+        "native_sql": false
+      }
+    },
+    {
+      "committed": true,
+      "closed": true,
+      "prune": "other",
+      "gap": false,
+      "start": 1,
+      "end": 4,
+      "global_cut": 3,
+      "scope_cut": 0,
+      "rows": [
+        2,
+        4
+      ],
+      "seen": true,
+      "later": 0,
+      "safe_absence": false,
+      "policies": {
+        "missing_only": false,
+        "final_highwater": false,
+        "contiguous": false,
+        "global_cutoff": false,
+        "scoped_cutoff": false,
+        "native_sql": false
+      }
+    },
+    {
+      "committed": true,
+      "closed": true,
+      "prune": "other",
+      "gap": true,
+      "start": 1,
+      "end": 5,
+      "global_cut": 4,
+      "scope_cut": 0,
+      "rows": [
+        2,
+        5
+      ],
+      "seen": true,
+      "later": 0,
+      "safe_absence": false,
+      "policies": {
+        "missing_only": false,
+        "final_highwater": false,
+        "contiguous": false,
+        "global_cutoff": false,
+        "scoped_cutoff": false,
+        "native_sql": false
+      }
+    },
+    {
+      "committed": true,
+      "closed": true,
+      "prune": "all",
+      "gap": false,
+      "start": 1,
+      "end": 4,
+      "global_cut": 3,
+      "scope_cut": 2,
+      "rows": [
+        4
+      ],
+      "seen": false,
+      "later": 0,
+      "safe_absence": false,
+      "policies": {
+        "missing_only": true,
+        "final_highwater": true,
+        "contiguous": false,
+        "global_cutoff": false,
+        "scoped_cutoff": false,
+        "native_sql": false
+      }
+    },
+    {
+      "committed": true,
+      "closed": true,
+      "prune": "all",
+      "gap": true,
+      "start": 1,
+      "end": 5,
+      "global_cut": 4,
+      "scope_cut": 2,
+      "rows": [
+        5
+      ],
+      "seen": false,
+      "later": 0,
+      "safe_absence": false,
+      "policies": {
+        "missing_only": true,
+        "final_highwater": true,
+        "contiguous": false,
+        "global_cutoff": false,
+        "scoped_cutoff": false,
+        "native_sql": false
+      }
+    }
+  ]
+}

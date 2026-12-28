@@ -8,7 +8,8 @@ Axiform is an independent research initiative investigating how AI-mediated acti
 
 ## Latest work — December 28, 2026
 
-- **26 public research-log entries:** [findings, source references, limitations and next steps](research/RESEARCH_LOG.md).
+- **27 public research-log entries:** [findings, source references, limitations and next steps](research/RESEARCH_LOG.md).
+- **Missing action receipt:** [Trial 027](research/receipt-absence/README.md) tests 24 native SQLite scenarios; scoped retention and fencing beat global evidence but tie the strongest native query.
 - **Action attribution vs state equality:** [Trial 026](research/effect-attribution/README.md) compares three object-storage providers' documented evidence and a ten-history finite model. Existing complete correlated logs resolve the modeled ambiguity; no new method has been established.
 - **Five systemic-risk experiments:** [scripts, JSON results and reproducibility instructions](research/systemic-ai-risk/README.md) are now on the main branch.
 - **Native state-engine experiments:** controlled Git and Git/SQLite trials distinguish idempotency, authorization revocation, downstream fencing and lost acknowledgements; these reproduce established techniques and limitations.
