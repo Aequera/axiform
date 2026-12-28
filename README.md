@@ -1,80 +1,69 @@
+![Axiform Research — Evidence. Authority. Recovery.](docs/visuals/research-masthead.svg)
+
 # Axiform
 
-[axiform.dev](https://axiform.dev) · [Research](research/README.md) · [Status](STATUS.md) · [Roadmap](ROADMAP.md)
+**Independent research into evidence-aware AI infrastructure.**
 
-Axiform is an independent research initiative investigating how AI-mediated actions can be verified and recovered when multiple systems have different authorization, evidence and effect semantics. We test hypotheses against strong existing methods and document negative results alongside promising observations.
+[Website](https://axiform.dev) · [Research log](research/RESEARCH_LOG.md) · [Reproduce results](research/REPRODUCIBILITY.md) · [Roadmap](ROADMAP.md) · [Security](SECURITY.md)
 
-> **Research in progress.** No breakthrough, commercial advantage, production safety boundary or released security product has been demonstrated. Experimental implementations must not control live systems.
+When autonomous systems operate across different tools and providers, a successful response may not prove an action was authorized, or even that the intended effect occurred. Axiform studies how to establish trustworthy evidence of execution and recover safely after ambiguous failures.
 
-## Latest work — December 28, 2026
+> **Research in progress.** This is an experimental repository, not a released security product. We report null results, compare against established methods and do not claim a breakthrough or commercial advantage without evidence.
 
-- **27 public research-log entries:** [findings, source references, limitations and next steps](research/RESEARCH_LOG.md).
-- **Missing action receipt:** [Trial 027](research/receipt-absence/README.md) tests 24 native SQLite scenarios; scoped retention and fencing beat global evidence but tie the strongest native query.
-- **Action attribution vs state equality:** [Trial 026](research/effect-attribution/README.md) compares three object-storage providers' documented evidence and a ten-history finite model. Existing complete correlated logs resolve the modeled ambiguity; no new method has been established.
-- **Five systemic-risk experiments:** [scripts, JSON results and reproducibility instructions](research/systemic-ai-risk/README.md) are now on the main branch.
-- **Native state-engine experiments:** controlled Git and Git/SQLite trials distinguish idempotency, authorization revocation, downstream fencing and lost acknowledgements; these reproduce established techniques and limitations.
-- **Native infrastructure checks:** [source manifest](research/semantic-commitment/README.md), [Linux file-effect tests](research/native-path-effect/README.md), and [OpenTofu native state tests](research/native-plan-apply/README.md) distinguish argument evidence, actual effects and partial failure. No live production apply was tested.
-- **Native recovery identity:** [OpenTofu + SQLite](research/native-recovery-key/README.md) shows that a failed apply can leave a committed effect; stable logical receipts prevented duplicate effects in the controlled fixture.
-- **Public provenance and cancellation evidence:** [artifact metadata](research/cancellation-artifacts/README.md), [npm attestations](research/npm-provenance/README.md), and [publication markers](research/publication-metadata/README.md) demonstrate boundaries of existing provider evidence. No novel advantage demonstrated.
-- **Prototype branches:** [branch index](research/README.md) links to the separate recovery, continuity and provider-contract prototypes. They remain preserved, not deployed or merged indiscriminately.
+## Research
 
-## Repository structure
+Three questions guide the work:
 
-| Component | Location | Status |
+| Area | Research question |
+| --- | --- |
+| Evidence | How can an independent verifier determine what actually happened? |
+| Authority | Can evidence distinguish an authorized action from an identical but unauthorized effect? |
+| Recovery | When must a system hold a retry, and when is it safe to continue? |
+
+**27 public research-log entries** are documented in the [evidence log](research/RESEARCH_LOG.md), including sources, method, results and limitations.
+
+| Study | Verified finding | Outcome |
 | --- | --- | --- |
-| Research | `research/` | Public evidence summaries, selected frozen metadata, source manifests and reproducible local experiments. |
-| Axiform Studio / Security concept | `src/`, `src-tauri/` | Earlier desktop foundation; no production security features claimed. |
-| Axiform Control | `python/axiform_oversight/` | Earlier independent oversight prototype; not production containment. |
-| Continuity and recovery | [Experimental branches](research/README.md) | Separate research prototypes and synthetic tests. |
-| Website | `site/`, `gh-pages` history, [axiform.dev](https://axiform.dev) | Source snapshots and public website; exact deployment source is tracked separately. |
-| Coordination | [AXIFORM.md](AXIFORM.md), [STATUS.md](STATUS.md), [ROADMAP.md](ROADMAP.md), [TASKS.md](TASKS.md) | Current overview, evidence, workstream boundaries. |
+| [027 — Receipt absence](research/receipt-absence/README.md) | 24 repeatable SQLite histories: scope-aware retention and an enforced fence resolve six safe absences. | Equivalent to native SQL. |
+| [026 — Action attribution](research/effect-attribution/README.md) | Current value alone leaves nine of ten modeled histories ambiguous. | Complete correlated evidence resolves the model. |
+| [025 — Recovery identity](research/native-recovery-key/README.md) | Failed orchestration can leave a committed effect; stable logical receipts prevented duplicate effects. | Existing transactional technique. |
+| [024 — Plan and effect](research/native-plan-apply/README.md) | Native state experiments distinguish early rejection from partial application. | Existing early validation is stronger for the tested cases. |
+| [001–005 — Systemic risk experiments](research/systemic-ai-risk/README.md) | Controlled evaluations compare model-pairing and recovery policies against stronger comparisons. | No novel improvement established. |
 
-## Historical Studio milestone and local development
+[Explore all studies and experimental branches →](research/README.md)
 
-The following retained information is the original Studio prototype description, not the current primary research direction.
+## Reproduce selected results
 
-Axiform is building Axiform Studio, a local-first desktop workspace for inspecting and testing AI-generated software and AI agents. **Build with AI. Ship with confidence.** The intended website is [axiform.dev](https://axiform.dev). The product is under active development. The current build is Milestone 1: a Tauri desktop shell, explicit module status, SQLite persistence, and consent-based local project registration.
-
-**Implemented now:** choose a folder with the native dialog, record its canonical path locally, list/search registered folders, and use dark or light appearance. Import does not read the files, execute project code, or contact a service.
-
-**Not implemented yet:** scanning, findings, dependency checks, agent discovery, session monitoring, privacy interception, evaluations, reports, telemetry, and credential storage. The module screens label planned functionality. No fabricated findings, usage, score, or monitoring data is included.
-
-## Run locally
-
-Prerequisites: Node.js 20+, Rust stable, and platform Tauri prerequisites. On macOS, install Xcode or the Command Line Tools and ensure the selected developer directory includes the required macOS SDK. See the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/) before building.
+From the repository root, with Python 3.12 or newer:
 
 ```sh
-npm install
-npm run tauri dev
+python3 research/reproduce.py
+python3 -m unittest discover -s research -p test_reproduce.py
 ```
 
-The browser preview (`npm run dev`) is for UI work only. Project import requires the desktop app and its native folder picker.
+This standard-library replay checks the exact JSON outcomes of studies 019–020, 022, 026 and 027 against committed fixtures. It uses no live cloud account or external provider APIs. Other results have separate platform/data requirements documented in the [reproduction guide](research/REPRODUCIBILITY.md).
 
-## Verify
+## Repository map
 
-```sh
-npm run lint
-npm test
-npm run build
-cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
-cargo test --manifest-path src-tauri/Cargo.toml
-cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings
-```
+| Component | Location | Maturity |
+| --- | --- | --- |
+| Research | [research/](research/README.md) | Evidence, selected snapshots, test scripts |
+| Studio | [src/](src/) · [src-tauri/](src-tauri/) | Earlier local desktop prototype |
+| Control | [python/](python/README.md) | Earlier Python oversight prototype |
+| Experimental continuity & recovery | [branch inventory](docs/BRANCH_REVIEW.md) | Unmerged, independently reviewed before integration |
+| Website | [site/](site/) · [axiform.dev](https://axiform.dev) | Historic source and separate live site |
+| HQ | [AXIFORM.md](AXIFORM.md) · [STATUS.md](STATUS.md) · [TASKS.md](TASKS.md) | Mission, verification and coordination |
 
-GitHub Actions runs frontend lint/tests/build, Rust check/test/Clippy, Python research-track tests, and Tauri builds on macOS, Windows, and Ubuntu. It uploads the generated npm/Cargo lockfiles as workflow artifacts because registry access is blocked in this local environment. Native signing and release packaging are not ready.
+[Historical Studio development instructions →](docs/STUDIO_DEVELOPMENT.md)
 
-## Local data
+## Work with Axiform
 
-The application database is stored under the operating system's application data directory as `axiform-studio.sqlite3`. Schema changes are ordered SQL migrations with SHA-256 checksums. Imported project paths and explicit import audit events are stored. There is no account, network client, telemetry, scanner, or agent integration in this milestone.
+- [Contributing](CONTRIBUTING.md): propose a measurable question or a focused code change.
+- [Pull requests](https://github.com/Aequera/axiform/pulls): review isolated changes and test evidence before integration.
+- [Issues](https://github.com/Aequera/axiform/issues): reproducibility questions and research proposals.
+- [Security policy](SECURITY.md): report sensitive findings privately, never in a public issue.
 
-## Security and project status
+Research materials are publicly visible; no repository-wide open-source license has been approved. Third-party materials retain their respective licenses. See [provenance and license notes](docs/THIRD_PARTY_LICENSES.md).
 
-Read [SECURITY.md](SECURITY.md), the [threat model](docs/THREAT_MODEL.md), [privacy notes](docs/PRIVACY.md), [architecture](docs/ARCHITECTURE.md), and [roadmap](docs/ROADMAP.md). Project import registers a selected directory only. Later scanners must bound reads, reject symlink escapes, support cancellation/timeouts, and never execute project code.
-
-The separate Python research prototype for mediated agent actions is documented in [Control architecture](docs/CONTROL_ARCHITECTURE.md), with its [governance framework](docs/GOVERNANCE_FRAMEWORK.md), [development checklist](docs/DEVELOPMENT_CHECKLIST.md), and [initial architecture decision](docs/decisions/ADR-0001-control-isolated-research-track.md). It is not integrated into this desktop app and does not yet provide secure containment.
-
-Application name, company, domain, tagline, bundle identifier, and database filename are sourced from [branding.json](branding.json). The Tauri metadata is synchronized before desktop commands run.
-
-See the [repository map](docs/REPOSITORY_MAP.md) for the boundaries between the company website, Studio desktop application, Control research prototype, and future commercial security product.
-
-
+**Axiform · Evidence. Authority. Recovery.**  
+[axiform.dev](https://axiform.dev)

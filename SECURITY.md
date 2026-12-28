@@ -11,7 +11,7 @@ The Axiform Security desktop development build currently supports local project 
 
 ## Reporting a vulnerability
 
-Do not include source code, credentials, or personal data in a public issue. No private reporting address is published for this prototype yet; maintainers must configure one before public production use. Include the affected version, platform, steps to reproduce, and a minimal impact description. Do not test against systems or projects you do not own or have written authorization to assess.
+Do not include source code, credentials, or personal data in a public issue. For a confidential initial report, contact [contact@axiform.dev](mailto:contact@axiform.dev) with a brief description and request a suitable disclosure channel before sending sensitive details or files. This mailbox is not a promise of encrypted receipt or a response SLA. Include the affected version, platform, steps to reproduce, and a minimal impact description. Do not test against systems or projects you do not own or have written authorization to assess.
 
 ## Security commitments
 
