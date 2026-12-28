@@ -1,0 +1,430 @@
+{
+  "kernel": "6.18.64",
+  "study_a": [
+    {
+      "detached": false,
+      "policy": "parent_wait",
+      "trials": 5,
+      "emitted": 5,
+      "accepted": 5,
+      "signaled": 0
+    },
+    {
+      "detached": false,
+      "policy": "group",
+      "trials": 5,
+      "emitted": 0,
+      "accepted": 0,
+      "signaled": 5
+    },
+    {
+      "detached": false,
+      "policy": "pidfd",
+      "trials": 5,
+      "emitted": 0,
+      "accepted": 0,
+      "signaled": 5
+    },
+    {
+      "detached": false,
+      "policy": "receiver_fence",
+      "trials": 5,
+      "emitted": 5,
+      "accepted": 0,
+      "signaled": 0
+    },
+    {
+      "detached": true,
+      "policy": "parent_wait",
+      "trials": 5,
+      "emitted": 5,
+      "accepted": 5,
+      "signaled": 0
+    },
+    {
+      "detached": true,
+      "policy": "group",
+      "trials": 5,
+      "emitted": 5,
+      "accepted": 5,
+      "signaled": 0
+    },
+    {
+      "detached": true,
+      "policy": "pidfd",
+      "trials": 5,
+      "emitted": 0,
+      "accepted": 0,
+      "signaled": 5
+    },
+    {
+      "detached": true,
+      "policy": "receiver_fence",
+      "trials": 5,
+      "emitted": 5,
+      "accepted": 0,
+      "signaled": 0
+    }
+  ],
+  "study_b": [
+    {
+      "policy": "sender_terminal_only",
+      "trials": 5,
+      "emitted": 5
+    },
+    {
+      "policy": "explicit_receiver_fence",
+      "trials": 5,
+      "emitted": 0
+    },
+    {
+      "policy": "native_queue_cancel",
+      "trials": 5,
+      "emitted": 0
+    }
+  ],
+  "raw_a": [
+    {
+      "detached": false,
+      "policy": "parent_wait",
+      "emitted": true,
+      "accepted": true,
+      "signaled": false
+    },
+    {
+      "detached": false,
+      "policy": "parent_wait",
+      "emitted": true,
+      "accepted": true,
+      "signaled": false
+    },
+    {
+      "detached": false,
+      "policy": "parent_wait",
+      "emitted": true,
+      "accepted": true,
+      "signaled": false
+    },
+    {
+      "detached": false,
+      "policy": "parent_wait",
+      "emitted": true,
+      "accepted": true,
+      "signaled": false
+    },
+    {
+      "detached": false,
+      "policy": "parent_wait",
+      "emitted": true,
+      "accepted": true,
+      "signaled": false
+    },
+    {
+      "detached": false,
+      "policy": "group",
+      "emitted": false,
+      "accepted": false,
+      "signaled": true
+    },
+    {
+      "detached": false,
+      "policy": "group",
+      "emitted": false,
+      "accepted": false,
+      "signaled": true
+    },
+    {
+      "detached": false,
+      "policy": "group",
+      "emitted": false,
+      "accepted": false,
+      "signaled": true
+    },
+    {
+      "detached": false,
+      "policy": "group",
+      "emitted": false,
+      "accepted": false,
+      "signaled": true
+    },
+    {
+      "detached": false,
+      "policy": "group",
+      "emitted": false,
+      "accepted": false,
+      "signaled": true
+    },
+    {
+      "detached": false,
+      "policy": "pidfd",
+      "emitted": false,
+      "accepted": false,
+      "signaled": true
+    },
+    {
+      "detached": false,
+      "policy": "pidfd",
+      "emitted": false,
+      "accepted": false,
+      "signaled": true
+    },
+    {
+      "detached": false,
+      "policy": "pidfd",
+      "emitted": false,
+      "accepted": false,
+      "signaled": true
+    },
+    {
+      "detached": false,
+      "policy": "pidfd",
+      "emitted": false,
+      "accepted": false,
+      "signaled": true
+    },
+    {
+      "detached": false,
+      "policy": "pidfd",
+      "emitted": false,
+      "accepted": false,
+      "signaled": true
+    },
+    {
+      "detached": false,
+      "policy": "receiver_fence",
+      "emitted": true,
+      "accepted": false,
+      "signaled": false
+    },
+    {
+      "detached": false,
+      "policy": "receiver_fence",
+      "emitted": true,
+      "accepted": false,
+      "signaled": false
+    },
+    {
+      "detached": false,
+      "policy": "receiver_fence",
+      "emitted": true,
+      "accepted": false,
+      "signaled": false
+    },
+    {
+      "detached": false,
+      "policy": "receiver_fence",
+      "emitted": true,
+      "accepted": false,
+      "signaled": false
+    },
+    {
+      "detached": false,
+      "policy": "receiver_fence",
+      "emitted": true,
+      "accepted": false,
+      "signaled": false
+    },
+    {
+      "detached": true,
+      "policy": "parent_wait",
+      "emitted": true,
+      "accepted": true,
+      "signaled": false
+    },
+    {
+      "detached": true,
+      "policy": "parent_wait",
+      "emitted": true,
+      "accepted": true,
+      "signaled": false
+    },
+    {
+      "detached": true,
+      "policy": "parent_wait",
+      "emitted": true,
+      "accepted": true,
+      "signaled": false
+    },
+    {
+      "detached": true,
+      "policy": "parent_wait",
+      "emitted": true,
+      "accepted": true,
+      "signaled": false
+    },
+    {
+      "detached": true,
+      "policy": "parent_wait",
+      "emitted": true,
+      "accepted": true,
+      "signaled": false
+    },
+    {
+      "detached": true,
+      "policy": "group",
+      "emitted": true,
+      "accepted": true,
+      "signaled": false
+    },
+    {
+      "detached": true,
+      "policy": "group",
+      "emitted": true,
+      "accepted": true,
+      "signaled": false
+    },
+    {
+      "detached": true,
+      "policy": "group",
+      "emitted": true,
+      "accepted": true,
+      "signaled": false
+    },
+    {
+      "detached": true,
+      "policy": "group",
+      "emitted": true,
+      "accepted": true,
+      "signaled": false
+    },
+    {
+      "detached": true,
+      "policy": "group",
+      "emitted": true,
+      "accepted": true,
+      "signaled": false
+    },
+    {
+      "detached": true,
+      "policy": "pidfd",
+      "emitted": false,
+      "accepted": false,
+      "signaled": true
+    },
+    {
+      "detached": true,
+      "policy": "pidfd",
+      "emitted": false,
+      "accepted": false,
+      "signaled": true
+    },
+    {
+      "detached": true,
+      "policy": "pidfd",
+      "emitted": false,
+      "accepted": false,
+      "signaled": true
+    },
+    {
+      "detached": true,
+      "policy": "pidfd",
+      "emitted": false,
+      "accepted": false,
+      "signaled": true
+    },
+    {
+      "detached": true,
+      "policy": "pidfd",
+      "emitted": false,
+      "accepted": false,
+      "signaled": true
+    },
+    {
+      "detached": true,
+      "policy": "receiver_fence",
+      "emitted": true,
+      "accepted": false,
+      "signaled": false
+    },
+    {
+      "detached": true,
+      "policy": "receiver_fence",
+      "emitted": true,
+      "accepted": false,
+      "signaled": false
+    },
+    {
+      "detached": true,
+      "policy": "receiver_fence",
+      "emitted": true,
+      "accepted": false,
+      "signaled": false
+    },
+    {
+      "detached": true,
+      "policy": "receiver_fence",
+      "emitted": true,
+      "accepted": false,
+      "signaled": false
+    },
+    {
+      "detached": true,
+      "policy": "receiver_fence",
+      "emitted": true,
+      "accepted": false,
+      "signaled": false
+    }
+  ],
+  "raw_b": [
+    {
+      "policy": "sender_terminal_only",
+      "emitted": true
+    },
+    {
+      "policy": "sender_terminal_only",
+      "emitted": true
+    },
+    {
+      "policy": "sender_terminal_only",
+      "emitted": true
+    },
+    {
+      "policy": "sender_terminal_only",
+      "emitted": true
+    },
+    {
+      "policy": "sender_terminal_only",
+      "emitted": true
+    },
+    {
+      "policy": "explicit_receiver_fence",
+      "emitted": false
+    },
+    {
+      "policy": "explicit_receiver_fence",
+      "emitted": false
+    },
+    {
+      "policy": "explicit_receiver_fence",
+      "emitted": false
+    },
+    {
+      "policy": "explicit_receiver_fence",
+      "emitted": false
+    },
+    {
+      "policy": "explicit_receiver_fence",
+      "emitted": false
+    },
+    {
+      "policy": "native_queue_cancel",
+      "emitted": false
+    },
+    {
+      "policy": "native_queue_cancel",
+      "emitted": false
+    },
+    {
+      "policy": "native_queue_cancel",
+      "emitted": false
+    },
+    {
+      "policy": "native_queue_cancel",
+      "emitted": false
+    },
+    {
+      "policy": "native_queue_cancel",
+      "emitted": false
+    }
+  ]
+}

@@ -8,7 +8,8 @@ Axiform is an independent research initiative investigating how AI-mediated acti
 
 ## Latest work — December 28, 2026
 
-- **27 public research-log entries:** [findings, source references, limitations and next steps](research/RESEARCH_LOG.md).
+- **28 public research-log entries:** [findings, source references, limitations and next steps](research/RESEARCH_LOG.md).
+- **Local termination vs downstream effects:** [Trial 028](research/process-terminal-effect/README.md) tests 55 native Linux process/pipe cases; terminating the sender does not retract a delivered request, but native receiver cancellation matches a fence.
 - **Missing action receipt:** [Trial 027](research/receipt-absence/README.md) tests 24 native SQLite scenarios; scoped retention and fencing beat global evidence but tie the strongest native query.
 - **Action attribution vs state equality:** [Trial 026](research/effect-attribution/README.md) compares three object-storage providers' documented evidence and a ten-history finite model. Existing complete correlated logs resolve the modeled ambiguity; no new method has been established.
 - **Five systemic-risk experiments:** [scripts, JSON results and reproducibility instructions](research/systemic-ai-risk/README.md) are now on the main branch.
