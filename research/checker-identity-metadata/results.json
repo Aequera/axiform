@@ -1,0 +1,38 @@
+{
+  "page_sha256": "02de03b7eddfa4bb2270c5ef6f6974c601e7e016c18d69c3f816206ef99f81e2",
+  "page_bytes": 34362,
+  "arena_revision": "1f5c82b5622d84acd6248c59d40edd1db881ae32",
+  "all": {
+    "rows": 50,
+    "explicit": 48,
+    "unique_repo": 44,
+    "unique_repo_revision": 44,
+    "duplicate_sizes": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "release_channels": 2,
+    "named_group_count": 45
+  },
+  "accepted": {
+    "rows": 34,
+    "explicit": 32,
+    "unique_repo": 30,
+    "unique_repo_revision": 30,
+    "duplicate_sizes": [
+      2,
+      2
+    ],
+    "release_channels": 2,
+    "named_group_count": 31
+  },
+  "integrity": {
+    "primary_declaration_blobs": 50,
+    "independent_declaration_blobs": 2,
+    "independent_summary_hash_matched": true,
+    "independent_offline_projection_aggregation_matched": true,
+    "full_independent_refetch": false
+  }
+}

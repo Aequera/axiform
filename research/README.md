@@ -2,7 +2,7 @@
 
 **Updated December 28, 2026.** Axiform Research investigates independently verifiable evidence, authority and recovery across AI-mediated systems. It is not a released product.
 
-- [Public research log: 39 exploratory studies](RESEARCH_LOG.md)
+- [Public research log: 40 exploratory studies](RESEARCH_LOG.md)
 - [Systemic AI-risk trial 01–05 — code, results and reproduction instructions](systemic-ai-risk/README.md)
 - [018: Semantic commitment source manifest](semantic-commitment/README.md)
 - [019–020: Cancellation and rerun artifact metadata](cancellation-artifacts/README.md)
@@ -25,6 +25,7 @@
 - [037: Reporting-source identity and native provenance reconciliation](report-source-provenance/README.md)
 - [038: Public reproducible-build witness metadata](rebuilder-witness-metadata/README.md)
 - [039: Model artifact identity versus card publication](model-card-artifact-identity/README.md)
+- [040: Checker configuration and declared source identity](checker-identity-metadata/README.md)
 - [Current status](../STATUS.md) · [Research roadmap](../ROADMAP.md)
 - [Historical Control architecture](../docs/CONTROL_ARCHITECTURE.md)
 - [Provider contract comparison](https://github.com/Aequera/axiform/blob/2aee78f5845a571b1bfdaf6558b6eabbb98bf1e1/research/authority-handoff/PROVIDER_CONTRACT_COMPARISON.md)

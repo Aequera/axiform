@@ -45,6 +45,7 @@
 | 037 | Pinned evaluation reporting metadata: 684 records, 419 metric-level groups, 201 multi-record groups. Native benchmark-level reporting-source count reconstructed across 323 groups, 62 multi-source, zero mismatches. | Ordinary distinct-count and documented grouping baseline match exactly; no proof of independent observation or novel method. [Count-only replay](report-source-provenance/README.md). |
 | 038 | Read-only public rebuild witness audit: four matched package pairs have matching declared input/output digest maps and distinct recorded signers and completion times; independent integrity check matches 30/30 response hashes. | Pair comparisons primary-only; not verified signatures, operator independence, signed timing or installation outcomes. Existing threshold verification; [metadata audit](rebuilder-witness-metadata/README.md). |
 | 039 | 32 pinned model metadata revisions, 28 listed adjacent pairs; 16 stable recognized artifact inventories, three first card declarations. Independent replay matches all scoped projection hashes. | No nonempty-to-different license label; documentation publication is not a legal change or safety result. Native version/metadata baseline matches. [Metadata audit](model-card-artifact-identity/README.md). |
+| 040 | Fixed benign proof-checker summary: 50 configurations, 48 explicit source repository/revision rows, 44 distinct identities. Reported accepted subset 34 rows, 32 explicit, 30 distinct. | Independent summary/hash and retained-metadata offline reaggregation agree; full independent declaration refetch incomplete. No independence, vulnerability or new method claim. [Aggregate metadata audit](checker-identity-metadata/README.md). |
 
 ## Sources and methods
 
@@ -95,6 +96,8 @@
 
 - **039:** [Hub model-card conventions](https://huggingface.co/docs/hub/en/model-cards), [pinned metadata-only projection replay](model-card-artifact-identity/README.md); no weight or document bodies retrieved.
 
+- **040:** [Lean proof validation](https://lean-lang.org/doc/reference/latest/ValidatingProofs/), [fixed Mathlib configuration summary and metadata replay](checker-identity-metadata/README.md). No checker code/test cases executed or individual outcomes reported.
+
 ## Decision and next experiment
 
 Research question: can independent evidence across heterogeneous action providers resolve otherwise ambiguous safety and recovery decisions without unjustified approval? [Authorization Evidence Chains](https://www.ietf.org/archive/id/draft-schrock-ep-authorization-evidence-chain-00.html), [Agent Security Finality](https://datatracker.ietf.org/doc/html/draft-das-agent-security-finality-00), [Auditable Claims about AI Agents](https://arxiv.org/abs/2610.07459), and transactional/idempotency protocols are substantial prior art.
@@ -117,4 +120,6 @@ Trial 038 shows accessible public rebuild-witness metadata but does not establis
 
 Trial 039 independently verifies the narrow observed distinction between artifact identity and card documentation publication. Existing pinned metadata comparison handles the tested cases, no demonstrated permission change or safety result. Scope future work to actual timely independent evidence and decisions rather than generic metadata drift.
 
-This log summarizes 39 studies. Public trial 01–05 code, evening study source manifests, selected normalized metadata and reproducible local fixtures are linked above. Not every historical analysis package or raw observation is present. Third-party source datasets and artifact payloads are not redistributed.
+Trial 040 reinforces the distinction between checker configuration diversity and declared source identities: exact deduplication is necessary before discussing independence, but it cannot prove independent code or trust. Standard provenance resolves the count comparison, not the actual safety question.
+
+This log summarizes 40 studies. Public trial 01–05 code, evening study source manifests, selected normalized metadata and reproducible local fixtures are linked above. Not every historical analysis package or raw observation is present. Third-party source datasets and artifact payloads are not redistributed.
