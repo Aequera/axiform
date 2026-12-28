@@ -8,7 +8,8 @@ Axiform is an independent research initiative investigating how AI-mediated acti
 
 ## Latest work — December 28, 2026
 
-- **37 public research-log entries:** [findings, source references, limitations and next steps](research/RESEARCH_LOG.md).
+- **38 public research-log entries:** [findings, source references, limitations and next steps](research/RESEARCH_LOG.md).
+- **Rebuild witness metadata:** [Trial 038](research/rebuilder-witness-metadata/README.md) audits four matched package pairs, with a 30/30 independent response-hash match. Existing threshold verification is the baseline; signed timing, operator independence and actual installation are not established.
 - **Reporting-source provenance:** [Trial 037](research/report-source-provenance/README.md) reproduces all native reporting-source counts across 684 metadata records. Metric-level report counts cannot establish independent observations; existing native grouping exactly matches.
 - **Denominator provenance:** [Trial 036](research/denominator-provenance/README.md) compares version-pinned public aggregate counts and a paper's stated design; exact cohort reconciliation remains unresolved, not a verified dataset error.
 - **Evaluation evidence coverage and context cost:** [Trial 034](research/evaluation-coverage/README.md) is a secondary aggregate chart audit; [Trial 035](research/witness-budget/README.md) is an exact illustrative robust LP. Both are explained by established methods, not discoveries.

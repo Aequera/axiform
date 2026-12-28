@@ -1,0 +1,217 @@
+{
+  "observed_utc": "2026-12-28T21:15:00Z",
+  "rows": [
+    {
+      "operator": "D",
+      "name": "hello",
+      "package": {
+        "url": "https://reproduce.debian.net/amd64/api/v1/packages/binary?distribution=debian&release=trixie&architecture=amd64&name=hello&limit=10",
+        "bytes": 408,
+        "sha256": "e3163da1ef614903ecce8684166e00fe79d978c2f67831905968042a9b86af55"
+      },
+      "build": {
+        "id": 15396,
+        "url": "https://reproduce.debian.net/amd64/api/v1/builds/15396",
+        "bytes": 220,
+        "sha256": "a7aac321d5e13a01313c1ee77662f95d825678b1cd489c9315658a741fa4958f"
+      },
+      "attestation": {
+        "id": 28192,
+        "url": "https://reproduce.debian.net/amd64/api/v1/builds/15396/artifacts/28192/attestation",
+        "bytes": 1291,
+        "sha256": "b5468bb17bce3e96beffe86d10a3c8c6ba6bafad41e8649a3203b4c0d368ac42"
+      }
+    },
+    {
+      "operator": "D",
+      "name": "bc",
+      "package": {
+        "url": "https://reproduce.debian.net/amd64/api/v1/packages/binary?distribution=debian&release=trixie&architecture=amd64&name=bc&limit=10",
+        "bytes": 394,
+        "sha256": "09069932758c288e89b393545f70a36ef4e6e1d5056d1bf06e4b1459f398f31f"
+      },
+      "build": {
+        "id": 109,
+        "url": "https://reproduce.debian.net/amd64/api/v1/builds/109",
+        "bytes": 217,
+        "sha256": "4d9c57c9c3583255a29b31d974d57e6064ccb4ae31e60dcd3488fc70a5a87a0a"
+      },
+      "attestation": {
+        "id": 140,
+        "url": "https://reproduce.debian.net/amd64/api/v1/builds/109/artifacts/140/attestation",
+        "bytes": 1288,
+        "sha256": "e9b216f104a93ae61734e97749d2fe427b47799e1c0027596fff416953cfeb09"
+      }
+    },
+    {
+      "operator": "D",
+      "name": "tree",
+      "package": {
+        "url": "https://reproduce.debian.net/amd64/api/v1/packages/binary?distribution=debian&release=trixie&architecture=amd64&name=tree&limit=10",
+        "bytes": 405,
+        "sha256": "1186abb0c5eccff5d730679f20ca687d37a4deb6f9bb8a5f6b7d356859fee8bc"
+      },
+      "build": {
+        "id": 6510,
+        "url": "https://reproduce.debian.net/amd64/api/v1/builds/6510",
+        "bytes": 219,
+        "sha256": "93fc2fa3bc1ee5f1bcf147aa5380e05e6faf99bdf806c3f527a0f669d564da20"
+      },
+      "attestation": {
+        "id": 10319,
+        "url": "https://reproduce.debian.net/amd64/api/v1/builds/6510/artifacts/10319/attestation",
+        "bytes": 1291,
+        "sha256": "b260957a0e25d8942c6ce8da459699f1cff64d7266ae73134f63baad1b00922b"
+      }
+    },
+    {
+      "operator": "D",
+      "name": "sl",
+      "package": {
+        "url": "https://reproduce.debian.net/amd64/api/v1/packages/binary?distribution=debian&release=trixie&architecture=amd64&name=sl&limit=10",
+        "bytes": 401,
+        "sha256": "f3311461f600ef6fae035b0c60cd6a6fa033bac762d23cf71e0517cb3f4be3f0"
+      },
+      "build": {
+        "id": 5763,
+        "url": "https://reproduce.debian.net/amd64/api/v1/builds/5763",
+        "bytes": 219,
+        "sha256": "ce23d185d4c2ff767ffe4c6beadb56d40b56c49e1dbad23a5f01739fe18c9fec"
+      },
+      "attestation": {
+        "id": 9002,
+        "url": "https://reproduce.debian.net/amd64/api/v1/builds/5763/artifacts/9002/attestation",
+        "bytes": 1291,
+        "sha256": "73c419953fd83e9ff12807c97c8dc347365cff7feb840bdc1405c2c345c1e314"
+      }
+    },
+    {
+      "operator": "D",
+      "name": "units",
+      "package": {
+        "url": "https://reproduce.debian.net/amd64/api/v1/packages/binary?distribution=debian&release=trixie&architecture=amd64&name=units&limit=10",
+        "bytes": 813,
+        "sha256": "7fb4740185071781b55aeac252d32a1b05cdcc8ee8f62f19cfd2c15c23fa101e"
+      }
+    },
+    {
+      "operator": "V",
+      "name": "hello",
+      "package": {
+        "url": "https://reproduce.algiz.nu/api/v1/packages/binary?distribution=debian&release=trixie&architecture=amd64&name=hello&limit=10",
+        "bytes": 409,
+        "sha256": "6ae647f76f3113289830654e2ed2ea194052fd746872c8ad89fbf3e6daad7c1f"
+      },
+      "build": {
+        "id": 36527,
+        "url": "https://reproduce.algiz.nu/api/v1/builds/36527",
+        "bytes": 247,
+        "sha256": "53319fa717f50759b3cdcf030df9c0db7d5d9712e7e31e6da2a94c4e077a32b3"
+      },
+      "attestation": {
+        "id": 62408,
+        "url": "https://reproduce.algiz.nu/api/v1/builds/36527/artifacts/62408/attestation",
+        "bytes": 1077,
+        "sha256": "334e1f68209deceb2f29a1ccc21c64efc6c7533f7e31fa29575b9527bea96584"
+      }
+    },
+    {
+      "operator": "V",
+      "name": "bc",
+      "package": {
+        "url": "https://reproduce.algiz.nu/api/v1/packages/binary?distribution=debian&release=trixie&architecture=amd64&name=bc&limit=10",
+        "bytes": 404,
+        "sha256": "0aa2aac87dddab813bd42e543a5221527b19fc43182b09fd3e008b1d31bcc499"
+      },
+      "build": {
+        "id": 56938,
+        "url": "https://reproduce.algiz.nu/api/v1/builds/56938",
+        "bytes": 246,
+        "sha256": "3201cd4ca2c76650a6332a96c99caeebf87ed85694f5070794e0161687d121d1"
+      },
+      "attestation": {
+        "id": 93691,
+        "url": "https://reproduce.algiz.nu/api/v1/builds/56938/artifacts/93691/attestation",
+        "bytes": 1074,
+        "sha256": "e5a7bd93043fa9d26a724c378927e2e3a84b1059d65bdea9b3981a7f35a1a434"
+      }
+    },
+    {
+      "operator": "V",
+      "name": "tree",
+      "package": {
+        "url": "https://reproduce.algiz.nu/api/v1/packages/binary?distribution=debian&release=trixie&architecture=amd64&name=tree&limit=10",
+        "bytes": 408,
+        "sha256": "bd33cef2387a58780d6c20e5f305a41b244e518acd6099dd34e9013bb3f8f04b"
+      },
+      "build": {
+        "id": 42887,
+        "url": "https://reproduce.algiz.nu/api/v1/builds/42887",
+        "bytes": 247,
+        "sha256": "6ea1bb32fd031f9d6bdd31ca4f027e339941cb100550eab6aca872f2178d4a63"
+      },
+      "attestation": {
+        "id": 72326,
+        "url": "https://reproduce.algiz.nu/api/v1/builds/42887/artifacts/72326/attestation",
+        "bytes": 1077,
+        "sha256": "d967a27b6a132c86c2fd5cd1fd46cd66d8e70da34b068732974efe1b765b8c2f"
+      }
+    },
+    {
+      "operator": "V",
+      "name": "sl",
+      "package": {
+        "url": "https://reproduce.algiz.nu/api/v1/packages/binary?distribution=debian&release=trixie&architecture=amd64&name=sl&limit=10",
+        "bytes": 406,
+        "sha256": "d7b06a7954798e748bc219bf1a298926abf7eb648bddd1bc9ff13cd951f62d3e"
+      },
+      "build": {
+        "id": 16727,
+        "url": "https://reproduce.algiz.nu/api/v1/builds/16727",
+        "bytes": 220,
+        "sha256": "d90bb1cd9673238158f741b38c15c6fb0afaed3e84805d0dc27f90b1c20d84a3"
+      },
+      "attestation": {
+        "id": 33210,
+        "url": "https://reproduce.algiz.nu/api/v1/builds/16727/artifacts/33210/attestation",
+        "bytes": 1077,
+        "sha256": "a3fb8845e10c3426cedc034b2e3334eac2a0c7c9c766b59993dab9f051889b9d"
+      }
+    },
+    {
+      "operator": "V",
+      "name": "units",
+      "package": {
+        "url": "https://reproduce.algiz.nu/api/v1/packages/binary?distribution=debian&release=trixie&architecture=amd64&name=units&limit=10",
+        "bytes": 425,
+        "sha256": "bd0e9058db5aea652d1dc414f78d01dedb948f0aa626415ce0431187e303ea36"
+      },
+      "build": {
+        "id": 54254,
+        "url": "https://reproduce.algiz.nu/api/v1/builds/54254",
+        "bytes": 255,
+        "sha256": "bba5df6ccfdd7c2a3521eb58fcc486683b9cdcca2dfd623a7067b9834f39b04a"
+      },
+      "attestation": {
+        "id": 90673,
+        "url": "https://reproduce.algiz.nu/api/v1/builds/54254/artifacts/90673/attestation",
+        "bytes": 1101,
+        "sha256": "6957c58db187f9edefd9ba028611f2f379903cfd8adedefcc90764abfa9de311"
+      }
+    }
+  ],
+  "public_keys": [
+    {
+      "operator": "D",
+      "url": "https://reproduce.debian.net/amd64/api/v1/meta/public-keys",
+      "bytes": 142,
+      "sha256": "93af7ed734cf8ad4e6b9aae24cb20ea3bb86f19abc8937e04c7228decec874b8"
+    },
+    {
+      "operator": "V",
+      "url": "https://reproduce.algiz.nu/api/v1/meta/public-keys",
+      "bytes": 142,
+      "sha256": "f9d6b1acdfbe169fb7c4824d2aeef5cf4498b7fa55a4ef8cae2322414db2128f"
+    }
+  ]
+}

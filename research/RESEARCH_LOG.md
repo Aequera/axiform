@@ -43,6 +43,7 @@
 | 035 | Exact constructed two-group robust monitoring example with costly perfect independent context witness. Maximin recall .10 without witness, .72 always query, .75 selectively query at per-group benign cost .10; exact LP and proof agree. | Synthetic parameters not empirical safety metrics; conventional robust optimization explains the result, no novel method. [Reproduction](witness-budget/README.md). |
 | 036 | Version-pinned aggregate denominator audit: 267 rows reconcile internally; 14 joint-max rows contain 3,013 evaluated labels versus published design of 3,010. | Same exact cohort not established; cause unresolved, no verified data error or new method. See [count-only replay](denominator-provenance/README.md). |
 | 037 | Pinned evaluation reporting metadata: 684 records, 419 metric-level groups, 201 multi-record groups. Native benchmark-level reporting-source count reconstructed across 323 groups, 62 multi-source, zero mismatches. | Ordinary distinct-count and documented grouping baseline match exactly; no proof of independent observation or novel method. [Count-only replay](report-source-provenance/README.md). |
+| 038 | Read-only public rebuild witness audit: four matched package pairs have matching declared input/output digest maps and distinct recorded signers and completion times; independent integrity check matches 30/30 response hashes. | Pair comparisons primary-only; not verified signatures, operator independence, signed timing or installation outcomes. Existing threshold verification; [metadata audit](rebuilder-witness-metadata/README.md). |
 
 ## Sources and methods
 
@@ -89,6 +90,8 @@
 
 - **037:** [Evaluation Cards](https://arxiv.org/abs/2606.09809), [pinned identity metadata and native count replay](report-source-provenance/README.md). No score, individual result or raw task examples.
 
+- **038:** [Debian repro-threshold](https://packages.debian.org/testing/admin/repro-threshold), [rebuilderd metadata schema](https://github.com/kpcyrd/rebuilderd/blob/main/contrib/docs/rebuilderd-v1.yml), [count-only audit and response-hash manifest](rebuilder-witness-metadata/README.md).
+
 ## Decision and next experiment
 
 Research question: can independent evidence across heterogeneous action providers resolve otherwise ambiguous safety and recovery decisions without unjustified approval? [Authorization Evidence Chains](https://www.ietf.org/archive/id/draft-schrock-ep-authorization-evidence-chain-00.html), [Agent Security Finality](https://datatracker.ietf.org/doc/html/draft-das-agent-security-finality-00), [Auditable Claims about AI Agents](https://arxiv.org/abs/2610.07459), and transactional/idempotency protocols are substantial prior art.
@@ -107,4 +110,6 @@ Trial 036 illustrates why an evaluation denominator needs versioned inclusion an
 
 Trial 037 confirms the native reporting-source semantics by exact replay on the selected metadata cohort. A reporting organization identity is not proof of a distinct upstream observation, independently obtained evidence or delivery before a deadline. No new technique over ordinary provenance counting.
 
-This log summarizes 37 studies. Public trial 01–05 code, evening study source manifests, selected normalized metadata and reproducible local fixtures are linked above. Not every historical analysis package or raw observation is present. Third-party source datasets and artifact payloads are not redistributed.
+Trial 038 shows accessible public rebuild-witness metadata but does not establish independent trust, authenticated completion times or actual downstream installation. Threshold gating already exists; no new method. Seek a decision-specific matched receipt/deadline/outcome case rather than generalizing from public metadata.
+
+This log summarizes 38 studies. Public trial 01–05 code, evening study source manifests, selected normalized metadata and reproducible local fixtures are linked above. Not every historical analysis package or raw observation is present. Third-party source datasets and artifact payloads are not redistributed.

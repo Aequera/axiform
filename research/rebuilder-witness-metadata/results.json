@@ -1,0 +1,24 @@
+{
+  "primary_observed_comparison": {
+    "package_queries": 10,
+    "returned_rows": 11,
+    "unique_records": 9,
+    "pairs": 4,
+    "both_good": 4,
+    "matching_input_digest_maps": 4,
+    "matching_output_digest_maps": 4,
+    "disjoint_recorded_signers": 4,
+    "different_reported_completion_times": 4,
+    "started": 4,
+    "built": 9,
+    "empty_environment": 9
+  },
+  "independent_byte_integrity": {
+    "unique_urls": 30,
+    "matching_sha256_and_length": 30,
+    "changed": 0,
+    "transient_http_503": 1,
+    "executed_pair_comparison": false
+  },
+  "signature_verification": false
+}
