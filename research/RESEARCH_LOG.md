@@ -37,6 +37,8 @@
 
 | 029 | 40 gated native CPython executor trials, identical on replay. All wrappers/tasks cancelled; 20 native calls were still running, ten later emitted a synthetic effect and ten later raised. Native Future status, drain and result correctly distinguished all local outcomes. | Documented native behavior; no novel advantage, external effects or provider actions. [Reproduction](native-async-cancel/README.md). |
 
+| 030 | Fixed pilot of 15 closed GitHub PRs, 8 reviews, three approvals all final-head; no dismissed approvals. Four separately case-selected PRs yielded six former approvals with dismissal commit differing from original review commit. Three actual conditional read responses were HTTP 304, avoiding 4,179 body bytes with unchanged request count. | Native exact revision pins detect all six targeted changes; native ETag conditional GET already saves body bytes. Not prevalence or eligibility, no merge/write. [Reproduction](review-freshness/README.md). |
+
 ## Sources and methods
 
 - **001:** [Axiform's public systemic-AI-risk code and JSON results](systemic-ai-risk/README.md), [CC BY 4.0 perturbation dataset](https://huggingface.co/datasets/stanjsx/did-the-perturbation-do-that), [LayerRAG public artifact](https://github.com/MusaShams/layerrag-bench/blob/3daea0fb187aa2c8b983e759aa4eee5372d5701a/artifacts/public_results/cross_provider_redacted_results.jsonl.gz). Related [OpenQuake correction](https://github.com/gem/oq-engine/pull/12380), [reuse guidance](https://docs.openquake.org/oq-engine/manual/LTS/user-guide/extras/reusing-hazard.html) and [VisTrails](https://www.sci.utah.edu/~cscheid/pubs/ipaw2010.pdf).
@@ -69,6 +71,8 @@
 
 - **029:** [Python asyncio tasks](https://docs.python.org/3.12/library/asyncio-task.html), [concurrent.futures](https://docs.python.org/3.12/library/concurrent.futures.html), [Temporal cancellation modes](https://docs.temporal.io/develop/typescript/workflows/cancellation), [native replay](native-async-cancel/README.md). No external operation was executed.
 
+- **030:** [GitHub review events](https://docs.github.com/en/rest/using-the-rest-api/issue-event-types), [conditional requests](https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api), [rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets); [normalized read-only snapshot and replay](review-freshness/README.md). Exact native revision and conditional request baseline wins the tested single-provider cases.
+
 ## Decision and next experiment
 
 Research question: can independent evidence across heterogeneous action providers resolve otherwise ambiguous safety and recovery decisions without unjustified approval? [Authorization Evidence Chains](https://www.ietf.org/archive/id/draft-schrock-ep-authorization-evidence-chain-00.html), [Agent Security Finality](https://datatracker.ietf.org/doc/html/draft-das-agent-security-finality-00), [Auditable Claims about AI Agents](https://arxiv.org/abs/2610.07459), and transactional/idempotency protocols are substantial prior art.
@@ -77,4 +81,6 @@ The evening experiments close several weak hypotheses: native provenance checks 
 
 Trial 029 confirms that an asyncio wrapper's cancelled state is insufficient to determine local executor finality; the retained native Future and drain match the oracle. A narrower open hypothesis is whether selectively refreshed, decision-specific evidence after handoff can match full fresh typed authorization and state verification at lower cost when sources change independently. This is a proposed experiment, not a discovery. Compare version pins, conditional queries, native preconditions and dependency-aware refresh before claiming gains.
 
-This log summarizes 29 studies. Public trial 01–05 code, evening study source manifests, selected normalized metadata and reproducible local fixtures are linked above. Not every historical analysis package or raw observation is present. Third-party source datasets and artifact payloads are not redistributed.
+Trial 030 found no stale approval in the fixed pilot, but selected historical review dismissals were all detectable by a native exact revision pin. Conditional GET already eliminates unchanged response bodies. Move beyond the single-provider case only when a real observed independent-authority transition can be measured; do not claim the generic caching or freshness technique is original.
+
+This log summarizes 30 studies. Public trial 01–05 code, evening study source manifests, selected normalized metadata and reproducible local fixtures are linked above. Not every historical analysis package or raw observation is present. Third-party source datasets and artifact payloads are not redistributed.

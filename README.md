@@ -9,6 +9,7 @@ Axiform is an independent research initiative investigating how AI-mediated acti
 ## Latest work — December 28, 2026
 
 - **28 public research-log entries:** [findings, source references, limitations and next steps](research/RESEARCH_LOG.md).
+- **Approval-evidence freshness:** [Trial 030](research/review-freshness/README.md) compares public review-event revisions and real conditional reads; native revision pins detect all six targeted invalidations, and conditional reads avoid 4,179 response-body bytes. No novel advantage.
 - **Async cancellation vs native worker finality:** [Trial 029](research/native-async-cancel/README.md) tests 40 CPython executor cases; a cancelled wrapper did not stop running worker actions, but native Future state and drain resolved the local outcome.
 - **Local termination vs downstream effects:** [Trial 028](research/process-terminal-effect/README.md) tests 55 native Linux process/pipe cases; terminating the sender does not retract a delivered request, but native receiver cancellation matches a fence.
 - **Missing action receipt:** [Trial 027](research/receipt-absence/README.md) tests 24 native SQLite scenarios; scoped retention and fencing beat global evidence but tie the strongest native query.
