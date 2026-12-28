@@ -1,0 +1,34 @@
+# Research and prototype index
+
+**Updated December 27, 2026.** Axiform Research investigates independently verifiable evidence, authority and recovery across AI-mediated systems. It is not a released product.
+
+- [Public research log: 17 exploratory studies](RESEARCH_LOG.md)
+- [Systemic AI-risk trial 01–05 — code, results and reproduction instructions](systemic-ai-risk/README.md)
+- [Current status](../STATUS.md) · [Research roadmap](../ROADMAP.md)
+- [Historical Control architecture](../docs/CONTROL_ARCHITECTURE.md)
+- [Provider contract comparison](https://github.com/Aequera/axiform/blob/2aee78f5845a571b1bfdaf6558b6eabbb98bf1e1/research/authority-handoff/PROVIDER_CONTRACT_COMPARISON.md)
+- [Synthetic recovery decision design](https://github.com/Aequera/axiform/blob/d514391ac8b6cc8e91bf47d55a5095eb4b3b79de/docs/SYNTHETIC_RECOVERY_DECISION.md)
+
+## Preserved branches
+
+These observed branch heads are research and prototype snapshots, not a claim of successful integrated tests. The ahead/behind counts refer to the pre-update main branch. Prototype code remains on its respective branch until reviewed and independently tested; do not merge all branches blindly.
+
+| Branch | Observed commit | Scope |
+| --- | --- | --- |
+| [`codex/continuity-demo`](https://github.com/Aequera/axiform/tree/codex/continuity-demo) | 0234b24f12e3 | 2 ahead / 0 behind before this update; experimental |
+| [`codex/continuity-durable-state`](https://github.com/Aequera/axiform/tree/codex/continuity-durable-state) | be6ae930189e | 3 ahead / 0 behind before this update; experimental |
+| [`codex/continuity-operator-ui`](https://github.com/Aequera/axiform/tree/codex/continuity-operator-ui) | cd749e661e0e | 5 ahead / 0 behind before this update; experimental |
+| [`codex/continuity-stripe-groundwork`](https://github.com/Aequera/axiform/tree/codex/continuity-stripe-groundwork) | 65b1658e7cdc | 6 ahead / 0 behind before this update; experimental |
+| [`codex/continuity-workflow-review`](https://github.com/Aequera/axiform/tree/codex/continuity-workflow-review) | d3e75247b68b | 4 ahead / 0 behind before this update; experimental |
+| [`continuity-prototype`](https://github.com/Aequera/axiform/tree/continuity-prototype) | 34314e9e1038 | 3 ahead / 3 behind before this update; experimental |
+| [`gh-pages`](https://github.com/Aequera/axiform/tree/gh-pages) | 4e2a6fbc5b04 | Separate website history |
+| [`research/authority-handoff`](https://github.com/Aequera/axiform/tree/research/authority-handoff) | 7d42fa963003 | 26 ahead / 0 behind before this update; experimental |
+| [`research/continuity-action-interface`](https://github.com/Aequera/axiform/tree/research/continuity-action-interface) | 2ea754ebd75f | 12 ahead / 0 behind before this update; experimental |
+| [`research/provider-fence-trial-20261222`](https://github.com/Aequera/axiform/tree/research/provider-fence-trial-20261222) | 2aee78f5845a | 41 ahead / 0 behind before this update; experimental |
+| [`research/receipt-consistency`](https://github.com/Aequera/axiform/tree/research/receipt-consistency) | 6eecf101d6a4 | 11 ahead / 0 behind before this update; experimental |
+| [`research/recovery-decision-evidence`](https://github.com/Aequera/axiform/tree/research/recovery-decision-evidence) | d514391ac8b6 | 14 ahead / 0 behind before this update; experimental |
+| [`research/recovery-durable-stop`](https://github.com/Aequera/axiform/tree/research/recovery-durable-stop) | 375bcd910ed1 | 31 ahead / 0 behind before this update; experimental |
+| [`research/recovery-epoch-trial-20261222`](https://github.com/Aequera/axiform/tree/research/recovery-epoch-trial-20261222) | d622ccbe7b69 | 29 ahead / 0 behind before this update; experimental |
+| [`research/systemic-ai-risk-trial01`](https://github.com/Aequera/axiform/tree/research/systemic-ai-risk-trial01) | a77bbb34c5c1 | Systemic research protocols and code; now integrated into main |
+
+Start with the evidence log, then follow its source references and the linked branch-specific instructions. Public documentation is not a license grant for separately licensed third-party data or experimental code.

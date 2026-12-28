@@ -1,6 +1,17 @@
 # Axiform HQ
 
 **Official domain:** [axiform.dev](https://axiform.dev)  
+**Current checkpoint:** December 27, 2026.
+
+Current mission: investigate evidence-aware safety and recoverability of AI-mediated actions across heterogeneous providers. We distinguish verified evidence from assumptions, report negative results, and do not claim a working commercial product or novel discovery before testing against established methods.
+
+- [Current status](STATUS.md)
+- [Research log](research/RESEARCH_LOG.md) and [branch index](research/README.md)
+- [Roadmap](ROADMAP.md) and [task register](TASKS.md)
+
+The following earlier company/workstream charter is retained for context. Product modules, intended licensing and packaging are proposals, not released functionality.
+
+**Official domain:** [axiform.dev](https://axiform.dev)  
 **Company tagline:** Intelligence evolves. Control must follow.
 
 Axiform develops independent AI security, safety, and governance infrastructure so people and organizations can use increasingly capable AI while retaining meaningful human control. Its work addresses immediate security risks as well as longer-term oversight, accountability, and concentration of power.
@@ -29,3 +40,4 @@ The proposed value is the integration of these five capabilities in one accessib
 Axiform Control’s core engine is intended to be free of charge and open source once released under an approved license. Its purpose is to preserve human control over autonomous AI through oversight that operates independently of the underlying model provider. Axiform Security is intended to be a paid commercial product. Other commercial offerings may also be paid. Pricing, packaging, billing terms, and release dates remain undecided. The public website, documentation, and public-interest research findings remain part of Axiform’s openness commitment.
 
 The founding principles are meaningful human control, independent oversight, verifiable safety, transparency, privacy, autonomy, accountability, and open research. Prioritize enforcement before monitoring, security before appearance, and evidence before public claims. Distinguish implemented capabilities from verified behavior, planned work, and environment blockers. Keep earlier working names out of new company copy. See [STATUS.md](STATUS.md) for current evidence.
+

@@ -1,4 +1,33 @@
-# Axiform Studio
+# Axiform
+
+[axiform.dev](https://axiform.dev) · [Research](research/README.md) · [Status](STATUS.md) · [Roadmap](ROADMAP.md)
+
+Axiform is an independent research initiative investigating how AI-mediated actions can be verified and recovered when multiple systems have different authorization, evidence and effect semantics. We test hypotheses against strong existing methods and document negative results alongside promising observations.
+
+> **Research in progress.** No breakthrough, commercial advantage, production safety boundary or released security product has been demonstrated. Experimental implementations must not control live systems.
+
+## Latest work — December 27, 2026
+
+- **17 public research-log entries:** [findings, source references, limitations and next steps](research/RESEARCH_LOG.md).
+- **Five systemic-risk experiments:** [scripts, JSON results and reproducibility instructions](research/systemic-ai-risk/README.md) are now on the main branch.
+- **Native state-engine experiments:** controlled Git and Git/SQLite trials distinguish idempotency, authorization revocation, downstream fencing and lost acknowledgements; these reproduce established techniques and limitations.
+- **Partially known infrastructure effects:** audit of 45 public plan paths found that dependency references alone cannot prove what a downstream expression does. No live apply was tested.
+- **Prototype branches:** [branch index](research/README.md) links to the separate recovery, continuity and provider-contract prototypes. They remain preserved, not deployed or merged indiscriminately.
+
+## Repository structure
+
+| Component | Location | Status |
+| --- | --- | --- |
+| Research | `research/` | Public evidence summaries; systemic-risk code and output. |
+| Axiform Studio / Security concept | `src/`, `src-tauri/` | Earlier desktop foundation; no production security features claimed. |
+| Axiform Control | `python/axiform_oversight/` | Earlier independent oversight prototype; not production containment. |
+| Continuity and recovery | [Experimental branches](research/README.md) | Separate research prototypes and synthetic tests. |
+| Website | `site/`, `gh-pages` history, [axiform.dev](https://axiform.dev) | Source snapshots and public website; exact deployment source is tracked separately. |
+| Coordination | [AXIFORM.md](AXIFORM.md), [STATUS.md](STATUS.md), [ROADMAP.md](ROADMAP.md), [TASKS.md](TASKS.md) | Current overview, evidence, workstream boundaries. |
+
+## Historical Studio milestone and local development
+
+The following retained information is the original Studio prototype description, not the current primary research direction.
 
 Axiform is building Axiform Studio, a local-first desktop workspace for inspecting and testing AI-generated software and AI agents. **Build with AI. Ship with confidence.** The intended website is [axiform.dev](https://axiform.dev). The product is under active development. The current build is Milestone 1: a Tauri desktop shell, explicit module status, SQLite persistence, and consent-based local project registration.
 
@@ -43,4 +72,5 @@ The separate Python research prototype for mediated agent actions is documented 
 Application name, company, domain, tagline, bundle identifier, and database filename are sourced from [branding.json](branding.json). The Tauri metadata is synchronized before desktop commands run.
 
 See the [repository map](docs/REPOSITORY_MAP.md) for the boundaries between the company website, Studio desktop application, Control research prototype, and future commercial security product.
+
 

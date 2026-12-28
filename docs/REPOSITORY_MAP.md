@@ -1,12 +1,21 @@
 # Repository map
 
-This repository contains the Axiform Studio desktop product and the Axiform Control research prototype. It does **not** contain a separate company marketing website yet. `axiform.dev` is the intended public domain; the root Vite app is the desktop application's frontend and its browser preview, not the company site.
+Current inventory — December 27, 2026
+
+- `research/`: [public index](../research/README.md), results log, and integrated systemic-risk trial 01–05 code.
+- Other research and continuity prototypes: [preserved branches](../research/README.md). Branch-specific tests and notes must be read before integration.
+- `site/`: earlier landing-page source; a separate `gh-pages` branch exists. Not a claim that this branch is the current hosted website.
+- Earlier Studio and Control implementation, tests, and documentation are retained below. This map is an evidence snapshot, not a release or verification claim.
+
+## Historical component map and separation rules
+
+This repository contains the Axiform Studio desktop product and the Axiform Control research prototype. At the time this historical map was authored, a separate marketing website had not been integrated. `axiform.dev` is the intended public domain; the root Vite app is the desktop application's frontend and its browser preview, not the company site.
 
 ## Components
 
 | Component | Location | Role | Status |
 | --- | --- | --- | --- |
-| Company website | Not present | Public company information for `axiform.dev` | To be added as a separate project or isolated `website/` app |
+| Company website | Historical snapshot: not present | Public company information for `axiform.dev` | To be added as a separate project or isolated `website/` app |
 | Axiform Studio frontend | `src/`, `index.html`, Vite/TypeScript config | React UI used by the desktop shell; Vite preview supports UI review | Present; product modules are explicitly marked planned where appropriate |
 | Axiform Studio desktop shell | `src-tauri/` | Tauri commands, local SQLite persistence, migrations, capabilities, native project picker | Present; project registration is implemented |
 | Axiform Control prototype | `python/axiform_oversight/` | Provider-neutral proposal boundary, policy, broker, approvals, audit, workspace/network helpers, Linux process runner | Research prototype; not integrated into Studio and not production containment |
@@ -26,3 +35,4 @@ This repository contains the Axiform Studio desktop product and the Axiform Cont
 - Desktop/browser UI: `npm run dev`; native desktop: `npm run tauri dev`.
 - Python prototype tests: `python3 python/test_engine.py` and `PYTHONPATH=python python3 -m unittest discover -s python/tests -p 'test*.py'` from the repository root.
 - Rust core: `src-tauri/`, tested with Cargo commands in `docs/TESTING.md`.
+

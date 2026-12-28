@@ -1,5 +1,18 @@
 # Axiform roadmap
 
+**Updated December 27, 2026.** Research-first; experimental code and earlier product prototypes remain preserved.
+
+| Stage | Exit criterion |
+| --- | --- |
+| 1. Evidence inventory | Keep the [public log](research/RESEARCH_LOG.md), pinned source references and experimental branches current. Distinguish secondary reanalysis, local tests and planned work. |
+| 2. Native provider evidence | Identify a real, safely isolated action provider with authoritative source, receipt, authorization and finality evidence. Verify current contracts and actual outcomes; no production changes. |
+| 3. Strong baseline | Compare native preconditions, transactional receipts, current-policy checks, recovery and available source-aware policy/constraint solvers at equal evidence and cost. |
+| 4. Held-out experiment | Predeclare zero false approvals on tested held-out cases and at least 20% fewer unnecessary holds versus the strongest compatible baseline. Stop or pivot if there is no meaningful improvement. |
+| 5. Integration and review | Only after a measured result, review threat model, independent reproduction, security boundaries, accessibility and code integration before exposing any functionality. |
+| 6. Business validation | Verify real practitioner demand and pilot value before commercial or market claims. |
+
+The prior desktop product roadmap remains documented below; no implementation or release is implied by this update.
+
 | Order | Workstream | Milestone and exit criteria |
 | --- | --- | --- |
 | 1 | HQ | Inventory checkouts, remotes, and sessions. Resolve the GitHub destination ambiguity and confirm existing owners before new development assignments. |
@@ -11,3 +24,4 @@
 | 7 | HQ | Sequence public technical documentation, early testers, independent review, and release decisions against evidence and founder approval. |
 
 Website hostname validation can proceed while desktop verification is blocked. Control integration into the desktop Control Center depends on agreed interfaces and verified enforcement. Research defines evaluation methods and can publish results through Website after review. Maintain task ownership in [TASKS.md](TASKS.md) and evidence in [STATUS.md](STATUS.md).
+

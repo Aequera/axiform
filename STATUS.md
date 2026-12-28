@@ -1,5 +1,21 @@
 # Axiform HQ status
 
+**Current checkpoint: December 27, 2026, Pacific time.**
+
+| Surface | Verified status |
+| --- | --- |
+| Canonical GitHub repository | [Aequera/axiform](https://github.com/Aequera/axiform) is public; 16 branches were observed. The trailing-period repository was separately verified empty; cleanup is tracked independently. |
+| Main | This update integrates the single systemic-risk research commit and updates the public research documentation. Existing application code and other branches remain preserved. |
+| Research | [17 exploratory research-log entries](research/RESEARCH_LOG.md), including controlled Git and Git/SQLite experiments and the plan-fixture coverage audit. No demonstrated advantage over strongest relevant baselines. |
+| Experimental code | [Research branch index](research/README.md). Separate continuity/recovery prototype heads deliberately not merged or deployed without integration review. |
+| Desktop / Control | Earlier Studio shell and Control prototype are retained. This documentation synchronization is not a new build, runtime verification or security certification. |
+| Website | [axiform.dev](https://axiform.dev) is the official public site. GitHub contains historic site sources; this commit does not deploy or claim parity with the hosted site's current revision. |
+| Next gate | Observe actual isolated native outcomes with pinned source/provider contracts; compare equal-evidence strongest baseline and require zero incorrect approvals, >=20% fewer unnecessary holds. |
+
+## Historical verification and coordination snapshot
+
+Retained below for traceability. It reflects earlier December 11–12 observations, not the current branch inventory, product priority or deployment status.
+
 Reconciliation snapshot for December 11, 2026 Pacific time. Source baseline `33e9c08` on `main` with pre-existing working tree changes. Implementation observations come from the connected source and service metadata. Test outcomes below come from actual local runs.
 
 ## Inventory
@@ -47,3 +63,4 @@ Reconciliation snapshot for December 11, 2026 Pacific time. Source baseline `33e
 - **Testing and remote notes:** `docs/TESTING.md` and `docs/DEVELOPMENT_CHECKLIST.md` mix historical states. The live local Git and GitHub observations above resolve the remote discrepancy for this snapshot. Use the counted test run above as the baseline.
 - **Website product coverage:** The deployed Products page centers on Control. The founding brief identifies Security as a distinct commercial product and preserves the desktop foundation. Website owns the copy correction after HQ reconciliation.
 - **Session overlap:** Shared naming, dual coordination files, and overlapping future subject matter are verified. Concurrent duplicate coding cannot be established because the other sessions were unavailable. Leave existing tasks undisturbed until the owners can report their branch, scope, and latest state.
+

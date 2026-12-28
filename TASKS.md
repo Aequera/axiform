@@ -1,5 +1,16 @@
 # Axiform task register
 
+**Current work — December 27, 2026**
+
+| ID | Owner | State | Next action |
+| --- | --- | --- | --- |
+| HQ-03 | HQ | Current | Maintain the canonical repository and [research index](research/README.md); leave separate prototype histories intact. |
+| RES-02 | Research | In progress | Evaluate source/provider evidence for partially determined effects against strong native baselines and actual local applies where available. |
+| RES-03 | Research | Gated | Preserve reproducibility, publish verified observations, and abandon hypotheses failing the predeclared gate. |
+| INT-01 | HQ / Control | Gated | Assess experimental branches individually; verify before integration or deployment. |
+
+The historical task register follows; it is retained for provenance and is not a statement that all older tasks remain current.
+
 Workstream names in the owner column designate the accountable function. Individual Codex session owners remain unconfirmed unless explicitly recorded. HQ owns assignment and integration. The founder owns decisions about spending, licensing, visibility, and release.
 
 | ID | Owner | State | Scope and dependencies | Next action and acceptance |
@@ -19,3 +30,4 @@ Workstream names in the owner column designate the accountable function. Individ
 ## Assignment and handoff
 
 Before editing, record session owner, workstream, task ID, branch/worktree, base commit, file scope, dependencies, and acceptance checks. Use a dedicated branch or worktree for concurrent development. HQ serializes edits to shared documentation, branding, and CI. Pause when another session owns an overlapping scope. At handoff, report changed files, actual checks and results, unresolved blockers, and the next action. Work states are queued, active, blocked, review, and integrated. Keep research and governance discussion scoped to Control and Research, and send specific engineering tasks through HQ after reconciliation.
+
