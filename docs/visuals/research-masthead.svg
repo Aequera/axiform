@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="t d">
+<title id="t">AXIFORM RESEARCH</title><desc id="d">Black and white research masthead with intersecting axes and a wireframe geometric form.</desc>
+<rect width="1200" height="300" fill="#0a0a0a"/>
+<path d="M0 44H1200 M0 255H1200 M760 0V300" stroke="#262626" fill="none"/>
+<g fill="none" stroke="#747474" stroke-width="1"><path d="M978 28V272 M790 150H1178 M833 59L1123 242 M833 242L1123 59"/><path d="M978 47L1110 122L1110 195L978 268L846 195L846 122Z"/><path d="M978 47L978 268 M846 122L1110 195 M1110 122L846 195 M846 122L978 195L1110 122 M846 195L978 122L1110 195"/><path d="M978 80L1080 138L1080 180L978 238L876 180L876 138Z" stroke="#fff"/></g>
+<circle cx="978" cy="150" r="5" fill="#fff"/>
+<text x="46" y="33" font-family="monospace" font-size="12" letter-spacing="3" fill="#a3a3a3">INDEPENDENT RESEARCH / AXIFORM.DEV</text>
+<text x="42" y="152" font-family="Arial,Helvetica,sans-serif" font-size="87" font-weight="700" letter-spacing="8" fill="#fff">AXIFORM</text>
+<text x="46" y="196" font-family="Arial,Helvetica,sans-serif" font-size="23" letter-spacing="3" fill="#e2e2e2">EVIDENCE. AUTHORITY. RECOVERY.</text>
+<text x="46" y="282" font-family="monospace" font-size="12" letter-spacing="2" fill="#a3a3a3">RESEARCH IN PROGRESS / EXPERIMENTAL SYSTEMS</text>
+</svg>
