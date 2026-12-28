@@ -1,0 +1,27 @@
+{
+  "revisions": 32,
+  "adjacent_pairs": 28,
+  "missing_cards": 9,
+  "empty_records": 2,
+  "nonempty_complete": 30,
+  "recognized_bad_digest": 0,
+  "stable_inventory": 16,
+  "shared_digest_any": 25,
+  "stable_docs_change": 14,
+  "field_change": 3,
+  "stable_inventory_field_change": 3,
+  "first_card_doc_publication": 3,
+  "term_label_value_to_value": 0,
+  "two_present_field_change": 0,
+  "stable_first_card_doc_publication": 3,
+  "first_card_inventory_sizes": [
+    1,
+    1,
+    2
+  ],
+  "independent_hash_matches": {
+    "projection": 32,
+    "bytes": 32,
+    "raw": 23
+  }
+}
