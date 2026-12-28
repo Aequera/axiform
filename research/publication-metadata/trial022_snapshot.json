@@ -1,0 +1,1784 @@
+{
+  "as_of": "2026-12-28T01:30Z",
+  "source_queries": [
+    "repo:github/gh-aw is:issue created:2026-12-01..2026-12-26",
+    "repo:github/gh-aw is:pr created:2026-12-01..2026-12-26"
+  ],
+  "sort": "created descending",
+  "per_cohort_limit": 20,
+  "repo_id": "1036865607",
+  "cohort": [
+    {
+      "kind": "issue",
+      "number": 93520,
+      "created_at": "2026-12-26T23:40:52Z",
+      "author_type": "Bot",
+      "legacy_marker_count": 1,
+      "execution_marker_count": 0,
+      "markers": [],
+      "has_body": true
+    },
+    {
+      "kind": "issue",
+      "number": 93519,
+      "created_at": "2026-12-26T23:39:00Z",
+      "author_type": "Bot",
+      "legacy_marker_count": 1,
+      "execution_marker_count": 1,
+      "markers": [
+        {
+          "version": 1,
+          "repo_id": "1036865607",
+          "repository": "github/gh-aw",
+          "run_id": "52022947379",
+          "run_attempt": "1",
+          "run_url": "https://github.com/github/gh-aw/actions/runs/52022947379",
+          "job_key": "safe_outputs",
+          "check_run_id": "160861404540",
+          "aw_workflow_id": "agent-job-health",
+          "parse_error": false
+        }
+      ],
+      "has_body": true
+    },
+    {
+      "kind": "issue",
+      "number": 93518,
+      "created_at": "2026-12-26T23:34:20Z",
+      "author_type": "Bot",
+      "legacy_marker_count": 1,
+      "execution_marker_count": 1,
+      "markers": [
+        {
+          "version": 1,
+          "repo_id": "1036865607",
+          "repository": "github/gh-aw",
+          "run_id": "52025615206",
+          "run_attempt": "1",
+          "run_url": "https://github.com/github/gh-aw/actions/runs/52025615206",
+          "job_key": "safe_outputs",
+          "check_run_id": "160861595030",
+          "aw_workflow_id": "daily-security-red-team",
+          "parse_error": false
+        }
+      ],
+      "has_body": true
+    },
+    {
+      "kind": "issue",
+      "number": 93517,
+      "created_at": "2026-12-26T23:28:27Z",
+      "author_type": "Bot",
+      "legacy_marker_count": 1,
+      "execution_marker_count": 0,
+      "markers": [],
+      "has_body": true
+    },
+    {
+      "kind": "issue",
+      "number": 93515,
+      "created_at": "2026-12-26T22:28:25Z",
+      "author_type": "Bot",
+      "legacy_marker_count": 1,
+      "execution_marker_count": 0,
+      "markers": [],
+      "has_body": true
+    },
+    {
+      "kind": "issue",
+      "number": 93513,
+      "created_at": "2026-12-26T21:39:47Z",
+      "author_type": "Bot",
+      "legacy_marker_count": 1,
+      "execution_marker_count": 1,
+      "markers": [
+        {
+          "version": 1,
+          "repo_id": "1036865607",
+          "repository": "github/gh-aw",
+          "run_id": "52025797123",
+          "run_attempt": "1",
+          "run_url": "https://github.com/github/gh-aw/actions/runs/52025797123",
+          "job_key": "safe_outputs",
+          "check_run_id": "160861827264",
+          "aw_workflow_id": "smoke-work-queue-worker",
+          "parse_error": false
+        }
+      ],
+      "has_body": true
+    },
+    {
+      "kind": "issue",
+      "number": 93510,
+      "created_at": "2026-12-26T21:29:02Z",
+      "author_type": "Bot",
+      "legacy_marker_count": 1,
+      "execution_marker_count": 0,
+      "markers": [],
+      "has_body": true
+    },
+    {
+      "kind": "issue",
+      "number": 93509,
+      "created_at": "2026-12-26T21:27:47Z",
+      "author_type": "User",
+      "legacy_marker_count": 0,
+      "execution_marker_count": 0,
+      "markers": [],
+      "has_body": true
+    },
+    {
+      "kind": "issue",
+      "number": 93507,
+      "created_at": "2026-12-26T21:13:09Z",
+      "author_type": "Bot",
+      "legacy_marker_count": 1,
+      "execution_marker_count": 1,
+      "markers": [
+        {
+          "version": 1,
+          "repo_id": "1036865607",
+          "repository": "github/gh-aw",
+          "run_id": "52007148633",
+          "run_attempt": "1",
+          "run_url": "https://github.com/github/gh-aw/actions/runs/52007148633",
+          "job_key": "safe_outputs",
+          "check_run_id": "160807878286",
+          "aw_workflow_id": "daily-safe-output-optimizer",
+          "parse_error": false
+        }
+      ],
+      "has_body": true
+    },
+    {
+      "kind": "issue",
+      "number": 93505,
+      "created_at": "2026-12-26T20:43:55Z",
+      "author_type": "Bot",
+      "legacy_marker_count": 1,
+      "execution_marker_count": 1,
+      "markers": [
+        {
+          "version": 1,
+          "repo_id": "1036865607",
+          "repository": "github/gh-aw",
+          "run_id": "52007161751",
+          "run_attempt": "1",
+          "run_url": "https://github.com/github/gh-aw/actions/runs/52007161751",
+          "job_key": "safe_outputs",
+          "check_run_id": "160804329533",
+          "aw_workflow_id": "daily-performance-summary",
+          "parse_error": false
+        }
+      ],
+      "has_body": true
+    },
+    {
+      "kind": "issue",
+      "number": 93504,
+      "created_at": "2026-12-26T20:43:01Z",
+      "author_type": "Bot",
+      "legacy_marker_count": 1,
+      "execution_marker_count": 0,
+      "markers": [],
+      "has_body": true
+    },
+    {
+      "kind": "issue",
+      "number": 93503,
+      "created_at": "2026-12-26T20:39:17Z",
+      "author_type": "Bot",
+      "legacy_marker_count": 1,
+      "execution_marker_count": 0,
+      "markers": [],
+      "has_body": true
+    },
+    {
+      "kind": "issue",
+      "number": 93502,
+      "created_at": "2026-12-26T20:39:16Z",
+      "author_type": "Bot",
+      "legacy_marker_count": 1,
+      "execution_marker_count": 0,
+      "markers": [],
+      "has_body": true
+    },
+    {
+      "kind": "issue",
+      "number": 93501,
+      "created_at": "2026-12-26T20:38:59Z",
+      "author_type": "Bot",
+      "legacy_marker_count": 1,
+      "execution_marker_count": 0,
+      "markers": [],
+      "has_body": true
+    },
+    {
+      "kind": "issue",
+      "number": 93500,
+      "created_at": "2026-12-26T20:28:27Z",
+      "author_type": "Bot",
+      "legacy_marker_count": 1,
+      "execution_marker_count": 0,
+      "markers": [],
+      "has_body": true
+    },
+    {
+      "kind": "issue",
+      "number": 93498,
+      "created_at": "2026-12-26T20:13:41Z",
+      "author_type": "Bot",
+      "legacy_marker_count": 1,
+      "execution_marker_count": 1,
+      "markers": [
+        {
+          "version": 1,
+          "repo_id": "1036865607",
+          "repository": "github/gh-aw",
+          "run_id": "52002631524",
+          "run_attempt": "1",
+          "run_url": "https://github.com/github/gh-aw/actions/runs/52002631524",
+          "job_key": "safe_outputs",
+          "check_run_id": "160790854306",
+          "aw_workflow_id": "lockfile-stats",
+          "parse_error": false
+        }
+      ],
+      "has_body": true
+    },
+    {
+      "kind": "issue",
+      "number": 93497,
+      "created_at": "2026-12-26T20:06:56Z",
+      "author_type": "Bot",
+      "legacy_marker_count": 1,
+      "execution_marker_count": 1,
+      "markers": [
+        {
+          "version": 1,
+          "repo_id": "1036865607",
+          "repository": "github/gh-aw",
+          "run_id": "52000102070",
+          "run_attempt": "1",
+          "run_url": "https://github.com/github/gh-aw/actions/runs/52000102070",
+          "job_key": "safe_outputs",
+          "check_run_id": "160782968644",
+          "aw_workflow_id": "daily-graft-intelligence",
+          "parse_error": false
+        }
+      ],
+      "has_body": true
+    },
+    {
+      "kind": "issue",
+      "number": 93496,
+      "created_at": "2026-12-26T19:50:46Z",
+      "author_type": "Bot",
+      "legacy_marker_count": 1,
+      "execution_marker_count": 0,
+      "markers": [],
+      "has_body": true
+    },
+    {
+      "kind": "issue",
+      "number": 93495,
+      "created_at": "2026-12-26T19:41:21Z",
+      "author_type": "Bot",
+      "legacy_marker_count": 1,
+      "execution_marker_count": 1,
+      "markers": [
+        {
+          "version": 1,
+          "repo_id": "1036865607",
+          "repository": "github/gh-aw",
+          "run_id": "52005141837",
+          "run_attempt": "1",
+          "run_url": "https://github.com/github/gh-aw/actions/runs/52005141837",
+          "job_key": "safe_outputs",
+          "check_run_id": "160796312124",
+          "aw_workflow_id": "smoke-work-queue-worker",
+          "parse_error": false
+        }
+      ],
+      "has_body": true
+    },
+    {
+      "kind": "issue",
+      "number": 93493,
+      "created_at": "2026-12-26T19:41:12Z",
+      "author_type": "Bot",
+      "legacy_marker_count": 1,
+      "execution_marker_count": 1,
+      "markers": [
+        {
+          "version": 1,
+          "repo_id": "1036865607",
+          "repository": "github/gh-aw",
+          "run_id": "51998057553",
+          "run_attempt": "1",
+          "run_url": "https://github.com/github/gh-aw/actions/runs/51998057553",
+          "job_key": "safe_outputs",
+          "check_run_id": "160772912206",
+          "aw_workflow_id": "smoke-work-queue-worker",
+          "parse_error": false
+        }
+      ],
+      "has_body": true
+    },
+    {
+      "kind": "pr",
+      "number": 93514,
+      "created_at": "2026-12-26T22:00:26Z",
+      "author_type": "Bot",
+      "legacy_marker_count": 1,
+      "execution_marker_count": 1,
+      "markers": [
+        {
+          "version": 1,
+          "repo_id": "1036865607",
+          "repository": "github/gh-aw",
+          "run_id": "52013589202",
+          "run_attempt": "1",
+          "run_url": "https://github.com/github/gh-aw/actions/runs/52013589202",
+          "job_key": "safe_outputs",
+          "check_run_id": "160825333274",
+          "aw_workflow_id": "duplicate-code-detector",
+          "parse_error": false
+        }
+      ],
+      "has_body": true
+    },
+    {
+      "kind": "pr",
+      "number": 93512,
+      "created_at": "2026-12-26T21:35:21Z",
+      "author_type": "User",
+      "legacy_marker_count": 0,
+      "execution_marker_count": 0,
+      "markers": [],
+      "has_body": true
+    },
+    {
+      "kind": "pr",
+      "number": 93511,
+      "created_at": "2026-12-26T21:31:43Z",
+      "author_type": "User",
+      "legacy_marker_count": 0,
+      "execution_marker_count": 0,
+      "markers": [],
+      "has_body": true
+    },
+    {
+      "kind": "pr",
+      "number": 93484,
+      "created_at": "2026-12-26T18:52:32Z",
+      "author_type": "Bot",
+      "legacy_marker_count": 1,
+      "execution_marker_count": 1,
+      "markers": [
+        {
+          "version": 1,
+          "repo_id": "1036865607",
+          "repository": "github/gh-aw",
+          "run_id": "51991708094",
+          "run_attempt": "1",
+          "run_url": "https://github.com/github/gh-aw/actions/runs/51991708094",
+          "job_key": "safe_outputs",
+          "check_run_id": "160754411816",
+          "aw_workflow_id": "daily-safe-output-integrator",
+          "parse_error": false
+        }
+      ],
+      "has_body": true
+    },
+    {
+      "kind": "pr",
+      "number": 93463,
+      "created_at": "2026-12-26T16:45:17Z",
+      "author_type": "Bot",
+      "legacy_marker_count": 1,
+      "execution_marker_count": 1,
+      "markers": [
+        {
+          "version": 1,
+          "repo_id": "1036865607",
+          "repository": "github/gh-aw",
+          "run_id": "51976549616",
+          "run_attempt": "1",
+          "run_url": "https://github.com/github/gh-aw/actions/runs/51976549616",
+          "job_key": "safe_outputs",
+          "check_run_id": "160705582344",
+          "aw_workflow_id": "code-scanning-fixer-worker",
+          "parse_error": false
+        }
+      ],
+      "has_body": true
+    },
+    {
+      "kind": "pr",
+      "number": 93456,
+      "created_at": "2026-12-26T16:06:43Z",
+      "author_type": "User",
+      "legacy_marker_count": 0,
+      "execution_marker_count": 0,
+      "markers": [],
+      "has_body": true
+    },
+    {
+      "kind": "pr",
+      "number": 93448,
+      "created_at": "2026-12-26T15:02:03Z",
+      "author_type": "User",
+      "legacy_marker_count": 0,
+      "execution_marker_count": 0,
+      "markers": [],
+      "has_body": true
+    },
+    {
+      "kind": "pr",
+      "number": 93440,
+      "created_at": "2026-12-26T13:34:29Z",
+      "author_type": "Bot",
+      "legacy_marker_count": 1,
+      "execution_marker_count": 1,
+      "markers": [
+        {
+          "version": 1,
+          "repo_id": "1036865607",
+          "repository": "github/gh-aw",
+          "run_id": "51953756427",
+          "run_attempt": "1",
+          "run_url": "https://github.com/github/gh-aw/actions/runs/51953756427",
+          "job_key": "safe_outputs",
+          "check_run_id": "160635326650",
+          "aw_workflow_id": "developer-docs-consolidator",
+          "parse_error": false
+        }
+      ],
+      "has_body": true
+    },
+    {
+      "kind": "pr",
+      "number": 93411,
+      "created_at": "2026-12-26T11:43:00Z",
+      "author_type": "Bot",
+      "legacy_marker_count": 1,
+      "execution_marker_count": 1,
+      "markers": [
+        {
+          "version": 1,
+          "repo_id": "1036865607",
+          "repository": "github/gh-aw",
+          "run_id": "51940686206",
+          "run_attempt": "1",
+          "run_url": "https://github.com/github/gh-aw/actions/runs/51940686206",
+          "job_key": "safe_outputs",
+          "check_run_id": "160596615404",
+          "aw_workflow_id": "spec-enforcer",
+          "parse_error": false
+        }
+      ],
+      "has_body": true
+    },
+    {
+      "kind": "pr",
+      "number": 93394,
+      "created_at": "2026-12-26T09:18:20Z",
+      "author_type": "Bot",
+      "legacy_marker_count": 1,
+      "execution_marker_count": 1,
+      "markers": [
+        {
+          "version": 1,
+          "repo_id": "1036865607",
+          "repository": "github/gh-aw",
+          "run_id": "51925912726",
+          "run_attempt": "1",
+          "run_url": "https://github.com/github/gh-aw/actions/runs/51925912726",
+          "job_key": "safe_outputs",
+          "check_run_id": "160547387023",
+          "aw_workflow_id": "daily-tlc-test-expert",
+          "parse_error": false
+        }
+      ],
+      "has_body": true
+    },
+    {
+      "kind": "pr",
+      "number": 93388,
+      "created_at": "2026-12-26T08:46:36Z",
+      "author_type": "Bot",
+      "legacy_marker_count": 1,
+      "execution_marker_count": 1,
+      "markers": [
+        {
+          "version": 1,
+          "repo_id": "1036865607",
+          "repository": "github/gh-aw",
+          "run_id": "51922860113",
+          "run_attempt": "1",
+          "run_url": "https://github.com/github/gh-aw/actions/runs/51922860113",
+          "job_key": "safe_outputs",
+          "check_run_id": "160536582558",
+          "aw_workflow_id": "code-scanning-fixer-worker",
+          "parse_error": false
+        }
+      ],
+      "has_body": true
+    },
+    {
+      "kind": "pr",
+      "number": 93380,
+      "created_at": "2026-12-26T08:38:52Z",
+      "author_type": "Bot",
+      "legacy_marker_count": 1,
+      "execution_marker_count": 1,
+      "markers": [
+        {
+          "version": 1,
+          "repo_id": "1036865607",
+          "repository": "github/gh-aw",
+          "run_id": "51921804467",
+          "run_attempt": "1",
+          "run_url": "https://github.com/github/gh-aw/actions/runs/51921804467",
+          "job_key": "safe_outputs",
+          "check_run_id": "160534108212",
+          "aw_workflow_id": "instructions-janitor",
+          "parse_error": false
+        }
+      ],
+      "has_body": true
+    },
+    {
+      "kind": "pr",
+      "number": 93350,
+      "created_at": "2026-12-26T05:46:59Z",
+      "author_type": "Bot",
+      "legacy_marker_count": 1,
+      "execution_marker_count": 1,
+      "markers": [
+        {
+          "version": 1,
+          "repo_id": "1036865607",
+          "repository": "github/gh-aw",
+          "run_id": "51904165631",
+          "run_attempt": "1",
+          "run_url": "https://github.com/github/gh-aw/actions/runs/51904165631",
+          "job_key": "safe_outputs",
+          "check_run_id": "160476514205",
+          "aw_workflow_id": "daily-safe-outputs-conformance",
+          "parse_error": false
+        }
+      ],
+      "has_body": true
+    },
+    {
+      "kind": "pr",
+      "number": 93349,
+      "created_at": "2026-12-26T05:45:54Z",
+      "author_type": "User",
+      "legacy_marker_count": 0,
+      "execution_marker_count": 0,
+      "markers": [],
+      "has_body": true
+    },
+    {
+      "kind": "pr",
+      "number": 93344,
+      "created_at": "2026-12-26T05:25:10Z",
+      "author_type": "Bot",
+      "legacy_marker_count": 1,
+      "execution_marker_count": 1,
+      "markers": [
+        {
+          "version": 1,
+          "repo_id": "1036865607",
+          "repository": "github/gh-aw",
+          "run_id": "51901642698",
+          "run_attempt": "1",
+          "run_url": "https://github.com/github/gh-aw/actions/runs/51901642698",
+          "job_key": "safe_outputs",
+          "check_run_id": "160469343607",
+          "aw_workflow_id": "daily-documentation-diagram",
+          "parse_error": false
+        }
+      ],
+      "has_body": true
+    },
+    {
+      "kind": "pr",
+      "number": 93319,
+      "created_at": "2026-12-26T03:53:12Z",
+      "author_type": "Bot",
+      "legacy_marker_count": 1,
+      "execution_marker_count": 1,
+      "markers": [
+        {
+          "version": 1,
+          "repo_id": "1036865607",
+          "repository": "github/gh-aw",
+          "run_id": "51891987630",
+          "run_attempt": "1",
+          "run_url": "https://github.com/github/gh-aw/actions/runs/51891987630",
+          "job_key": "safe_outputs",
+          "check_run_id": "160438510462",
+          "aw_workflow_id": "sergo",
+          "parse_error": false
+        }
+      ],
+      "has_body": true
+    },
+    {
+      "kind": "pr",
+      "number": 93302,
+      "created_at": "2026-12-26T03:07:55Z",
+      "author_type": "Bot",
+      "legacy_marker_count": 1,
+      "execution_marker_count": 1,
+      "markers": [
+        {
+          "version": 1,
+          "repo_id": "1036865607",
+          "repository": "github/gh-aw",
+          "run_id": "51886638298",
+          "run_attempt": "1",
+          "run_url": "https://github.com/github/gh-aw/actions/runs/51886638298",
+          "job_key": "safe_outputs",
+          "check_run_id": "160423082316",
+          "aw_workflow_id": "update-astro",
+          "parse_error": false
+        }
+      ],
+      "has_body": true
+    },
+    {
+      "kind": "pr",
+      "number": 93284,
+      "created_at": "2026-12-26T00:54:55Z",
+      "author_type": "Bot",
+      "legacy_marker_count": 1,
+      "execution_marker_count": 1,
+      "markers": [
+        {
+          "version": 1,
+          "repo_id": "1036865607",
+          "repository": "github/gh-aw",
+          "run_id": "51873094595",
+          "run_attempt": "1",
+          "run_url": "https://github.com/github/gh-aw/actions/runs/51873094595",
+          "job_key": "safe_outputs",
+          "check_run_id": "160376867020",
+          "aw_workflow_id": "code-scanning-fixer-worker",
+          "parse_error": false
+        }
+      ],
+      "has_body": true
+    },
+    {
+      "kind": "pr",
+      "number": 93257,
+      "created_at": "2026-12-25T22:44:02Z",
+      "author_type": "Bot",
+      "legacy_marker_count": 1,
+      "execution_marker_count": 1,
+      "markers": [
+        {
+          "version": 1,
+          "repo_id": "1036865607",
+          "repository": "github/gh-aw",
+          "run_id": "51857466239",
+          "run_attempt": "1",
+          "run_url": "https://github.com/github/gh-aw/actions/runs/51857466239",
+          "job_key": "safe_outputs",
+          "check_run_id": "160329962566",
+          "aw_workflow_id": "daily-go-test-parallelizer",
+          "parse_error": false
+        }
+      ],
+      "has_body": true
+    },
+    {
+      "kind": "pr",
+      "number": 93253,
+      "created_at": "2026-12-25T22:00:40Z",
+      "author_type": "Bot",
+      "legacy_marker_count": 1,
+      "execution_marker_count": 1,
+      "markers": [
+        {
+          "version": 1,
+          "repo_id": "1036865607",
+          "repository": "github/gh-aw",
+          "run_id": "51852932809",
+          "run_attempt": "1",
+          "run_url": "https://github.com/github/gh-aw/actions/runs/51852932809",
+          "job_key": "safe_outputs",
+          "check_run_id": "160313839004",
+          "aw_workflow_id": "duplicate-code-detector",
+          "parse_error": false
+        }
+      ],
+      "has_body": true
+    }
+  ],
+  "job_join": [
+    {
+      "kind": "issue",
+      "number": 93519,
+      "m": {
+        "version": 1,
+        "repo_id": "1036865607",
+        "repository": "github/gh-aw",
+        "run_id": "52022947379",
+        "run_attempt": "1",
+        "run_url": "https://github.com/github/gh-aw/actions/runs/52022947379",
+        "job_key": "safe_outputs",
+        "check_run_id": "160861404540",
+        "aw_workflow_id": "agent-job-health",
+        "parse_error": false
+      },
+      "listing_total": 9,
+      "listing_rows": 9,
+      "match_count": 1,
+      "status": "resolved",
+      "job": [
+        {
+          "id": 160861404540,
+          "run_id": 52022947379,
+          "run_attempt": 1,
+          "check_run_url": "https://api.github.com/repos/github/gh-aw/check-runs/160861404540",
+          "conclusion": "success",
+          "started_at": "2026-12-26T23:38:43Z",
+          "completed_at": "2026-12-26T23:39:06Z"
+        }
+      ],
+      "same_display_name_count": 1
+    },
+    {
+      "kind": "issue",
+      "number": 93518,
+      "m": {
+        "version": 1,
+        "repo_id": "1036865607",
+        "repository": "github/gh-aw",
+        "run_id": "52025615206",
+        "run_attempt": "1",
+        "run_url": "https://github.com/github/gh-aw/actions/runs/52025615206",
+        "job_key": "safe_outputs",
+        "check_run_id": "160861595030",
+        "aw_workflow_id": "daily-security-red-team",
+        "parse_error": false
+      },
+      "listing_total": 10,
+      "listing_rows": 10,
+      "match_count": 1,
+      "status": "resolved",
+      "job": [
+        {
+          "id": 160861595030,
+          "run_id": 52025615206,
+          "run_attempt": 1,
+          "check_run_url": "https://api.github.com/repos/github/gh-aw/check-runs/160861595030",
+          "conclusion": "success",
+          "started_at": "2026-12-26T23:39:16Z",
+          "completed_at": "2026-12-26T23:40:10Z"
+        }
+      ],
+      "same_display_name_count": 1
+    },
+    {
+      "kind": "issue",
+      "number": 93513,
+      "m": {
+        "version": 1,
+        "repo_id": "1036865607",
+        "repository": "github/gh-aw",
+        "run_id": "52025797123",
+        "run_attempt": "1",
+        "run_url": "https://github.com/github/gh-aw/actions/runs/52025797123",
+        "job_key": "safe_outputs",
+        "check_run_id": "160861827264",
+        "aw_workflow_id": "smoke-work-queue-worker",
+        "parse_error": false
+      },
+      "listing_total": 5,
+      "listing_rows": 5,
+      "match_count": 1,
+      "status": "resolved",
+      "job": [
+        {
+          "id": 160861827264,
+          "run_id": 52025797123,
+          "run_attempt": 1,
+          "check_run_url": "https://api.github.com/repos/github/gh-aw/check-runs/160861827264",
+          "conclusion": "success",
+          "started_at": "2026-12-26T23:39:57Z",
+          "completed_at": "2026-12-26T23:40:51Z"
+        }
+      ],
+      "same_display_name_count": 1
+    },
+    {
+      "kind": "issue",
+      "number": 93507,
+      "m": {
+        "version": 1,
+        "repo_id": "1036865607",
+        "repository": "github/gh-aw",
+        "run_id": "52007148633",
+        "run_attempt": "1",
+        "run_url": "https://github.com/github/gh-aw/actions/runs/52007148633",
+        "job_key": "safe_outputs",
+        "check_run_id": "160807878286",
+        "aw_workflow_id": "daily-safe-output-optimizer",
+        "parse_error": false
+      },
+      "listing_total": 10,
+      "listing_rows": 10,
+      "match_count": 1,
+      "status": "resolved",
+      "job": [
+        {
+          "id": 160807878286,
+          "run_id": 52007148633,
+          "run_attempt": 1,
+          "check_run_url": "https://api.github.com/repos/github/gh-aw/check-runs/160807878286",
+          "conclusion": "success",
+          "started_at": "2026-12-26T21:12:26Z",
+          "completed_at": "2026-12-26T21:13:25Z"
+        }
+      ],
+      "same_display_name_count": 1
+    },
+    {
+      "kind": "issue",
+      "number": 93505,
+      "m": {
+        "version": 1,
+        "repo_id": "1036865607",
+        "repository": "github/gh-aw",
+        "run_id": "52007161751",
+        "run_attempt": "1",
+        "run_url": "https://github.com/github/gh-aw/actions/runs/52007161751",
+        "job_key": "safe_outputs",
+        "check_run_id": "160804329533",
+        "aw_workflow_id": "daily-performance-summary",
+        "parse_error": false
+      },
+      "listing_total": 9,
+      "listing_rows": 9,
+      "match_count": 1,
+      "status": "resolved",
+      "job": [
+        {
+          "id": 160804329533,
+          "run_id": 52007161751,
+          "run_attempt": 1,
+          "check_run_url": "https://api.github.com/repos/github/gh-aw/check-runs/160804329533",
+          "conclusion": "success",
+          "started_at": "2026-12-26T21:03:05Z",
+          "completed_at": "2026-12-26T21:03:46Z"
+        }
+      ],
+      "same_display_name_count": 1
+    },
+    {
+      "kind": "issue",
+      "number": 93498,
+      "m": {
+        "version": 1,
+        "repo_id": "1036865607",
+        "repository": "github/gh-aw",
+        "run_id": "52002631524",
+        "run_attempt": "1",
+        "run_url": "https://github.com/github/gh-aw/actions/runs/52002631524",
+        "job_key": "safe_outputs",
+        "check_run_id": "160790854306",
+        "aw_workflow_id": "lockfile-stats",
+        "parse_error": false
+      },
+      "listing_total": 7,
+      "listing_rows": 7,
+      "match_count": 1,
+      "status": "resolved",
+      "job": [
+        {
+          "id": 160790854306,
+          "run_id": 52002631524,
+          "run_attempt": 1,
+          "check_run_url": "https://api.github.com/repos/github/gh-aw/check-runs/160790854306",
+          "conclusion": "success",
+          "started_at": "2026-12-26T20:27:00Z",
+          "completed_at": "2026-12-26T20:27:51Z"
+        }
+      ],
+      "same_display_name_count": 1
+    },
+    {
+      "kind": "issue",
+      "number": 93497,
+      "m": {
+        "version": 1,
+        "repo_id": "1036865607",
+        "repository": "github/gh-aw",
+        "run_id": "52000102070",
+        "run_attempt": "1",
+        "run_url": "https://github.com/github/gh-aw/actions/runs/52000102070",
+        "job_key": "safe_outputs",
+        "check_run_id": "160782968644",
+        "aw_workflow_id": "daily-graft-intelligence",
+        "parse_error": false
+      },
+      "listing_total": 8,
+      "listing_rows": 8,
+      "match_count": 1,
+      "status": "resolved",
+      "job": [
+        {
+          "id": 160782968644,
+          "run_id": 52000102070,
+          "run_attempt": 1,
+          "check_run_url": "https://api.github.com/repos/github/gh-aw/check-runs/160782968644",
+          "conclusion": "success",
+          "started_at": "2026-12-26T20:06:33Z",
+          "completed_at": "2026-12-26T20:07:26Z"
+        }
+      ],
+      "same_display_name_count": 1
+    },
+    {
+      "kind": "issue",
+      "number": 93495,
+      "m": {
+        "version": 1,
+        "repo_id": "1036865607",
+        "repository": "github/gh-aw",
+        "run_id": "52005141837",
+        "run_attempt": "1",
+        "run_url": "https://github.com/github/gh-aw/actions/runs/52005141837",
+        "job_key": "safe_outputs",
+        "check_run_id": "160796312124",
+        "aw_workflow_id": "smoke-work-queue-worker",
+        "parse_error": false
+      },
+      "listing_total": 5,
+      "listing_rows": 5,
+      "match_count": 1,
+      "status": "resolved",
+      "job": [
+        {
+          "id": 160796312124,
+          "run_id": 52005141837,
+          "run_attempt": 1,
+          "check_run_url": "https://api.github.com/repos/github/gh-aw/check-runs/160796312124",
+          "conclusion": "success",
+          "started_at": "2026-12-26T20:41:35Z",
+          "completed_at": "2026-12-26T20:42:14Z"
+        }
+      ],
+      "same_display_name_count": 1
+    },
+    {
+      "kind": "issue",
+      "number": 93493,
+      "m": {
+        "version": 1,
+        "repo_id": "1036865607",
+        "repository": "github/gh-aw",
+        "run_id": "51998057553",
+        "run_attempt": "1",
+        "run_url": "https://github.com/github/gh-aw/actions/runs/51998057553",
+        "job_key": "safe_outputs",
+        "check_run_id": "160772912206",
+        "aw_workflow_id": "smoke-work-queue-worker",
+        "parse_error": false
+      },
+      "listing_total": 5,
+      "listing_rows": 5,
+      "match_count": 1,
+      "status": "resolved",
+      "job": [
+        {
+          "id": 160772912206,
+          "run_id": 51998057553,
+          "run_attempt": 1,
+          "check_run_url": "https://api.github.com/repos/github/gh-aw/check-runs/160772912206",
+          "conclusion": "success",
+          "started_at": "2026-12-26T19:39:54Z",
+          "completed_at": "2026-12-26T19:41:32Z"
+        }
+      ],
+      "same_display_name_count": 1
+    },
+    {
+      "kind": "pr",
+      "number": 93514,
+      "m": {
+        "version": 1,
+        "repo_id": "1036865607",
+        "repository": "github/gh-aw",
+        "run_id": "52013589202",
+        "run_attempt": "1",
+        "run_url": "https://github.com/github/gh-aw/actions/runs/52013589202",
+        "job_key": "safe_outputs",
+        "check_run_id": "160825333274",
+        "aw_workflow_id": "duplicate-code-detector",
+        "parse_error": false
+      },
+      "listing_total": 7,
+      "listing_rows": 7,
+      "match_count": 1,
+      "status": "resolved",
+      "job": [
+        {
+          "id": 160825333274,
+          "run_id": 52013589202,
+          "run_attempt": 1,
+          "check_run_url": "https://api.github.com/repos/github/gh-aw/check-runs/160825333274",
+          "conclusion": "success",
+          "started_at": "2026-12-26T21:59:45Z",
+          "completed_at": "2026-12-26T22:00:43Z"
+        }
+      ],
+      "same_display_name_count": 1
+    },
+    {
+      "kind": "pr",
+      "number": 93484,
+      "m": {
+        "version": 1,
+        "repo_id": "1036865607",
+        "repository": "github/gh-aw",
+        "run_id": "51991708094",
+        "run_attempt": "1",
+        "run_url": "https://github.com/github/gh-aw/actions/runs/51991708094",
+        "job_key": "safe_outputs",
+        "check_run_id": "160754411816",
+        "aw_workflow_id": "daily-safe-output-integrator",
+        "parse_error": false
+      },
+      "listing_total": 8,
+      "listing_rows": 8,
+      "match_count": 1,
+      "status": "resolved",
+      "job": [
+        {
+          "id": 160754411816,
+          "run_id": 51991708094,
+          "run_attempt": 1,
+          "check_run_url": "https://api.github.com/repos/github/gh-aw/check-runs/160754411816",
+          "conclusion": "success",
+          "started_at": "2026-12-26T18:51:46Z",
+          "completed_at": "2026-12-26T18:53:12Z"
+        }
+      ],
+      "same_display_name_count": 1
+    },
+    {
+      "kind": "pr",
+      "number": 93463,
+      "m": {
+        "version": 1,
+        "repo_id": "1036865607",
+        "repository": "github/gh-aw",
+        "run_id": "51976549616",
+        "run_attempt": "1",
+        "run_url": "https://github.com/github/gh-aw/actions/runs/51976549616",
+        "job_key": "safe_outputs",
+        "check_run_id": "160705582344",
+        "aw_workflow_id": "code-scanning-fixer-worker",
+        "parse_error": false
+      },
+      "listing_total": 7,
+      "listing_rows": 7,
+      "match_count": 1,
+      "status": "resolved",
+      "job": [
+        {
+          "id": 160705582344,
+          "run_id": 51976549616,
+          "run_attempt": 1,
+          "check_run_url": "https://api.github.com/repos/github/gh-aw/check-runs/160705582344",
+          "conclusion": "success",
+          "started_at": "2026-12-26T16:44:33Z",
+          "completed_at": "2026-12-26T16:45:59Z"
+        }
+      ],
+      "same_display_name_count": 1
+    },
+    {
+      "kind": "pr",
+      "number": 93440,
+      "m": {
+        "version": 1,
+        "repo_id": "1036865607",
+        "repository": "github/gh-aw",
+        "run_id": "51953756427",
+        "run_attempt": "1",
+        "run_url": "https://github.com/github/gh-aw/actions/runs/51953756427",
+        "job_key": "safe_outputs",
+        "check_run_id": "160635326650",
+        "aw_workflow_id": "developer-docs-consolidator",
+        "parse_error": false
+      },
+      "listing_total": 10,
+      "listing_rows": 10,
+      "match_count": 1,
+      "status": "resolved",
+      "job": [
+        {
+          "id": 160635326650,
+          "run_id": 51953756427,
+          "run_attempt": 1,
+          "check_run_url": "https://api.github.com/repos/github/gh-aw/check-runs/160635326650",
+          "conclusion": "success",
+          "started_at": "2026-12-26T13:33:52Z",
+          "completed_at": "2026-12-26T13:34:44Z"
+        }
+      ],
+      "same_display_name_count": 1
+    },
+    {
+      "kind": "pr",
+      "number": 93411,
+      "m": {
+        "version": 1,
+        "repo_id": "1036865607",
+        "repository": "github/gh-aw",
+        "run_id": "51940686206",
+        "run_attempt": "1",
+        "run_url": "https://github.com/github/gh-aw/actions/runs/51940686206",
+        "job_key": "safe_outputs",
+        "check_run_id": "160596615404",
+        "aw_workflow_id": "spec-enforcer",
+        "parse_error": false
+      },
+      "listing_total": 10,
+      "listing_rows": 10,
+      "match_count": 1,
+      "status": "resolved",
+      "job": [
+        {
+          "id": 160596615404,
+          "run_id": 51940686206,
+          "run_attempt": 1,
+          "check_run_url": "https://api.github.com/repos/github/gh-aw/check-runs/160596615404",
+          "conclusion": "success",
+          "started_at": "2026-12-26T11:42:24Z",
+          "completed_at": "2026-12-26T11:43:14Z"
+        }
+      ],
+      "same_display_name_count": 1
+    },
+    {
+      "kind": "pr",
+      "number": 93394,
+      "m": {
+        "version": 1,
+        "repo_id": "1036865607",
+        "repository": "github/gh-aw",
+        "run_id": "51925912726",
+        "run_attempt": "1",
+        "run_url": "https://github.com/github/gh-aw/actions/runs/51925912726",
+        "job_key": "safe_outputs",
+        "check_run_id": "160547387023",
+        "aw_workflow_id": "daily-tlc-test-expert",
+        "parse_error": false
+      },
+      "listing_total": 9,
+      "listing_rows": 9,
+      "match_count": 1,
+      "status": "resolved",
+      "job": [
+        {
+          "id": 160547387023,
+          "run_id": 51925912726,
+          "run_attempt": 1,
+          "check_run_url": "https://api.github.com/repos/github/gh-aw/check-runs/160547387023",
+          "conclusion": "success",
+          "started_at": "2026-12-26T09:17:29Z",
+          "completed_at": "2026-12-26T09:18:54Z"
+        }
+      ],
+      "same_display_name_count": 1
+    },
+    {
+      "kind": "pr",
+      "number": 93388,
+      "m": {
+        "version": 1,
+        "repo_id": "1036865607",
+        "repository": "github/gh-aw",
+        "run_id": "51922860113",
+        "run_attempt": "1",
+        "run_url": "https://github.com/github/gh-aw/actions/runs/51922860113",
+        "job_key": "safe_outputs",
+        "check_run_id": "160536582558",
+        "aw_workflow_id": "code-scanning-fixer-worker",
+        "parse_error": false
+      },
+      "listing_total": 7,
+      "listing_rows": 7,
+      "match_count": 1,
+      "status": "resolved",
+      "job": [
+        {
+          "id": 160536582558,
+          "run_id": 51922860113,
+          "run_attempt": 1,
+          "check_run_url": "https://api.github.com/repos/github/gh-aw/check-runs/160536582558",
+          "conclusion": "success",
+          "started_at": "2026-12-26T08:45:36Z",
+          "completed_at": "2026-12-26T08:47:17Z"
+        }
+      ],
+      "same_display_name_count": 1
+    },
+    {
+      "kind": "pr",
+      "number": 93380,
+      "m": {
+        "version": 1,
+        "repo_id": "1036865607",
+        "repository": "github/gh-aw",
+        "run_id": "51921804467",
+        "run_attempt": "1",
+        "run_url": "https://github.com/github/gh-aw/actions/runs/51921804467",
+        "job_key": "safe_outputs",
+        "check_run_id": "160534108212",
+        "aw_workflow_id": "instructions-janitor",
+        "parse_error": false
+      },
+      "listing_total": 9,
+      "listing_rows": 9,
+      "match_count": 1,
+      "status": "resolved",
+      "job": [
+        {
+          "id": 160534108212,
+          "run_id": 51921804467,
+          "run_attempt": 1,
+          "check_run_url": "https://api.github.com/repos/github/gh-aw/check-runs/160534108212",
+          "conclusion": "success",
+          "started_at": "2026-12-26T08:38:18Z",
+          "completed_at": "2026-12-26T08:39:07Z"
+        }
+      ],
+      "same_display_name_count": 1
+    },
+    {
+      "kind": "pr",
+      "number": 93350,
+      "m": {
+        "version": 1,
+        "repo_id": "1036865607",
+        "repository": "github/gh-aw",
+        "run_id": "51904165631",
+        "run_attempt": "1",
+        "run_url": "https://github.com/github/gh-aw/actions/runs/51904165631",
+        "job_key": "safe_outputs",
+        "check_run_id": "160476514205",
+        "aw_workflow_id": "daily-safe-outputs-conformance",
+        "parse_error": false
+      },
+      "listing_total": 8,
+      "listing_rows": 8,
+      "match_count": 1,
+      "status": "resolved",
+      "job": [
+        {
+          "id": 160476514205,
+          "run_id": 51904165631,
+          "run_attempt": 1,
+          "check_run_url": "https://api.github.com/repos/github/gh-aw/check-runs/160476514205",
+          "conclusion": "success",
+          "started_at": "2026-12-26T05:46:17Z",
+          "completed_at": "2026-12-26T05:47:16Z"
+        }
+      ],
+      "same_display_name_count": 1
+    },
+    {
+      "kind": "pr",
+      "number": 93344,
+      "m": {
+        "version": 1,
+        "repo_id": "1036865607",
+        "repository": "github/gh-aw",
+        "run_id": "51901642698",
+        "run_attempt": "1",
+        "run_url": "https://github.com/github/gh-aw/actions/runs/51901642698",
+        "job_key": "safe_outputs",
+        "check_run_id": "160469343607",
+        "aw_workflow_id": "daily-documentation-diagram",
+        "parse_error": false
+      },
+      "listing_total": 9,
+      "listing_rows": 9,
+      "match_count": 1,
+      "status": "resolved",
+      "job": [
+        {
+          "id": 160469343607,
+          "run_id": 51901642698,
+          "run_attempt": 1,
+          "check_run_url": "https://api.github.com/repos/github/gh-aw/check-runs/160469343607",
+          "conclusion": "success",
+          "started_at": "2026-12-26T05:24:26Z",
+          "completed_at": "2026-12-26T05:25:40Z"
+        }
+      ],
+      "same_display_name_count": 1
+    },
+    {
+      "kind": "pr",
+      "number": 93319,
+      "m": {
+        "version": 1,
+        "repo_id": "1036865607",
+        "repository": "github/gh-aw",
+        "run_id": "51891987630",
+        "run_attempt": "1",
+        "run_url": "https://github.com/github/gh-aw/actions/runs/51891987630",
+        "job_key": "safe_outputs",
+        "check_run_id": "160438510462",
+        "aw_workflow_id": "sergo",
+        "parse_error": false
+      },
+      "listing_total": 9,
+      "listing_rows": 9,
+      "match_count": 1,
+      "status": "resolved",
+      "job": [
+        {
+          "id": 160438510462,
+          "run_id": 51891987630,
+          "run_attempt": 1,
+          "check_run_url": "https://api.github.com/repos/github/gh-aw/check-runs/160438510462",
+          "conclusion": "success",
+          "started_at": "2026-12-26T03:52:28Z",
+          "completed_at": "2026-12-26T03:53:32Z"
+        }
+      ],
+      "same_display_name_count": 1
+    },
+    {
+      "kind": "pr",
+      "number": 93302,
+      "m": {
+        "version": 1,
+        "repo_id": "1036865607",
+        "repository": "github/gh-aw",
+        "run_id": "51886638298",
+        "run_attempt": "1",
+        "run_url": "https://github.com/github/gh-aw/actions/runs/51886638298",
+        "job_key": "safe_outputs",
+        "check_run_id": "160423082316",
+        "aw_workflow_id": "update-astro",
+        "parse_error": false
+      },
+      "listing_total": 10,
+      "listing_rows": 10,
+      "match_count": 1,
+      "status": "resolved",
+      "job": [
+        {
+          "id": 160423082316,
+          "run_id": 51886638298,
+          "run_attempt": 1,
+          "check_run_url": "https://api.github.com/repos/github/gh-aw/check-runs/160423082316",
+          "conclusion": "success",
+          "started_at": "2026-12-26T03:07:20Z",
+          "completed_at": "2026-12-26T03:08:11Z"
+        }
+      ],
+      "same_display_name_count": 1
+    },
+    {
+      "kind": "pr",
+      "number": 93284,
+      "m": {
+        "version": 1,
+        "repo_id": "1036865607",
+        "repository": "github/gh-aw",
+        "run_id": "51873094595",
+        "run_attempt": "1",
+        "run_url": "https://github.com/github/gh-aw/actions/runs/51873094595",
+        "job_key": "safe_outputs",
+        "check_run_id": "160376867020",
+        "aw_workflow_id": "code-scanning-fixer-worker",
+        "parse_error": false
+      },
+      "listing_total": 7,
+      "listing_rows": 7,
+      "match_count": 1,
+      "status": "resolved",
+      "job": [
+        {
+          "id": 160376867020,
+          "run_id": 51873094595,
+          "run_attempt": 1,
+          "check_run_url": "https://api.github.com/repos/github/gh-aw/check-runs/160376867020",
+          "conclusion": "success",
+          "started_at": "2026-12-26T00:54:09Z",
+          "completed_at": "2026-12-26T00:55:36Z"
+        }
+      ],
+      "same_display_name_count": 1
+    },
+    {
+      "kind": "pr",
+      "number": 93257,
+      "m": {
+        "version": 1,
+        "repo_id": "1036865607",
+        "repository": "github/gh-aw",
+        "run_id": "51857466239",
+        "run_attempt": "1",
+        "run_url": "https://github.com/github/gh-aw/actions/runs/51857466239",
+        "job_key": "safe_outputs",
+        "check_run_id": "160329962566",
+        "aw_workflow_id": "daily-go-test-parallelizer",
+        "parse_error": false
+      },
+      "listing_total": 9,
+      "listing_rows": 9,
+      "match_count": 1,
+      "status": "resolved",
+      "job": [
+        {
+          "id": 160329962566,
+          "run_id": 51857466239,
+          "run_attempt": 1,
+          "check_run_url": "https://api.github.com/repos/github/gh-aw/check-runs/160329962566",
+          "conclusion": "success",
+          "started_at": "2026-12-25T22:43:25Z",
+          "completed_at": "2026-12-25T22:44:18Z"
+        }
+      ],
+      "same_display_name_count": 1
+    },
+    {
+      "kind": "pr",
+      "number": 93253,
+      "m": {
+        "version": 1,
+        "repo_id": "1036865607",
+        "repository": "github/gh-aw",
+        "run_id": "51852932809",
+        "run_attempt": "1",
+        "run_url": "https://github.com/github/gh-aw/actions/runs/51852932809",
+        "job_key": "safe_outputs",
+        "check_run_id": "160313839004",
+        "aw_workflow_id": "duplicate-code-detector",
+        "parse_error": false
+      },
+      "listing_total": 7,
+      "listing_rows": 7,
+      "match_count": 1,
+      "status": "resolved",
+      "job": [
+        {
+          "id": 160313839004,
+          "run_id": 51852932809,
+          "run_attempt": 1,
+          "check_run_url": "https://api.github.com/repos/github/gh-aw/check-runs/160313839004",
+          "conclusion": "success",
+          "started_at": "2026-12-25T21:59:59Z",
+          "completed_at": "2026-12-25T22:00:56Z"
+        }
+      ],
+      "same_display_name_count": 1
+    }
+  ],
+  "direct": [
+    {
+      "kind": "issue",
+      "number": 93519,
+      "created_at": "2026-12-26T23:39:00Z",
+      "updated_at": "2026-12-26T23:39:00Z",
+      "matching_marker": true,
+      "createdWithinJob": true,
+      "updatedWithinJob": true,
+      "updateAtOrAfterJobStart": true,
+      "jobStart": "2026-12-26T23:38:43Z",
+      "jobEnd": "2026-12-26T23:39:06Z"
+    },
+    {
+      "kind": "issue",
+      "number": 93518,
+      "created_at": "2026-12-26T23:34:20Z",
+      "updated_at": "2026-12-26T23:39:53Z",
+      "matching_marker": true,
+      "createdWithinJob": false,
+      "updatedWithinJob": true,
+      "updateAtOrAfterJobStart": true,
+      "jobStart": "2026-12-26T23:39:16Z",
+      "jobEnd": "2026-12-26T23:40:10Z"
+    },
+    {
+      "kind": "issue",
+      "number": 93513,
+      "created_at": "2026-12-26T21:39:47Z",
+      "updated_at": "2026-12-26T23:40:35Z",
+      "matching_marker": true,
+      "createdWithinJob": false,
+      "updatedWithinJob": true,
+      "updateAtOrAfterJobStart": true,
+      "jobStart": "2026-12-26T23:39:57Z",
+      "jobEnd": "2026-12-26T23:40:51Z"
+    },
+    {
+      "kind": "issue",
+      "number": 93507,
+      "created_at": "2026-12-26T21:13:09Z",
+      "updated_at": "2026-12-26T21:31:44Z",
+      "matching_marker": true,
+      "createdWithinJob": true,
+      "updatedWithinJob": false,
+      "updateAtOrAfterJobStart": true,
+      "jobStart": "2026-12-26T21:12:26Z",
+      "jobEnd": "2026-12-26T21:13:25Z"
+    },
+    {
+      "kind": "issue",
+      "number": 93505,
+      "created_at": "2026-12-26T20:43:55Z",
+      "updated_at": "2026-12-26T21:03:32Z",
+      "matching_marker": true,
+      "createdWithinJob": false,
+      "updatedWithinJob": true,
+      "updateAtOrAfterJobStart": true,
+      "jobStart": "2026-12-26T21:03:05Z",
+      "jobEnd": "2026-12-26T21:03:46Z"
+    },
+    {
+      "kind": "issue",
+      "number": 93498,
+      "created_at": "2026-12-26T20:13:41Z",
+      "updated_at": "2026-12-26T20:27:35Z",
+      "matching_marker": true,
+      "createdWithinJob": false,
+      "updatedWithinJob": true,
+      "updateAtOrAfterJobStart": true,
+      "jobStart": "2026-12-26T20:27:00Z",
+      "jobEnd": "2026-12-26T20:27:51Z"
+    },
+    {
+      "kind": "issue",
+      "number": 93497,
+      "created_at": "2026-12-26T20:06:56Z",
+      "updated_at": "2026-12-26T20:06:56Z",
+      "matching_marker": true,
+      "createdWithinJob": true,
+      "updatedWithinJob": true,
+      "updateAtOrAfterJobStart": true,
+      "jobStart": "2026-12-26T20:06:33Z",
+      "jobEnd": "2026-12-26T20:07:26Z"
+    },
+    {
+      "kind": "issue",
+      "number": 93495,
+      "created_at": "2026-12-26T19:41:21Z",
+      "updated_at": "2026-12-26T20:42:02Z",
+      "matching_marker": true,
+      "createdWithinJob": false,
+      "updatedWithinJob": true,
+      "updateAtOrAfterJobStart": true,
+      "jobStart": "2026-12-26T20:41:35Z",
+      "jobEnd": "2026-12-26T20:42:14Z"
+    },
+    {
+      "kind": "issue",
+      "number": 93493,
+      "created_at": "2026-12-26T19:41:12Z",
+      "updated_at": "2026-12-26T19:41:24Z",
+      "matching_marker": true,
+      "createdWithinJob": true,
+      "updatedWithinJob": true,
+      "updateAtOrAfterJobStart": true,
+      "jobStart": "2026-12-26T19:39:54Z",
+      "jobEnd": "2026-12-26T19:41:32Z"
+    },
+    {
+      "kind": "pr",
+      "number": 93514,
+      "created_at": "2026-12-26T22:00:26Z",
+      "updated_at": "2026-12-26T22:00:27Z",
+      "matching_marker": true,
+      "createdWithinJob": true,
+      "updatedWithinJob": true,
+      "updateAtOrAfterJobStart": true,
+      "jobStart": "2026-12-26T21:59:45Z",
+      "jobEnd": "2026-12-26T22:00:43Z"
+    },
+    {
+      "kind": "pr",
+      "number": 93484,
+      "created_at": "2026-12-26T18:52:32Z",
+      "updated_at": "2026-12-26T19:03:04Z",
+      "matching_marker": true,
+      "createdWithinJob": true,
+      "updatedWithinJob": false,
+      "updateAtOrAfterJobStart": true,
+      "jobStart": "2026-12-26T18:51:46Z",
+      "jobEnd": "2026-12-26T18:53:12Z"
+    },
+    {
+      "kind": "pr",
+      "number": 93463,
+      "created_at": "2026-12-26T16:45:17Z",
+      "updated_at": "2026-12-26T16:59:41Z",
+      "matching_marker": true,
+      "createdWithinJob": true,
+      "updatedWithinJob": false,
+      "updateAtOrAfterJobStart": true,
+      "jobStart": "2026-12-26T16:44:33Z",
+      "jobEnd": "2026-12-26T16:45:59Z"
+    },
+    {
+      "kind": "pr",
+      "number": 93440,
+      "created_at": "2026-12-26T13:34:29Z",
+      "updated_at": "2026-12-26T13:42:47Z",
+      "matching_marker": true,
+      "createdWithinJob": true,
+      "updatedWithinJob": false,
+      "updateAtOrAfterJobStart": true,
+      "jobStart": "2026-12-26T13:33:52Z",
+      "jobEnd": "2026-12-26T13:34:44Z"
+    },
+    {
+      "kind": "pr",
+      "number": 93411,
+      "created_at": "2026-12-26T11:43:00Z",
+      "updated_at": "2026-12-26T13:14:40Z",
+      "matching_marker": true,
+      "createdWithinJob": true,
+      "updatedWithinJob": false,
+      "updateAtOrAfterJobStart": true,
+      "jobStart": "2026-12-26T11:42:24Z",
+      "jobEnd": "2026-12-26T11:43:14Z"
+    },
+    {
+      "kind": "pr",
+      "number": 93394,
+      "created_at": "2026-12-26T09:18:20Z",
+      "updated_at": "2026-12-26T09:18:22Z",
+      "matching_marker": true,
+      "createdWithinJob": true,
+      "updatedWithinJob": true,
+      "updateAtOrAfterJobStart": true,
+      "jobStart": "2026-12-26T09:17:29Z",
+      "jobEnd": "2026-12-26T09:18:54Z"
+    },
+    {
+      "kind": "pr",
+      "number": 93388,
+      "created_at": "2026-12-26T08:46:36Z",
+      "updated_at": "2026-12-26T08:56:03Z",
+      "matching_marker": true,
+      "createdWithinJob": true,
+      "updatedWithinJob": false,
+      "updateAtOrAfterJobStart": true,
+      "jobStart": "2026-12-26T08:45:36Z",
+      "jobEnd": "2026-12-26T08:47:17Z"
+    },
+    {
+      "kind": "pr",
+      "number": 93380,
+      "created_at": "2026-12-26T08:38:52Z",
+      "updated_at": "2026-12-26T10:02:49Z",
+      "matching_marker": true,
+      "createdWithinJob": true,
+      "updatedWithinJob": false,
+      "updateAtOrAfterJobStart": true,
+      "jobStart": "2026-12-26T08:38:18Z",
+      "jobEnd": "2026-12-26T08:39:07Z"
+    },
+    {
+      "kind": "pr",
+      "number": 93350,
+      "created_at": "2026-12-26T05:46:59Z",
+      "updated_at": "2026-12-27T06:42:09Z",
+      "matching_marker": true,
+      "createdWithinJob": true,
+      "updatedWithinJob": false,
+      "updateAtOrAfterJobStart": true,
+      "jobStart": "2026-12-26T05:46:17Z",
+      "jobEnd": "2026-12-26T05:47:16Z"
+    },
+    {
+      "kind": "pr",
+      "number": 93344,
+      "created_at": "2026-12-26T05:25:10Z",
+      "updated_at": "2026-12-26T05:25:12Z",
+      "matching_marker": true,
+      "createdWithinJob": true,
+      "updatedWithinJob": true,
+      "updateAtOrAfterJobStart": true,
+      "jobStart": "2026-12-26T05:24:26Z",
+      "jobEnd": "2026-12-26T05:25:40Z"
+    },
+    {
+      "kind": "pr",
+      "number": 93319,
+      "created_at": "2026-12-26T03:53:12Z",
+      "updated_at": "2026-12-26T03:53:13Z",
+      "matching_marker": true,
+      "createdWithinJob": true,
+      "updatedWithinJob": true,
+      "updateAtOrAfterJobStart": true,
+      "jobStart": "2026-12-26T03:52:28Z",
+      "jobEnd": "2026-12-26T03:53:32Z"
+    },
+    {
+      "kind": "pr",
+      "number": 93302,
+      "created_at": "2026-12-26T03:07:55Z",
+      "updated_at": "2026-12-26T05:49:38Z",
+      "matching_marker": true,
+      "createdWithinJob": true,
+      "updatedWithinJob": false,
+      "updateAtOrAfterJobStart": true,
+      "jobStart": "2026-12-26T03:07:20Z",
+      "jobEnd": "2026-12-26T03:08:11Z"
+    },
+    {
+      "kind": "pr",
+      "number": 93284,
+      "created_at": "2026-12-26T00:54:55Z",
+      "updated_at": "2026-12-26T01:02:43Z",
+      "matching_marker": true,
+      "createdWithinJob": true,
+      "updatedWithinJob": false,
+      "updateAtOrAfterJobStart": true,
+      "jobStart": "2026-12-26T00:54:09Z",
+      "jobEnd": "2026-12-26T00:55:36Z"
+    },
+    {
+      "kind": "pr",
+      "number": 93257,
+      "created_at": "2026-12-25T22:44:02Z",
+      "updated_at": "2026-12-25T22:44:03Z",
+      "matching_marker": true,
+      "createdWithinJob": true,
+      "updatedWithinJob": true,
+      "updateAtOrAfterJobStart": true,
+      "jobStart": "2026-12-25T22:43:25Z",
+      "jobEnd": "2026-12-25T22:44:18Z"
+    },
+    {
+      "kind": "pr",
+      "number": 93253,
+      "created_at": "2026-12-25T22:00:40Z",
+      "updated_at": "2026-12-27T22:40:15Z",
+      "matching_marker": true,
+      "createdWithinJob": true,
+      "updatedWithinJob": false,
+      "updateAtOrAfterJobStart": true,
+      "jobStart": "2026-12-25T21:59:59Z",
+      "jobEnd": "2026-12-25T22:00:56Z"
+    }
+  ]
+}

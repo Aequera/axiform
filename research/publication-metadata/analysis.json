@@ -1,0 +1,21 @@
+{
+  "bot_authored": 34,
+  "by_kind": {
+    "issue": 20,
+    "pr": 20
+  },
+  "created_before_and_updated_within": 5,
+  "created_before_selected_job": 5,
+  "creation_within_selected_job": 19,
+  "direct_marker_matches": 24,
+  "execution_marked": 24,
+  "job_rows_examined": 194,
+  "legacy_marked": 34,
+  "legacy_only": 10,
+  "neither": 6,
+  "records": 40,
+  "repository_identity_matches": 24,
+  "resolved_jobs": 24,
+  "selected_job_success": 24,
+  "update_within_selected_job": 13
+}

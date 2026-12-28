@@ -1,0 +1,58 @@
+{
+  "trial_019": {
+    "primary_cohort": {
+      "distinct_ids": 0,
+      "known_list_results": 4,
+      "nonexpired_artifacts": 0,
+      "observed_runs": 4,
+      "positive_runs": 0,
+      "reported_bytes": 0
+    },
+    "supplementary_cohort": {
+      "distinct_ids": 37,
+      "known_list_results": 30,
+      "nonexpired_artifacts": 37,
+      "observed_runs": 30,
+      "positive_runs": 5,
+      "reported_bytes": 840730110
+    }
+  },
+  "trial_020": {
+    "cohort_A_rows": 60,
+    "cohort_B_rows": 90,
+    "eligible_reruns": 2,
+    "runs": [
+      {
+        "ambiguous_interval": 0,
+        "created_before_latest_attempt": 58,
+        "explicit_attempt_field_count": 0,
+        "latest_attempt": 2,
+        "listed_artifacts": 60,
+        "prior_reported_bytes": 128804290,
+        "repository": "vercel/next.js",
+        "run_id": 52026788026,
+        "unique_reported_interval_counts": {
+          "1": 58,
+          "2": 2
+        },
+        "unknown_interval": 0
+      },
+      {
+        "ambiguous_interval": 0,
+        "created_before_latest_attempt": 58,
+        "explicit_attempt_field_count": 0,
+        "latest_attempt": 3,
+        "listed_artifacts": 60,
+        "prior_reported_bytes": 195596998,
+        "repository": "vercel/next.js",
+        "run_id": 52025252012,
+        "unique_reported_interval_counts": {
+          "1": 56,
+          "2": 2,
+          "3": 2
+        },
+        "unknown_interval": 0
+      }
+    ]
+  }
+}

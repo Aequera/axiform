@@ -5,6 +5,8 @@
 
 Current mission: investigate evidence-aware safety and recoverability of AI-mediated actions across heterogeneous providers. We distinguish verified evidence from assumptions, report negative results, and do not claim a working commercial product or novel discovery before testing against established methods.
 
+The December 27 evening sprint tested native state, effect identity, provenance and cancellation evidence; documented limitations and strong existing baselines rather than asserting a new mechanism. The next research target is authoritative verification of ambiguous effects across providers where ordinary stable receipts are insufficient.
+
 - [Current status](STATUS.md)
 - [Research log](research/RESEARCH_LOG.md) and [branch index](research/README.md)
 - [Roadmap](ROADMAP.md) and [task register](TASKS.md)

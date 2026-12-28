@@ -2,7 +2,7 @@
 
 Current inventory — December 27, 2026
 
-- `research/`: [public index](../research/README.md), results log, and integrated systemic-risk trial 01–05 code.
+- `research/`: [public index](../research/README.md), 25-entry evidence log, integrated systemic-risk trial 01–05 code, seven evening study folders with source manifests, normalized metadata, and local reproducibility fixtures.
 - Other research and continuity prototypes: [preserved branches](../research/README.md). Branch-specific tests and notes must be read before integration.
 - `site/`: earlier landing-page source; a separate `gh-pages` branch exists. Not a claim that this branch is the current hosted website.
 - Earlier Studio and Control implementation, tests, and documentation are retained below. This map is an evidence snapshot, not a release or verification claim.

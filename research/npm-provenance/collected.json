@@ -1,0 +1,162 @@
+[
+  {
+    "attestations_present": true,
+    "attestations_sha256": "8f741b87be2f2607b26ea20debff9445f94b228c6e1546cb7b585e76e5e25264",
+    "attestations_url": "https://registry.npmjs.org/-/npm/v1/attestations/sigstore@5.0.3",
+    "metadata_sha256": "e17c0e6137c4e5cdbee1b7006e3dd9d513e1df0fa9f332fccd5b27291a9c88b6",
+    "package": "sigstore",
+    "statements": [
+      {
+        "cert_uri_exts": [],
+        "dsse_signature_matches_embedded_leaf": null,
+        "invocation_id": null,
+        "payload_sha256": "2d83fb414c16fc3788875c934c3fd0ea072a5057dd389364c26c8963eef53d4a",
+        "predicate": "https://github.com/npm/attestation/tree/main/specs/publish/v0.1",
+        "signatures": 1,
+        "subject_sha512_matches_registry_metadata": true
+      },
+      {
+        "cert_uri_exts": [
+          {
+            "oid": "1.3.6.1.4.1.57264.1.21",
+            "uri": "https://github.com/sigstore/sigstore-js/actions/runs/48388460077/attempts/2"
+          }
+        ],
+        "dsse_signature_matches_embedded_leaf": true,
+        "invocation_id": "https://github.com/sigstore/sigstore-js/actions/runs/48388460077/attempts/2",
+        "leaf_sha256": "e0f3337d6b25025eb4d3775f5d15d1ec50703bef75bf8db6bad2f933ae636a64",
+        "payload_sha256": "9a898866065c17a6f47bb082bbeee580431f6b31c053eb698d5b7cfdf0c7f7e1",
+        "predicate": "https://slsa.dev/provenance/v1",
+        "signatures": 1,
+        "subject_sha512_matches_registry_metadata": true
+      }
+    ],
+    "version": "5.0.3"
+  },
+  {
+    "attestations_present": true,
+    "attestations_sha256": "13cba56bebe1f6473bd2a4c14486e2c7a55f289a7cdc9d8837aa3635f0e1505f",
+    "attestations_url": "https://registry.npmjs.org/-/npm/v1/attestations/@sigstore%2fbundle@5.0.1",
+    "metadata_sha256": "e80cf6dc864b4a5d006e79c5cbfe071f647fc932774dcf032f79eafb98af5f6c",
+    "package": "@sigstore/bundle",
+    "statements": [
+      {
+        "cert_uri_exts": [],
+        "dsse_signature_matches_embedded_leaf": null,
+        "invocation_id": null,
+        "payload_sha256": "31ddd83cccb84654cff5b61b1263a67ef40529f744a1e6686ee97156e3516d10",
+        "predicate": "https://github.com/npm/attestation/tree/main/specs/publish/v0.1",
+        "signatures": 1,
+        "subject_sha512_matches_registry_metadata": true
+      },
+      {
+        "cert_uri_exts": [
+          {
+            "oid": "1.3.6.1.4.1.57264.1.21",
+            "uri": "https://github.com/sigstore/sigstore-js/actions/runs/41940125974/attempts/1"
+          }
+        ],
+        "dsse_signature_matches_embedded_leaf": true,
+        "invocation_id": "https://github.com/sigstore/sigstore-js/actions/runs/41940125974/attempts/1",
+        "leaf_sha256": "308d031be4b8a1b9ef7cbd835929a6e52179879542e12fc577f58b04a403cd89",
+        "payload_sha256": "e692096afcfa05c5d18a5369cdec10c8c66eb1b61975f3f87663866f65e7b616",
+        "predicate": "https://slsa.dev/provenance/v1",
+        "signatures": 1,
+        "subject_sha512_matches_registry_metadata": true
+      }
+    ],
+    "version": "5.0.1"
+  },
+  {
+    "attestations_present": false,
+    "metadata_sha256": "100caa625b630f52211508a089425f744117f9f9fdf4d29869a22fe64eaa3d3a",
+    "package": "@npmcli/arborist",
+    "version": "10.0.5"
+  },
+  {
+    "attestations_present": true,
+    "attestations_sha256": "26a9951d1baec4f013b9d57cdbdb60ad6ba088e40c15245c727b6c716f2b7da3",
+    "attestations_url": "https://registry.npmjs.org/-/npm/v1/attestations/vite@8.4.6",
+    "metadata_sha256": "7efb2935387522a28e50459f32cec567ce686544981849af0bdbd8881e10d4c7",
+    "package": "vite",
+    "statements": [
+      {
+        "cert_uri_exts": [],
+        "dsse_signature_matches_embedded_leaf": null,
+        "invocation_id": null,
+        "payload_sha256": "eaa2ba3dbe3421b8ca1046f54cd2a5d5ab823de49b4b8608e69be9900918d67e",
+        "predicate": "https://github.com/npm/attestation/tree/main/specs/publish/v0.1",
+        "signatures": 1,
+        "subject_sha512_matches_registry_metadata": true
+      },
+      {
+        "cert_uri_exts": [
+          {
+            "oid": "1.3.6.1.4.1.57264.1.21",
+            "uri": "https://github.com/vitejs/vite/actions/runs/51514867098/attempts/1"
+          }
+        ],
+        "dsse_signature_matches_embedded_leaf": true,
+        "invocation_id": "https://github.com/vitejs/vite/actions/runs/51514867098/attempts/1",
+        "leaf_sha256": "f8e96870700f0bc45b565a932c9f6db7416b89a4d02648f38585f51abb8c6154",
+        "payload_sha256": "442914cda8e65a9b1c626564bfba82d20dd166037a0b6ffc9da7e78b332699da",
+        "predicate": "https://slsa.dev/provenance/v1",
+        "signatures": 1,
+        "subject_sha512_matches_registry_metadata": true
+      }
+    ],
+    "version": "8.4.6"
+  },
+  {
+    "attestations_present": true,
+    "attestations_sha256": "ca12027c6d3a7e7907cdd6891daaf2dd4936207495e5cd35ae16b1f0254c2623",
+    "attestations_url": "https://registry.npmjs.org/-/npm/v1/attestations/rollup@5.2.1",
+    "metadata_sha256": "360dc2ee83527395c89d4acc0b5532cbd809f20766a5ac3b85e9ea485602e319",
+    "package": "rollup",
+    "statements": [
+      {
+        "cert_uri_exts": [],
+        "dsse_signature_matches_embedded_leaf": null,
+        "invocation_id": null,
+        "payload_sha256": "c4cb5f5ddde1a75d8b67c864369e8d516bd7e0581d37ccddc3de2325381563f1",
+        "predicate": "https://github.com/npm/attestation/tree/main/specs/publish/v0.1",
+        "signatures": 1,
+        "subject_sha512_matches_registry_metadata": true
+      },
+      {
+        "cert_uri_exts": [
+          {
+            "oid": "1.3.6.1.4.1.57264.1.21",
+            "uri": "https://github.com/rollup/rollup/actions/runs/51136023068/attempts/1"
+          }
+        ],
+        "dsse_signature_matches_embedded_leaf": true,
+        "invocation_id": "https://github.com/rollup/rollup/actions/runs/51136023068/attempts/1",
+        "leaf_sha256": "16a9f4b68e1138fea699a2de3be5988b732509659e3790ed4e5669ddef2ddfc7",
+        "payload_sha256": "eb1fbfed0e9e7904d60caece70c2dfdf34cfd80128270e1df20e76033ad2814c",
+        "predicate": "https://slsa.dev/provenance/v1",
+        "signatures": 1,
+        "subject_sha512_matches_registry_metadata": true
+      }
+    ],
+    "version": "5.2.1"
+  },
+  {
+    "attestations_present": false,
+    "metadata_sha256": "ddfdcc22d583f2eac5ec914d01a07b2530a7b292118aba99f4deb073fc917bfc",
+    "package": "eslint",
+    "version": "10.17.0"
+  },
+  {
+    "attestations_present": false,
+    "metadata_sha256": "ebb44ac60fdb71b71a70c4427690c732ea90bf8b0a598008a47bc0c9b3f9f0cc",
+    "package": "prettier",
+    "version": "3.10.3"
+  },
+  {
+    "attestations_present": false,
+    "metadata_sha256": "263e58e944efd0c1574cd5fde3fee6c2819a162752999d43a4aedf835bdff56a",
+    "package": "typescript",
+    "version": "7.1.2"
+  }
+]

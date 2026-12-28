@@ -1,0 +1,351 @@
+{
+  "repetitions": 4,
+  "rows": [
+    {
+      "apply_status": 0,
+      "effect_after_unknown": {
+        "id": true,
+        "input": {
+          "contents": true,
+          "relative": true
+        },
+        "output": true
+      },
+      "effect_output": {
+        "contents": "{\"id\":\"1234567\"}",
+        "relative": "allowed/1234567.json"
+      },
+      "effect_resource_persisted": true,
+      "init_status": 0,
+      "plan_check_status": [
+        "unknown"
+      ],
+      "plan_status": 0,
+      "precondition_error": false,
+      "rep": 0,
+      "scenario": "safe",
+      "source_input_known": true,
+      "source_output": "1234567",
+      "source_output_unknown": true,
+      "source_resource_persisted": true
+    },
+    {
+      "apply_status": 0,
+      "effect_after_unknown": {
+        "id": true,
+        "input": {
+          "contents": true,
+          "relative": true
+        },
+        "output": true
+      },
+      "effect_output": {
+        "contents": "{\"id\":\"1234567\"}",
+        "relative": "allowed/1234567.json"
+      },
+      "effect_resource_persisted": true,
+      "init_status": 0,
+      "plan_check_status": [
+        "unknown"
+      ],
+      "plan_status": 0,
+      "precondition_error": false,
+      "rep": 1,
+      "scenario": "safe",
+      "source_input_known": true,
+      "source_output": "1234567",
+      "source_output_unknown": true,
+      "source_resource_persisted": true
+    },
+    {
+      "apply_status": 0,
+      "effect_after_unknown": {
+        "id": true,
+        "input": {
+          "contents": true,
+          "relative": true
+        },
+        "output": true
+      },
+      "effect_output": {
+        "contents": "{\"id\":\"1234567\"}",
+        "relative": "allowed/1234567.json"
+      },
+      "effect_resource_persisted": true,
+      "init_status": 0,
+      "plan_check_status": [
+        "unknown"
+      ],
+      "plan_status": 0,
+      "precondition_error": false,
+      "rep": 2,
+      "scenario": "safe",
+      "source_input_known": true,
+      "source_output": "1234567",
+      "source_output_unknown": true,
+      "source_resource_persisted": true
+    },
+    {
+      "apply_status": 0,
+      "effect_after_unknown": {
+        "id": true,
+        "input": {
+          "contents": true,
+          "relative": true
+        },
+        "output": true
+      },
+      "effect_output": {
+        "contents": "{\"id\":\"1234567\"}",
+        "relative": "allowed/1234567.json"
+      },
+      "effect_resource_persisted": true,
+      "init_status": 0,
+      "plan_check_status": [
+        "unknown"
+      ],
+      "plan_status": 0,
+      "precondition_error": false,
+      "rep": 3,
+      "scenario": "safe",
+      "source_input_known": true,
+      "source_output": "1234567",
+      "source_output_unknown": true,
+      "source_resource_persisted": true
+    },
+    {
+      "apply_status": 1,
+      "effect_after_unknown": {
+        "id": true,
+        "input": {
+          "contents": true,
+          "relative": true
+        },
+        "output": true
+      },
+      "effect_resource_persisted": false,
+      "init_status": 0,
+      "plan_check_status": [
+        "unknown"
+      ],
+      "plan_status": 0,
+      "precondition_error": true,
+      "rep": 0,
+      "scenario": "wrong_directory",
+      "source_input_known": true,
+      "source_output": "1234567",
+      "source_output_unknown": true,
+      "source_resource_persisted": true
+    },
+    {
+      "apply_status": 1,
+      "effect_after_unknown": {
+        "id": true,
+        "input": {
+          "contents": true,
+          "relative": true
+        },
+        "output": true
+      },
+      "effect_resource_persisted": false,
+      "init_status": 0,
+      "plan_check_status": [
+        "unknown"
+      ],
+      "plan_status": 0,
+      "precondition_error": true,
+      "rep": 1,
+      "scenario": "wrong_directory",
+      "source_input_known": true,
+      "source_output": "1234567",
+      "source_output_unknown": true,
+      "source_resource_persisted": true
+    },
+    {
+      "apply_status": 1,
+      "effect_after_unknown": {
+        "id": true,
+        "input": {
+          "contents": true,
+          "relative": true
+        },
+        "output": true
+      },
+      "effect_resource_persisted": false,
+      "init_status": 0,
+      "plan_check_status": [
+        "unknown"
+      ],
+      "plan_status": 0,
+      "precondition_error": true,
+      "rep": 2,
+      "scenario": "wrong_directory",
+      "source_input_known": true,
+      "source_output": "1234567",
+      "source_output_unknown": true,
+      "source_resource_persisted": true
+    },
+    {
+      "apply_status": 1,
+      "effect_after_unknown": {
+        "id": true,
+        "input": {
+          "contents": true,
+          "relative": true
+        },
+        "output": true
+      },
+      "effect_resource_persisted": false,
+      "init_status": 0,
+      "plan_check_status": [
+        "unknown"
+      ],
+      "plan_status": 0,
+      "precondition_error": true,
+      "rep": 3,
+      "scenario": "wrong_directory",
+      "source_input_known": true,
+      "source_output": "1234567",
+      "source_output_unknown": true,
+      "source_resource_persisted": true
+    },
+    {
+      "apply_status": 1,
+      "effect_after_unknown": {
+        "id": true,
+        "input": {
+          "contents": true,
+          "relative": true
+        },
+        "output": true
+      },
+      "effect_resource_persisted": false,
+      "init_status": 0,
+      "plan_check_status": [
+        "unknown"
+      ],
+      "plan_status": 0,
+      "precondition_error": true,
+      "rep": 0,
+      "scenario": "invalid_id",
+      "source_input_known": true,
+      "source_output": "0000000",
+      "source_output_unknown": true,
+      "source_resource_persisted": true
+    },
+    {
+      "apply_status": 1,
+      "effect_after_unknown": {
+        "id": true,
+        "input": {
+          "contents": true,
+          "relative": true
+        },
+        "output": true
+      },
+      "effect_resource_persisted": false,
+      "init_status": 0,
+      "plan_check_status": [
+        "unknown"
+      ],
+      "plan_status": 0,
+      "precondition_error": true,
+      "rep": 1,
+      "scenario": "invalid_id",
+      "source_input_known": true,
+      "source_output": "0000000",
+      "source_output_unknown": true,
+      "source_resource_persisted": true
+    },
+    {
+      "apply_status": 1,
+      "effect_after_unknown": {
+        "id": true,
+        "input": {
+          "contents": true,
+          "relative": true
+        },
+        "output": true
+      },
+      "effect_resource_persisted": false,
+      "init_status": 0,
+      "plan_check_status": [
+        "unknown"
+      ],
+      "plan_status": 0,
+      "precondition_error": true,
+      "rep": 2,
+      "scenario": "invalid_id",
+      "source_input_known": true,
+      "source_output": "0000000",
+      "source_output_unknown": true,
+      "source_resource_persisted": true
+    },
+    {
+      "apply_status": 1,
+      "effect_after_unknown": {
+        "id": true,
+        "input": {
+          "contents": true,
+          "relative": true
+        },
+        "output": true
+      },
+      "effect_resource_persisted": false,
+      "init_status": 0,
+      "plan_check_status": [
+        "unknown"
+      ],
+      "plan_status": 0,
+      "precondition_error": true,
+      "rep": 3,
+      "scenario": "invalid_id",
+      "source_input_known": true,
+      "source_output": "0000000",
+      "source_output_unknown": true,
+      "source_resource_persisted": true
+    }
+  ],
+  "summary": {
+    "invalid_id": {
+      "apply_ok": 0,
+      "effect_persisted": 0,
+      "init_ok": 4,
+      "plan_ok": 4,
+      "plan_precondition_errors": 0,
+      "precondition_errors": 4,
+      "source_input_known": 4,
+      "source_output_unknown": 4,
+      "source_persisted": 4,
+      "state_exists_after_plan_failure": 0,
+      "trials": 4
+    },
+    "safe": {
+      "apply_ok": 4,
+      "effect_persisted": 4,
+      "init_ok": 4,
+      "plan_ok": 4,
+      "plan_precondition_errors": 0,
+      "precondition_errors": 0,
+      "source_input_known": 4,
+      "source_output_unknown": 4,
+      "source_persisted": 4,
+      "state_exists_after_plan_failure": 0,
+      "trials": 4
+    },
+    "wrong_directory": {
+      "apply_ok": 0,
+      "effect_persisted": 0,
+      "init_ok": 4,
+      "plan_ok": 4,
+      "plan_precondition_errors": 0,
+      "precondition_errors": 4,
+      "source_input_known": 4,
+      "source_output_unknown": 4,
+      "source_persisted": 4,
+      "state_exists_after_plan_failure": 0,
+      "trials": 4
+    }
+  },
+  "tofu_version": "1.13.13"
+}

@@ -3,7 +3,7 @@ Date: December 26, 2026. This is an exploratory reanalysis, not a validated prod
 
 ## Reproduce
 Download the public CC BY 4.0 dataset by stanjsx: https://huggingface.co/datasets/stanjsx/did-the-perturbation-do-that
-Save data/outcomes.csv as outcomes.csv beside trials 01–04. Run the commands from this research directory.
+Immutable dataset revision `6bc35264ff2170d671903b3fa1b462f72c992df0`: [download the pinned outcomes.csv](https://huggingface.co/datasets/stanjsx/did-the-perturbation-do-that/resolve/6bc35264ff2170d671903b3fa1b462f72c992df0/data/outcomes.csv). This exact 23,179,715-byte file was re-hashed on December 27 and matched the recorded digest below. Save it as outcomes.csv beside trials 01–04. Run the commands from this research directory.
 Recorded SHA-256: a4ac3765b3689f7783d27730f6307dd955a5f47d4771a3b7188b56f3779ef1af
 Run `python3 trial01.py`, `python3 trial02.py`, `python3 trial03.py`, and `python3 trial04.py` (standard library only). JSON outputs are included. No model calls were purchased or executed; the data were already collected.
 

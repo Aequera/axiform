@@ -1,0 +1,97 @@
+{
+  "as_of": "2026-12-28T01:25Z",
+  "runs": [
+    {
+      "repo": "sigstore/sigstore-js",
+      "id": "48388460077",
+      "claimed_attempt": 2,
+      "latest": {
+        "id": 48388460077,
+        "run_attempt": 2,
+        "conclusion": "success",
+        "head_sha": "93deb34e287a2b91a25bc319465995a704618120",
+        "start": "2026-12-15T20:05:53Z",
+        "end": "2026-12-15T20:06:37Z"
+      },
+      "specific": {
+        "id": 48388460077,
+        "run_attempt": 2,
+        "conclusion": "success",
+        "head_sha": "93deb34e287a2b91a25bc319465995a704618120",
+        "start": "2026-12-15T20:05:53Z",
+        "end": "2026-12-15T20:06:37Z"
+      }
+    },
+    {
+      "repo": "sigstore/sigstore-js",
+      "id": "41940125974",
+      "claimed_attempt": 1,
+      "latest": {
+        "id": 41940125974,
+        "run_attempt": 1,
+        "conclusion": "success",
+        "head_sha": "4576519f81b93bf96bd7457fc7252b8cfa11e67f",
+        "start": "2026-11-05T00:16:41Z",
+        "end": "2026-11-05T00:18:40Z"
+      },
+      "specific": {
+        "id": 41940125974,
+        "run_attempt": 1,
+        "conclusion": "success",
+        "head_sha": "4576519f81b93bf96bd7457fc7252b8cfa11e67f",
+        "start": "2026-11-05T00:16:41Z",
+        "end": "2026-11-05T00:18:40Z"
+      }
+    },
+    {
+      "repo": "vitejs/vite",
+      "id": "51514867098",
+      "claimed_attempt": 1,
+      "latest": {
+        "id": 51514867098,
+        "run_attempt": 1,
+        "conclusion": "success",
+        "head_sha": "b7d48ab6fa701064221b49f1fb1c4bd653b5af9b",
+        "start": "2026-12-24T05:07:26Z",
+        "end": "2026-12-24T05:12:20Z"
+      },
+      "specific": {
+        "id": 51514867098,
+        "run_attempt": 1,
+        "conclusion": "success",
+        "head_sha": "b7d48ab6fa701064221b49f1fb1c4bd653b5af9b",
+        "start": "2026-12-24T05:07:26Z",
+        "end": "2026-12-24T05:12:21Z"
+      }
+    },
+    {
+      "repo": "rollup/rollup",
+      "id": "51136023068",
+      "claimed_attempt": 1,
+      "latest": {
+        "id": 51136023068,
+        "run_attempt": 1,
+        "conclusion": "success",
+        "head_sha": "62e3d5909dd97aa37c9ffa0e3ad0897e39dc3057",
+        "start": "2026-12-22T18:27:10Z",
+        "end": "2026-12-22T18:45:00Z"
+      },
+      "specific": {
+        "id": 51136023068,
+        "run_attempt": 1,
+        "conclusion": "success",
+        "head_sha": "62e3d5909dd97aa37c9ffa0e3ad0897e39dc3057",
+        "start": "2026-12-22T18:27:10Z",
+        "end": "2026-12-22T18:45:01Z"
+      }
+    }
+  ],
+  "prior_attempt": {
+    "id": 48388460077,
+    "attempt": 1,
+    "conclusion": "failure",
+    "head_sha": "93deb34e287a2b91a25bc319465995a704618120",
+    "start": "2026-12-09T19:39:24Z",
+    "end": "2026-12-09T19:40:34Z"
+  }
+}

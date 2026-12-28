@@ -1,0 +1,54 @@
+[
+  {
+    "cert_invocation_matches": true,
+    "cert_source_digest_matches_run_head_sha": true,
+    "cert_source_repo_matches": true,
+    "invocation_id": "https://github.com/sigstore/sigstore-js/actions/runs/48388460077/attempts/2",
+    "native_original_valid": true,
+    "native_tamper_rejected": true,
+    "package": "sigstore",
+    "run_attempt_matches": true,
+    "source_dep_commit_matches_run_head_sha": true,
+    "subject_digest_matches_registry_metadata": true,
+    "version": "5.0.3"
+  },
+  {
+    "cert_invocation_matches": true,
+    "cert_source_digest_matches_run_head_sha": true,
+    "cert_source_repo_matches": true,
+    "invocation_id": "https://github.com/sigstore/sigstore-js/actions/runs/41940125974/attempts/1",
+    "native_original_valid": true,
+    "native_tamper_rejected": true,
+    "package": "@sigstore/bundle",
+    "run_attempt_matches": true,
+    "source_dep_commit_matches_run_head_sha": true,
+    "subject_digest_matches_registry_metadata": true,
+    "version": "5.0.1"
+  },
+  {
+    "cert_invocation_matches": true,
+    "cert_source_digest_matches_run_head_sha": true,
+    "cert_source_repo_matches": true,
+    "invocation_id": "https://github.com/vitejs/vite/actions/runs/51514867098/attempts/1",
+    "native_original_valid": true,
+    "native_tamper_rejected": true,
+    "package": "vite",
+    "run_attempt_matches": true,
+    "source_dep_commit_matches_run_head_sha": true,
+    "subject_digest_matches_registry_metadata": true,
+    "version": "8.4.6"
+  },
+  {
+    "cert_invocation_matches": true,
+    "cert_source_digest_matches_run_head_sha": true,
+    "cert_source_repo_matches": true,
+    "invocation_id": "https://github.com/rollup/rollup/actions/runs/51136023068/attempts/1",
+    "native_original_valid": true,
+    "native_tamper_rejected": true,
+    "package": "rollup",
+    "run_attempt_matches": true,
+    "source_dep_commit_matches_run_head_sha": true,
+    "subject_digest_matches_registry_metadata": true,
+    "version": "5.2.1"
+  }
+]

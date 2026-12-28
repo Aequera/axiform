@@ -1,0 +1,30 @@
+[
+  {
+    "filename": "0.json",
+    "invocation": "https://github.com/sigstore/sigstore-js/actions/runs/48388460077/attempts/2",
+    "original_valid": true,
+    "tamper_rejected": true,
+    "tamper_error": "VerificationError"
+  },
+  {
+    "filename": "1.json",
+    "invocation": "https://github.com/sigstore/sigstore-js/actions/runs/41940125974/attempts/1",
+    "original_valid": true,
+    "tamper_rejected": true,
+    "tamper_error": "VerificationError"
+  },
+  {
+    "filename": "3.json",
+    "invocation": "https://github.com/vitejs/vite/actions/runs/51514867098/attempts/1",
+    "original_valid": true,
+    "tamper_rejected": true,
+    "tamper_error": "VerificationError"
+  },
+  {
+    "filename": "4.json",
+    "invocation": "https://github.com/rollup/rollup/actions/runs/51136023068/attempts/1",
+    "original_valid": true,
+    "tamper_rejected": true,
+    "tamper_error": "VerificationError"
+  }
+]

@@ -5,12 +5,12 @@
 | Surface | Verified status |
 | --- | --- |
 | Canonical GitHub repository | [Aequera/axiform](https://github.com/Aequera/axiform) is public; 16 branches were observed. The trailing-period repository was separately verified empty; cleanup is tracked independently. |
-| Main | This update integrates the single systemic-risk research commit and updates the public research documentation. Existing application code and other branches remain preserved. |
-| Research | [17 exploratory research-log entries](research/RESEARCH_LOG.md), including controlled Git and Git/SQLite experiments and the plan-fixture coverage audit. No demonstrated advantage over strongest relevant baselines. |
+| Main | The systemic-risk research commit is integrated; the evening sprint adds research logs 018–025 and reproduction artifacts. Existing application code and other branches remain preserved. |
+| Research | [25 exploratory research-log entries](research/RESEARCH_LOG.md), including native OpenTofu state/recovery experiments, Linux path effects, and provenance metadata. No demonstrated advantage over strongest relevant baselines. |
 | Experimental code | [Research branch index](research/README.md). Separate continuity/recovery prototype heads deliberately not merged or deployed without integration review. |
 | Desktop / Control | Earlier Studio shell and Control prototype are retained. This documentation synchronization is not a new build, runtime verification or security certification. |
 | Website | [axiform.dev](https://axiform.dev) is the official public site. GitHub contains historic site sources; this commit does not deploy or claim parity with the hosted site's current revision. |
-| Next gate | Observe actual isolated native outcomes with pinned source/provider contracts; compare equal-evidence strongest baseline and require zero incorrect approvals, >=20% fewer unnecessary holds. |
+| Next gate | Investigate authoritative recovery evidence where stable effect receipts are unavailable or insufficient; compare equal-evidence strongest baselines, require zero incorrect approvals and >=20% fewer unnecessary holds. |
 
 ## Historical verification and coordination snapshot
 

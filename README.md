@@ -8,17 +8,19 @@ Axiform is an independent research initiative investigating how AI-mediated acti
 
 ## Latest work — December 27, 2026
 
-- **17 public research-log entries:** [findings, source references, limitations and next steps](research/RESEARCH_LOG.md).
+- **25 public research-log entries:** [findings, source references, limitations and next steps](research/RESEARCH_LOG.md).
 - **Five systemic-risk experiments:** [scripts, JSON results and reproducibility instructions](research/systemic-ai-risk/README.md) are now on the main branch.
 - **Native state-engine experiments:** controlled Git and Git/SQLite trials distinguish idempotency, authorization revocation, downstream fencing and lost acknowledgements; these reproduce established techniques and limitations.
-- **Partially known infrastructure effects:** audit of 45 public plan paths found that dependency references alone cannot prove what a downstream expression does. No live apply was tested.
+- **Native infrastructure checks:** [source manifest](research/semantic-commitment/README.md), [Linux file-effect tests](research/native-path-effect/README.md), and [OpenTofu native state tests](research/native-plan-apply/README.md) distinguish argument evidence, actual effects and partial failure. No live production apply was tested.
+- **Native recovery identity:** [OpenTofu + SQLite](research/native-recovery-key/README.md) shows that a failed apply can leave a committed effect; stable logical receipts prevented duplicate effects in the controlled fixture.
+- **Public provenance and cancellation evidence:** [artifact metadata](research/cancellation-artifacts/README.md), [npm attestations](research/npm-provenance/README.md), and [publication markers](research/publication-metadata/README.md) demonstrate boundaries of existing provider evidence. No novel advantage demonstrated.
 - **Prototype branches:** [branch index](research/README.md) links to the separate recovery, continuity and provider-contract prototypes. They remain preserved, not deployed or merged indiscriminately.
 
 ## Repository structure
 
 | Component | Location | Status |
 | --- | --- | --- |
-| Research | `research/` | Public evidence summaries; systemic-risk code and output. |
+| Research | `research/` | Public evidence summaries, selected frozen metadata, source manifests and reproducible local experiments. |
 | Axiform Studio / Security concept | `src/`, `src-tauri/` | Earlier desktop foundation; no production security features claimed. |
 | Axiform Control | `python/axiform_oversight/` | Earlier independent oversight prototype; not production containment. |
 | Continuity and recovery | [Experimental branches](research/README.md) | Separate research prototypes and synthetic tests. |

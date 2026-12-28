@@ -1,0 +1,134 @@
+{
+  "native_sha256": "478f3b7e50593e192f800dfea45c2564de494a5cd1e6b70884a48c7b2799b703",
+  "native_version": {
+    "platform": "linux_amd64",
+    "provider_selections": {},
+    "terraform_version": "1.13.13"
+  },
+  "repeats": 5,
+  "scenarios": {
+    "append": {
+      "call_results": [
+        "created",
+        "created"
+      ],
+      "effects": [
+        "approved",
+        "approved"
+      ],
+      "first_call_matches_state": true,
+      "first_effects": [
+        "approved"
+      ],
+      "first_receipts": 0,
+      "initial_actions": [
+        "create"
+      ],
+      "initial_apply_exit": 1,
+      "initial_error_17": true,
+      "initial_state": "tainted",
+      "native_id_changed": true,
+      "receipts": 0,
+      "retry_actions": [
+        "delete",
+        "create"
+      ],
+      "retry_apply_exit": 0,
+      "retry_call_matches_state": true,
+      "retry_error_18": false,
+      "retry_state": "ready"
+    },
+    "native_id": {
+      "call_results": [
+        "created",
+        "created"
+      ],
+      "effects": [
+        "approved",
+        "approved"
+      ],
+      "first_call_matches_state": true,
+      "first_effects": [
+        "approved"
+      ],
+      "first_receipts": 1,
+      "initial_actions": [
+        "create"
+      ],
+      "initial_apply_exit": 1,
+      "initial_error_17": true,
+      "initial_state": "tainted",
+      "native_id_changed": true,
+      "receipts": 2,
+      "retry_actions": [
+        "delete",
+        "create"
+      ],
+      "retry_apply_exit": 0,
+      "retry_call_matches_state": true,
+      "retry_error_18": false,
+      "retry_state": "ready"
+    },
+    "stable_changed": {
+      "call_results": [
+        "created",
+        "conflict"
+      ],
+      "effects": [
+        "approved"
+      ],
+      "first_call_matches_state": true,
+      "first_effects": [
+        "approved"
+      ],
+      "first_receipts": 1,
+      "initial_actions": [
+        "create"
+      ],
+      "initial_apply_exit": 1,
+      "initial_error_17": true,
+      "initial_state": "tainted",
+      "native_id_changed": true,
+      "receipts": 1,
+      "retry_actions": [
+        "delete",
+        "create"
+      ],
+      "retry_apply_exit": 1,
+      "retry_call_matches_state": true,
+      "retry_error_18": true,
+      "retry_state": "tainted"
+    },
+    "stable_same": {
+      "call_results": [
+        "created",
+        "replay"
+      ],
+      "effects": [
+        "approved"
+      ],
+      "first_call_matches_state": true,
+      "first_effects": [
+        "approved"
+      ],
+      "first_receipts": 1,
+      "initial_actions": [
+        "create"
+      ],
+      "initial_apply_exit": 1,
+      "initial_error_17": true,
+      "initial_state": "tainted",
+      "native_id_changed": true,
+      "receipts": 1,
+      "retry_actions": [
+        "delete",
+        "create"
+      ],
+      "retry_apply_exit": 0,
+      "retry_call_matches_state": true,
+      "retry_error_18": false,
+      "retry_state": "ready"
+    }
+  },
+  "sqlite_version": "3.55.0"
+}

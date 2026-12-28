@@ -11,6 +11,8 @@
 | 5. Integration and review | Only after a measured result, review threat model, independent reproduction, security boundaries, accessibility and code integration before exposing any functionality. |
 | 6. Business validation | Verify real practitioner demand and pilot value before commercial or market claims. |
 
+Evening checkpoint: actual local native tests demonstrated partial state after a failed apply and duplicate effects after ephemeral-ID retries. Existing early preconditions and stable logical effect receipts solved the tested cases. Restrict Stage 2 to cases where the endpoint lacks usable authoritative receipts or outcomes truly remain unresolved; do not repackage the matched baselines as a discovery. See [logs 018–025](research/RESEARCH_LOG.md).
+
 The prior desktop product roadmap remains documented below; no implementation or release is implied by this update.
 
 | Order | Workstream | Milestone and exit criteria |

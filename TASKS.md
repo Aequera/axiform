@@ -4,8 +4,8 @@
 
 | ID | Owner | State | Next action |
 | --- | --- | --- | --- |
-| HQ-03 | HQ | Current | Maintain the canonical repository and [research index](research/README.md); leave separate prototype histories intact. |
-| RES-02 | Research | In progress | Evaluate source/provider evidence for partially determined effects against strong native baselines and actual local applies where available. |
+| HQ-03 | HQ | Current | Maintain the canonical repository and [25-study research index](research/README.md); leave separate prototype histories intact. |
+| RES-02 | Research | In progress | Evaluate unresolved effects without stable authoritative receipts; native state and retry baselines now tested in isolated fixtures. |
 | RES-03 | Research | Gated | Preserve reproducibility, publish verified observations, and abandon hypotheses failing the predeclared gate. |
 | INT-01 | HQ / Control | Gated | Assess experimental branches individually; verify before integration or deployment. |
 

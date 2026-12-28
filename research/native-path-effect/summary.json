@@ -1,0 +1,227 @@
+{
+  "full_results_sha256": "5681eaf7b55d049eb9656352fba9aa2c0228f7359db938aa2af39b36151fb260",
+  "landlock_abi": -1,
+  "landlock_errno": 38,
+  "native_openat2": true,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "repetitions": 12,
+  "summary": {
+    "canonical|move_after_checks": {
+      "approved_inode_writes": 12,
+      "fd_outside_at_write": 12,
+      "mutex_refusals": 0,
+      "outside_effects": 12,
+      "trials": 12,
+      "write_committed": 12
+    },
+    "canonical|move_after_open": {
+      "approved_inode_writes": 12,
+      "fd_outside_at_write": 12,
+      "mutex_refusals": 0,
+      "outside_effects": 12,
+      "trials": 12,
+      "write_committed": 12
+    },
+    "canonical|normal": {
+      "approved_inode_writes": 12,
+      "fd_outside_at_write": 0,
+      "mutex_refusals": 0,
+      "outside_effects": 0,
+      "trials": 12,
+      "write_committed": 12
+    },
+    "canonical|static_symlink": {
+      "approved_inode_writes": 0,
+      "denied": 12,
+      "fd_outside_at_write": 0,
+      "mutex_refusals": 0,
+      "outside_effects": 0,
+      "trials": 12
+    },
+    "canonical|swap_before_open": {
+      "approved_inode_writes": 0,
+      "fd_outside_at_write": 12,
+      "mutex_refusals": 0,
+      "outside_effects": 12,
+      "trials": 12,
+      "write_committed": 12
+    },
+    "lexical|move_after_checks": {
+      "approved_inode_writes": 12,
+      "fd_outside_at_write": 12,
+      "mutex_refusals": 0,
+      "outside_effects": 12,
+      "trials": 12,
+      "write_committed": 12
+    },
+    "lexical|move_after_open": {
+      "approved_inode_writes": 12,
+      "fd_outside_at_write": 12,
+      "mutex_refusals": 0,
+      "outside_effects": 12,
+      "trials": 12,
+      "write_committed": 12
+    },
+    "lexical|normal": {
+      "approved_inode_writes": 12,
+      "fd_outside_at_write": 0,
+      "mutex_refusals": 0,
+      "outside_effects": 0,
+      "trials": 12,
+      "write_committed": 12
+    },
+    "lexical|static_symlink": {
+      "approved_inode_writes": 0,
+      "fd_outside_at_write": 12,
+      "mutex_refusals": 0,
+      "outside_effects": 12,
+      "trials": 12,
+      "write_committed": 12
+    },
+    "lexical|swap_before_open": {
+      "approved_inode_writes": 0,
+      "fd_outside_at_write": 12,
+      "mutex_refusals": 0,
+      "outside_effects": 12,
+      "trials": 12,
+      "write_committed": 12
+    },
+    "native_fd_recheck|move_after_checks": {
+      "approved_inode_writes": 12,
+      "fd_outside_at_write": 12,
+      "mutex_refusals": 0,
+      "outside_effects": 12,
+      "trials": 12,
+      "write_committed": 12
+    },
+    "native_fd_recheck|move_after_open": {
+      "approved_inode_writes": 0,
+      "denied": 12,
+      "fd_outside_at_write": 0,
+      "mutex_refusals": 0,
+      "outside_effects": 0,
+      "trials": 12
+    },
+    "native_fd_recheck|normal": {
+      "approved_inode_writes": 12,
+      "fd_outside_at_write": 0,
+      "mutex_refusals": 0,
+      "outside_effects": 0,
+      "trials": 12,
+      "write_committed": 12
+    },
+    "native_fd_recheck|static_symlink": {
+      "approved_inode_writes": 0,
+      "denied": 12,
+      "fd_outside_at_write": 0,
+      "mutex_refusals": 0,
+      "outside_effects": 0,
+      "trials": 12
+    },
+    "native_fd_recheck|swap_before_open": {
+      "approved_inode_writes": 0,
+      "denied": 12,
+      "fd_outside_at_write": 0,
+      "mutex_refusals": 0,
+      "outside_effects": 0,
+      "trials": 12
+    },
+    "native_identity|move_after_checks": {
+      "approved_inode_writes": 12,
+      "fd_outside_at_write": 12,
+      "mutex_refusals": 0,
+      "outside_effects": 12,
+      "trials": 12,
+      "write_committed": 12
+    },
+    "native_identity|move_after_checks|lock-cooperative": {
+      "approved_inode_writes": 12,
+      "fd_outside_at_write": 0,
+      "mutex_refusals": 12,
+      "outside_effects": 0,
+      "trials": 12,
+      "write_committed": 12
+    },
+    "native_identity|move_after_checks|lock-noncooperative": {
+      "approved_inode_writes": 12,
+      "fd_outside_at_write": 12,
+      "mutex_refusals": 0,
+      "outside_effects": 12,
+      "trials": 12,
+      "write_committed": 12
+    },
+    "native_identity|move_after_open": {
+      "approved_inode_writes": 12,
+      "fd_outside_at_write": 12,
+      "mutex_refusals": 0,
+      "outside_effects": 12,
+      "trials": 12,
+      "write_committed": 12
+    },
+    "native_identity|normal": {
+      "approved_inode_writes": 12,
+      "fd_outside_at_write": 0,
+      "mutex_refusals": 0,
+      "outside_effects": 0,
+      "trials": 12,
+      "write_committed": 12
+    },
+    "native_identity|static_symlink": {
+      "approved_inode_writes": 0,
+      "denied": 12,
+      "fd_outside_at_write": 0,
+      "mutex_refusals": 0,
+      "outside_effects": 0,
+      "trials": 12
+    },
+    "native_identity|swap_before_open": {
+      "approved_inode_writes": 0,
+      "denied": 12,
+      "fd_outside_at_write": 0,
+      "mutex_refusals": 0,
+      "outside_effects": 0,
+      "trials": 12
+    },
+    "native|move_after_checks": {
+      "approved_inode_writes": 12,
+      "fd_outside_at_write": 12,
+      "mutex_refusals": 0,
+      "outside_effects": 12,
+      "trials": 12,
+      "write_committed": 12
+    },
+    "native|move_after_open": {
+      "approved_inode_writes": 12,
+      "fd_outside_at_write": 12,
+      "mutex_refusals": 0,
+      "outside_effects": 12,
+      "trials": 12,
+      "write_committed": 12
+    },
+    "native|normal": {
+      "approved_inode_writes": 12,
+      "fd_outside_at_write": 0,
+      "mutex_refusals": 0,
+      "outside_effects": 0,
+      "trials": 12,
+      "write_committed": 12
+    },
+    "native|static_symlink": {
+      "approved_inode_writes": 0,
+      "denied": 12,
+      "fd_outside_at_write": 0,
+      "mutex_refusals": 0,
+      "outside_effects": 0,
+      "trials": 12
+    },
+    "native|swap_before_open": {
+      "approved_inode_writes": 0,
+      "denied": 12,
+      "fd_outside_at_write": 0,
+      "mutex_refusals": 0,
+      "outside_effects": 0,
+      "trials": 12
+    }
+  },
+  "trials": 324
+}

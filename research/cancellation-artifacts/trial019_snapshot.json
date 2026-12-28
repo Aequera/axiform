@@ -1,0 +1,780 @@
+{
+  "as_of": "2026-12-28T01:10Z",
+  "primary_cohort": {
+    "range": "2026-12-01..2026-12-26",
+    "repos": [
+      "opentofu/opentofu",
+      "hashicorp/terraform",
+      "kubernetes/kubernetes"
+    ],
+    "per_repo_limit": 10,
+    "results": [
+      {
+        "repo": "hashicorp/terraform",
+        "id": 46660369517,
+        "created": "2026-12-01T13:48:58Z",
+        "updated": "2026-12-01T13:49:16Z",
+        "artifact_total": 0,
+        "artifacts": [],
+        "job_total": 1,
+        "success_steps": 5
+      },
+      {
+        "repo": "hashicorp/terraform",
+        "id": 46607648505,
+        "created": "2026-12-01T08:30:59Z",
+        "updated": "2026-12-01T08:31:01Z",
+        "artifact_total": 0,
+        "artifacts": [],
+        "job_total": 1,
+        "success_steps": 0
+      },
+      {
+        "repo": "hashicorp/terraform",
+        "id": 46607649689,
+        "created": "2026-12-01T08:30:59Z",
+        "updated": "2026-12-01T08:31:01Z",
+        "artifact_total": 0,
+        "artifacts": [],
+        "job_total": 1,
+        "success_steps": 0
+      },
+      {
+        "repo": "hashicorp/terraform",
+        "id": 46607639482,
+        "created": "2026-12-01T08:30:55Z",
+        "updated": "2026-12-01T08:31:03Z",
+        "artifact_total": 0,
+        "artifacts": [],
+        "job_total": 1,
+        "success_steps": 0
+      }
+    ]
+  },
+  "supplementary_cohort": {
+    "range": "2026-11-01..2026-12-26",
+    "repos": [
+      "microsoft/vscode",
+      "pytorch/pytorch",
+      "rust-lang/rust"
+    ],
+    "per_repo_limit": 10,
+    "results": [
+      {
+        "repo": "microsoft/vscode",
+        "id": 52012353259,
+        "conclusion": "cancelled",
+        "created": "2026-12-26T21:37:52Z",
+        "updated": "2026-12-26T21:37:55Z",
+        "total": 0,
+        "artifacts": [],
+        "error": null
+      },
+      {
+        "repo": "microsoft/vscode",
+        "id": 52012353181,
+        "conclusion": "cancelled",
+        "created": "2026-12-26T21:37:52Z",
+        "updated": "2026-12-26T21:38:02Z",
+        "total": 0,
+        "artifacts": [],
+        "error": null
+      },
+      {
+        "repo": "microsoft/vscode",
+        "id": 52012353443,
+        "conclusion": "cancelled",
+        "created": "2026-12-26T21:37:52Z",
+        "updated": "2026-12-26T21:38:04Z",
+        "total": 0,
+        "artifacts": [],
+        "error": null
+      },
+      {
+        "repo": "microsoft/vscode",
+        "id": 52006375457,
+        "conclusion": "cancelled",
+        "created": "2026-12-26T20:46:38Z",
+        "updated": "2026-12-26T20:57:48Z",
+        "total": 0,
+        "artifacts": [],
+        "error": null
+      },
+      {
+        "repo": "microsoft/vscode",
+        "id": 52005124916,
+        "conclusion": "cancelled",
+        "created": "2026-12-26T20:35:49Z",
+        "updated": "2026-12-26T20:46:51Z",
+        "total": 0,
+        "artifacts": [],
+        "error": null
+      },
+      {
+        "repo": "microsoft/vscode",
+        "id": 52003630672,
+        "conclusion": "cancelled",
+        "created": "2026-12-26T20:23:11Z",
+        "updated": "2026-12-26T20:36:03Z",
+        "total": 0,
+        "artifacts": [],
+        "error": null
+      },
+      {
+        "repo": "microsoft/vscode",
+        "id": 51802163178,
+        "conclusion": "cancelled",
+        "created": "2026-12-25T14:48:12Z",
+        "updated": "2026-12-25T14:49:18Z",
+        "total": 0,
+        "artifacts": [],
+        "error": null
+      },
+      {
+        "repo": "microsoft/vscode",
+        "id": 51770041100,
+        "conclusion": "cancelled",
+        "created": "2026-12-25T10:24:11Z",
+        "updated": "2026-12-25T10:29:59Z",
+        "total": 17,
+        "artifacts": [
+          {
+            "id": 17843260017,
+            "size_in_bytes": 1954,
+            "expired": false,
+            "created_at": "2026-12-25T10:28:04Z",
+            "expires_at": "2027-03-25T10:24:11Z"
+          },
+          {
+            "id": 17843105415,
+            "size_in_bytes": 128023,
+            "expired": false,
+            "created_at": "2026-12-25T10:29:40Z",
+            "expires_at": "2027-03-25T10:24:11Z"
+          },
+          {
+            "id": 17843095032,
+            "size_in_bytes": 1765,
+            "expired": false,
+            "created_at": "2026-12-25T10:24:40Z",
+            "expires_at": "2027-01-01T10:24:39Z"
+          },
+          {
+            "id": 17843046285,
+            "size_in_bytes": 1033586,
+            "expired": false,
+            "created_at": "2026-12-25T10:29:41Z",
+            "expires_at": "2027-03-25T10:24:11Z"
+          },
+          {
+            "id": 17842935814,
+            "size_in_bytes": 2036673,
+            "expired": false,
+            "created_at": "2026-12-25T10:29:13Z",
+            "expires_at": "2027-03-25T10:24:11Z"
+          },
+          {
+            "id": 17842891949,
+            "size_in_bytes": 831881,
+            "expired": false,
+            "created_at": "2026-12-25T10:29:42Z",
+            "expires_at": "2027-03-25T10:24:11Z"
+          },
+          {
+            "id": 17842736856,
+            "size_in_bytes": 303,
+            "expired": false,
+            "created_at": "2026-12-25T10:25:58Z",
+            "expires_at": "2027-03-25T10:24:11Z"
+          },
+          {
+            "id": 17842702309,
+            "size_in_bytes": 303,
+            "expired": false,
+            "created_at": "2026-12-25T10:27:12Z",
+            "expires_at": "2027-03-25T10:24:11Z"
+          },
+          {
+            "id": 17842691429,
+            "size_in_bytes": 185849479,
+            "expired": false,
+            "created_at": "2026-12-25T10:27:11Z",
+            "expires_at": "2027-03-25T10:24:11Z"
+          },
+          {
+            "id": 17842563040,
+            "size_in_bytes": 185849479,
+            "expired": false,
+            "created_at": "2026-12-25T10:27:01Z",
+            "expires_at": "2027-03-25T10:24:11Z"
+          },
+          {
+            "id": 17842562973,
+            "size_in_bytes": 164,
+            "expired": false,
+            "created_at": "2026-12-25T10:26:40Z",
+            "expires_at": "2027-03-25T10:24:11Z"
+          },
+          {
+            "id": 17842472525,
+            "size_in_bytes": 239178,
+            "expired": false,
+            "created_at": "2026-12-25T10:29:33Z",
+            "expires_at": "2027-03-25T10:24:11Z"
+          },
+          {
+            "id": 17842284460,
+            "size_in_bytes": 302,
+            "expired": false,
+            "created_at": "2026-12-25T10:27:02Z",
+            "expires_at": "2027-03-25T10:24:11Z"
+          },
+          {
+            "id": 17842112871,
+            "size_in_bytes": 450118,
+            "expired": false,
+            "created_at": "2026-12-25T10:29:40Z",
+            "expires_at": "2027-03-25T10:24:11Z"
+          },
+          {
+            "id": 17841868598,
+            "size_in_bytes": 303,
+            "expired": false,
+            "created_at": "2026-12-25T10:25:55Z",
+            "expires_at": "2027-03-25T10:24:11Z"
+          },
+          {
+            "id": 17841703936,
+            "size_in_bytes": 297781,
+            "expired": false,
+            "created_at": "2026-12-25T10:29:03Z",
+            "expires_at": "2027-03-25T10:24:11Z"
+          },
+          {
+            "id": 17841529309,
+            "size_in_bytes": 186155,
+            "expired": false,
+            "created_at": "2026-12-25T10:29:23Z",
+            "expires_at": "2027-03-25T10:24:11Z"
+          }
+        ],
+        "error": null
+      },
+      {
+        "repo": "microsoft/vscode",
+        "id": 51739647123,
+        "conclusion": "cancelled",
+        "created": "2026-12-25T06:28:05Z",
+        "updated": "2026-12-25T06:34:00Z",
+        "total": 2,
+        "artifacts": [
+          {
+            "id": 17831250358,
+            "size_in_bytes": 51690452,
+            "expired": false,
+            "created_at": "2026-12-25T06:31:24Z",
+            "expires_at": "2027-03-25T06:28:05Z"
+          },
+          {
+            "id": 17829943720,
+            "size_in_bytes": 82913717,
+            "expired": false,
+            "created_at": "2026-12-25T06:29:15Z",
+            "expires_at": "2027-03-25T06:28:05Z"
+          }
+        ],
+        "error": null
+      },
+      {
+        "repo": "microsoft/vscode",
+        "id": 51739647144,
+        "conclusion": "cancelled",
+        "created": "2026-12-25T06:28:05Z",
+        "updated": "2026-12-25T06:33:47Z",
+        "total": 0,
+        "artifacts": [],
+        "error": null
+      },
+      {
+        "repo": "pytorch/pytorch",
+        "id": 52024967782,
+        "conclusion": "cancelled",
+        "created": "2026-12-26T23:28:31Z",
+        "updated": "2026-12-27T00:46:58Z",
+        "total": 8,
+        "artifacts": [
+          {
+            "id": 17944944690,
+            "size_in_bytes": 60837347,
+            "expired": false,
+            "created_at": "2026-12-27T00:46:07Z",
+            "expires_at": "2027-01-09T23:28:31Z"
+          },
+          {
+            "id": 17944757741,
+            "size_in_bytes": 60821968,
+            "expired": false,
+            "created_at": "2026-12-27T00:45:52Z",
+            "expires_at": "2027-01-09T23:28:31Z"
+          },
+          {
+            "id": 17943910796,
+            "size_in_bytes": 16964632,
+            "expired": false,
+            "created_at": "2026-12-27T00:04:00Z",
+            "expires_at": "2027-01-09T23:28:31Z"
+          },
+          {
+            "id": 17943706274,
+            "size_in_bytes": 15784326,
+            "expired": false,
+            "created_at": "2026-12-27T00:05:46Z",
+            "expires_at": "2027-01-09T23:28:31Z"
+          },
+          {
+            "id": 17943591422,
+            "size_in_bytes": 18784490,
+            "expired": false,
+            "created_at": "2026-12-27T00:07:31Z",
+            "expires_at": "2027-01-09T23:28:31Z"
+          },
+          {
+            "id": 17943322259,
+            "size_in_bytes": 16945961,
+            "expired": false,
+            "created_at": "2026-12-27T00:09:33Z",
+            "expires_at": "2027-01-09T23:28:31Z"
+          },
+          {
+            "id": 17942973582,
+            "size_in_bytes": 18810202,
+            "expired": false,
+            "created_at": "2026-12-27T00:11:36Z",
+            "expires_at": "2027-01-09T23:28:31Z"
+          },
+          {
+            "id": 17942708468,
+            "size_in_bytes": 15755145,
+            "expired": false,
+            "created_at": "2026-12-27T00:04:57Z",
+            "expires_at": "2027-01-09T23:28:31Z"
+          }
+        ],
+        "error": null
+      },
+      {
+        "repo": "pytorch/pytorch",
+        "id": 52024882543,
+        "conclusion": "cancelled",
+        "created": "2026-12-26T23:27:43Z",
+        "updated": "2026-12-27T00:46:53Z",
+        "total": 6,
+        "artifacts": [
+          {
+            "id": 17944771296,
+            "size_in_bytes": 18869217,
+            "expired": false,
+            "created_at": "2026-12-27T00:26:18Z",
+            "expires_at": "2027-01-09T23:27:44Z"
+          },
+          {
+            "id": 17944232652,
+            "size_in_bytes": 17082125,
+            "expired": false,
+            "created_at": "2026-12-27T00:25:51Z",
+            "expires_at": "2027-01-09T23:27:44Z"
+          },
+          {
+            "id": 17944198405,
+            "size_in_bytes": 17131425,
+            "expired": false,
+            "created_at": "2026-12-27T00:23:24Z",
+            "expires_at": "2027-01-09T23:27:44Z"
+          },
+          {
+            "id": 17944172311,
+            "size_in_bytes": 15828713,
+            "expired": false,
+            "created_at": "2026-12-27T00:22:13Z",
+            "expires_at": "2027-01-09T23:27:44Z"
+          },
+          {
+            "id": 17944128011,
+            "size_in_bytes": 15862758,
+            "expired": false,
+            "created_at": "2026-12-27T00:25:14Z",
+            "expires_at": "2027-01-09T23:27:44Z"
+          },
+          {
+            "id": 17943739538,
+            "size_in_bytes": 18821415,
+            "expired": false,
+            "created_at": "2026-12-27T00:28:12Z",
+            "expires_at": "2027-01-09T23:27:44Z"
+          }
+        ],
+        "error": null
+      },
+      {
+        "repo": "pytorch/pytorch",
+        "id": 52024880588,
+        "conclusion": "cancelled",
+        "created": "2026-12-26T23:27:42Z",
+        "updated": "2026-12-27T00:51:34Z",
+        "total": 4,
+        "artifacts": [
+          {
+            "id": 17945541969,
+            "size_in_bytes": 83452,
+            "expired": false,
+            "created_at": "2026-12-27T00:46:32Z",
+            "expires_at": "2027-01-09T23:27:43Z"
+          },
+          {
+            "id": 17945307037,
+            "size_in_bytes": 163200,
+            "expired": false,
+            "created_at": "2026-12-27T00:46:39Z",
+            "expires_at": "2027-01-09T23:27:43Z"
+          },
+          {
+            "id": 17945207314,
+            "size_in_bytes": 634231,
+            "expired": false,
+            "created_at": "2026-12-27T00:46:34Z",
+            "expires_at": "2027-01-09T23:27:43Z"
+          },
+          {
+            "id": 17944494865,
+            "size_in_bytes": 37887,
+            "expired": false,
+            "created_at": "2026-12-27T00:46:28Z",
+            "expires_at": "2027-01-09T23:27:43Z"
+          }
+        ],
+        "error": null
+      },
+      {
+        "repo": "pytorch/pytorch",
+        "id": 52024839728,
+        "conclusion": "cancelled",
+        "created": "2026-12-26T23:27:20Z",
+        "updated": "2026-12-26T23:27:44Z",
+        "total": 0,
+        "artifacts": [],
+        "error": null
+      },
+      {
+        "repo": "pytorch/pytorch",
+        "id": 52024838197,
+        "conclusion": "cancelled",
+        "created": "2026-12-26T23:27:19Z",
+        "updated": "2026-12-26T23:27:45Z",
+        "total": 0,
+        "artifacts": [],
+        "error": null
+      },
+      {
+        "repo": "pytorch/pytorch",
+        "id": 52024835745,
+        "conclusion": "cancelled",
+        "created": "2026-12-26T23:27:17Z",
+        "updated": "2026-12-26T23:27:42Z",
+        "total": 0,
+        "artifacts": [],
+        "error": null
+      },
+      {
+        "repo": "pytorch/pytorch",
+        "id": 52024824348,
+        "conclusion": "cancelled",
+        "created": "2026-12-26T23:27:11Z",
+        "updated": "2026-12-26T23:27:38Z",
+        "total": 0,
+        "artifacts": [],
+        "error": null
+      },
+      {
+        "repo": "pytorch/pytorch",
+        "id": 52024824441,
+        "conclusion": "cancelled",
+        "created": "2026-12-26T23:27:11Z",
+        "updated": "2026-12-26T23:27:36Z",
+        "total": 0,
+        "artifacts": [],
+        "error": null
+      },
+      {
+        "repo": "pytorch/pytorch",
+        "id": 52024824382,
+        "conclusion": "cancelled",
+        "created": "2026-12-26T23:27:11Z",
+        "updated": "2026-12-26T23:27:36Z",
+        "total": 0,
+        "artifacts": [],
+        "error": null
+      },
+      {
+        "repo": "pytorch/pytorch",
+        "id": 52024824352,
+        "conclusion": "cancelled",
+        "created": "2026-12-26T23:27:11Z",
+        "updated": "2026-12-26T23:27:41Z",
+        "total": 0,
+        "artifacts": [],
+        "error": null
+      },
+      {
+        "repo": "rust-lang/rust",
+        "id": 52018671892,
+        "conclusion": "cancelled",
+        "created": "2026-12-26T22:32:38Z",
+        "updated": "2026-12-26T22:39:14Z",
+        "total": 0,
+        "artifacts": [],
+        "error": null
+      },
+      {
+        "repo": "rust-lang/rust",
+        "id": 52017197874,
+        "conclusion": "cancelled",
+        "created": "2026-12-26T22:19:52Z",
+        "updated": "2026-12-26T22:27:06Z",
+        "total": 0,
+        "artifacts": [],
+        "error": null
+      },
+      {
+        "repo": "rust-lang/rust",
+        "id": 52006197950,
+        "conclusion": "cancelled",
+        "created": "2026-12-26T20:45:09Z",
+        "updated": "2026-12-26T20:53:14Z",
+        "total": 0,
+        "artifacts": [],
+        "error": null
+      },
+      {
+        "repo": "rust-lang/rust",
+        "id": 51971797430,
+        "conclusion": "cancelled",
+        "created": "2026-12-26T15:58:57Z",
+        "updated": "2026-12-26T16:10:00Z",
+        "total": 0,
+        "artifacts": [],
+        "error": null
+      },
+      {
+        "repo": "rust-lang/rust",
+        "id": 51952695234,
+        "conclusion": "cancelled",
+        "created": "2026-12-26T13:12:55Z",
+        "updated": "2026-12-26T13:35:53Z",
+        "total": 0,
+        "artifacts": [],
+        "error": null
+      },
+      {
+        "repo": "rust-lang/rust",
+        "id": 51952650666,
+        "conclusion": "cancelled",
+        "created": "2026-12-26T13:12:31Z",
+        "updated": "2026-12-26T13:35:45Z",
+        "total": 0,
+        "artifacts": [],
+        "error": null
+      },
+      {
+        "repo": "rust-lang/rust",
+        "id": 51950502431,
+        "conclusion": "cancelled",
+        "created": "2026-12-26T12:53:23Z",
+        "updated": "2026-12-26T13:12:50Z",
+        "total": 0,
+        "artifacts": [],
+        "error": null
+      },
+      {
+        "repo": "rust-lang/rust",
+        "id": 51949594184,
+        "conclusion": "cancelled",
+        "created": "2026-12-26T12:45:09Z",
+        "updated": "2026-12-26T12:53:48Z",
+        "total": 0,
+        "artifacts": [],
+        "error": null
+      },
+      {
+        "repo": "rust-lang/rust",
+        "id": 51945575948,
+        "conclusion": "cancelled",
+        "created": "2026-12-26T12:09:01Z",
+        "updated": "2026-12-26T12:09:23Z",
+        "total": 0,
+        "artifacts": [],
+        "error": null
+      },
+      {
+        "repo": "rust-lang/rust",
+        "id": 51945575947,
+        "conclusion": "cancelled",
+        "created": "2026-12-26T12:09:01Z",
+        "updated": "2026-12-26T12:09:36Z",
+        "total": 0,
+        "artifacts": [],
+        "error": null
+      }
+    ]
+  },
+  "direct_run_verification": [
+    {
+      "repo": "microsoft/vscode",
+      "run": 51770041100,
+      "status": "completed",
+      "conclusion": "cancelled",
+      "individual_artifact_lookup_supported": false
+    },
+    {
+      "repo": "microsoft/vscode",
+      "run": 51739647123,
+      "status": "completed",
+      "conclusion": "cancelled",
+      "individual_artifact_lookup_supported": false
+    },
+    {
+      "repo": "pytorch/pytorch",
+      "run": 52024967782,
+      "status": "completed",
+      "conclusion": "cancelled",
+      "individual_artifact_lookup_supported": false
+    },
+    {
+      "repo": "pytorch/pytorch",
+      "run": 52024882543,
+      "status": "completed",
+      "conclusion": "cancelled",
+      "individual_artifact_lookup_supported": false
+    },
+    {
+      "repo": "pytorch/pytorch",
+      "run": 52024880588,
+      "status": "completed",
+      "conclusion": "cancelled",
+      "individual_artifact_lookup_supported": false
+    }
+  ],
+  "repeat_artifact_list_and_first_job_page": [
+    {
+      "repo": "microsoft/vscode",
+      "run": 51770041100,
+      "repeatedArtifactCount": 17,
+      "matchingIds": true,
+      "matchingSize": true,
+      "job_total": 46,
+      "jobRecords": 10,
+      "successfulJobs": 6,
+      "successfulSteps": 211,
+      "errors": [
+        null,
+        null
+      ]
+    },
+    {
+      "repo": "microsoft/vscode",
+      "run": 51739647123,
+      "repeatedArtifactCount": 2,
+      "matchingIds": true,
+      "matchingSize": true,
+      "job_total": 5,
+      "jobRecords": 5,
+      "successfulJobs": 2,
+      "successfulSteps": 50,
+      "errors": [
+        null,
+        null
+      ]
+    },
+    {
+      "repo": "pytorch/pytorch",
+      "run": 52024967782,
+      "repeatedArtifactCount": 8,
+      "matchingIds": true,
+      "matchingSize": true,
+      "job_total": 58,
+      "jobRecords": 10,
+      "successfulJobs": 9,
+      "successfulSteps": 111,
+      "errors": [
+        null,
+        null
+      ]
+    },
+    {
+      "repo": "pytorch/pytorch",
+      "run": 52024882543,
+      "repeatedArtifactCount": 6,
+      "matchingIds": true,
+      "matchingSize": true,
+      "job_total": 58,
+      "jobRecords": 10,
+      "successfulJobs": 9,
+      "successfulSteps": 139,
+      "errors": [
+        null,
+        null
+      ]
+    },
+    {
+      "repo": "pytorch/pytorch",
+      "run": 52024880588,
+      "repeatedArtifactCount": 4,
+      "matchingIds": true,
+      "matchingSize": true,
+      "job_total": 22,
+      "jobRecords": 10,
+      "successfulJobs": 4,
+      "successfulSteps": 106,
+      "errors": [
+        null,
+        null
+      ]
+    }
+  ],
+  "positive_run_attempts": [
+    {
+      "id": 51770041100,
+      "run_attempt": 1,
+      "run_started_at": "2026-12-25T10:24:11Z",
+      "created_at": "2026-12-25T10:24:11Z",
+      "updated_at": "2026-12-25T10:29:59Z"
+    },
+    {
+      "id": 51739647123,
+      "run_attempt": 1,
+      "run_started_at": "2026-12-25T06:28:05Z",
+      "created_at": "2026-12-25T06:28:05Z",
+      "updated_at": "2026-12-25T06:34:00Z"
+    },
+    {
+      "id": 52024967782,
+      "run_attempt": 1,
+      "run_started_at": "2026-12-26T23:28:31Z",
+      "created_at": "2026-12-26T23:28:31Z",
+      "updated_at": "2026-12-27T00:46:58Z"
+    },
+    {
+      "id": 52024882543,
+      "run_attempt": 1,
+      "run_started_at": "2026-12-26T23:27:43Z",
+      "created_at": "2026-12-26T23:27:43Z",
+      "updated_at": "2026-12-27T00:46:53Z"
+    },
+    {
+      "id": 52024880588,
+      "run_attempt": 1,
+      "run_started_at": "2026-12-26T23:27:42Z",
+      "created_at": "2026-12-26T23:27:42Z",
+      "updated_at": "2026-12-27T00:51:34Z"
+    }
+  ]
+}

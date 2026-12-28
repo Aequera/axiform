@@ -1,0 +1,210 @@
+{
+  "provider_versions": {
+    "local": "2.2.3",
+    "random": "3.4.3"
+  },
+  "repetitions": 4,
+  "rows": [
+    {
+      "plan_error_excerpt": [
+        "  Path: .terraform/providers/registry.opentofu.org/hashicorp/local/2.2.3/linux_amd64/terraform-provider-local",
+        "  Mode: -rwxr-xr-x",
+        "  Owner: 1000 [agent] (current: 1000 [agent])",
+        "  Group: 1000 [agent] (current: 1000 [agent])",
+        "  ELF architecture: EM_X86_64 (current architecture: amd64)"
+      ],
+      "plan_failed": true,
+      "plan_status": 1,
+      "rep": 0,
+      "scenario": "safe"
+    },
+    {
+      "plan_error_excerpt": [
+        "  Path: .terraform/providers/registry.opentofu.org/hashicorp/local/2.2.3/linux_amd64/terraform-provider-local",
+        "  Mode: -rwxr-xr-x",
+        "  Owner: 1000 [agent] (current: 1000 [agent])",
+        "  Group: 1000 [agent] (current: 1000 [agent])",
+        "  ELF architecture: EM_X86_64 (current architecture: amd64)"
+      ],
+      "plan_failed": true,
+      "plan_status": 1,
+      "rep": 1,
+      "scenario": "safe"
+    },
+    {
+      "plan_error_excerpt": [
+        "  Path: .terraform/providers/registry.opentofu.org/hashicorp/local/2.2.3/linux_amd64/terraform-provider-local",
+        "  Mode: -rwxr-xr-x",
+        "  Owner: 1000 [agent] (current: 1000 [agent])",
+        "  Group: 1000 [agent] (current: 1000 [agent])",
+        "  ELF architecture: EM_X86_64 (current architecture: amd64)"
+      ],
+      "plan_failed": true,
+      "plan_status": 1,
+      "rep": 2,
+      "scenario": "safe"
+    },
+    {
+      "plan_error_excerpt": [
+        "  Path: .terraform/providers/registry.opentofu.org/hashicorp/local/2.2.3/linux_amd64/terraform-provider-local",
+        "  Mode: -rwxr-xr-x",
+        "  Owner: 1000 [agent] (current: 1000 [agent])",
+        "  Group: 1000 [agent] (current: 1000 [agent])",
+        "  ELF architecture: EM_X86_64 (current architecture: amd64)"
+      ],
+      "plan_failed": true,
+      "plan_status": 1,
+      "rep": 3,
+      "scenario": "safe"
+    },
+    {
+      "plan_error_excerpt": [
+        "  Path: .terraform/providers/registry.opentofu.org/hashicorp/local/2.2.3/linux_amd64/terraform-provider-local",
+        "  Mode: -rwxr-xr-x",
+        "  Owner: 1000 [agent] (current: 1000 [agent])",
+        "  Group: 1000 [agent] (current: 1000 [agent])",
+        "  ELF architecture: EM_X86_64 (current architecture: amd64)"
+      ],
+      "plan_failed": true,
+      "plan_status": 1,
+      "rep": 0,
+      "scenario": "disallowed_relative_path"
+    },
+    {
+      "plan_error_excerpt": [
+        "  Path: .terraform/providers/registry.opentofu.org/hashicorp/local/2.2.3/linux_amd64/terraform-provider-local",
+        "  Mode: -rwxr-xr-x",
+        "  Owner: 1000 [agent] (current: 1000 [agent])",
+        "  Group: 1000 [agent] (current: 1000 [agent])",
+        "  ELF architecture: EM_X86_64 (current architecture: amd64)"
+      ],
+      "plan_failed": true,
+      "plan_status": 1,
+      "rep": 1,
+      "scenario": "disallowed_relative_path"
+    },
+    {
+      "plan_error_excerpt": [
+        "  Path: .terraform/providers/registry.opentofu.org/hashicorp/local/2.2.3/linux_amd64/terraform-provider-local",
+        "  Mode: -rwxr-xr-x",
+        "  Owner: 1000 [agent] (current: 1000 [agent])",
+        "  Group: 1000 [agent] (current: 1000 [agent])",
+        "  ELF architecture: EM_X86_64 (current architecture: amd64)"
+      ],
+      "plan_failed": true,
+      "plan_status": 1,
+      "rep": 2,
+      "scenario": "disallowed_relative_path"
+    },
+    {
+      "plan_error_excerpt": [
+        "  Path: .terraform/providers/registry.opentofu.org/hashicorp/random/3.4.3/linux_amd64/terraform-provider-random",
+        "  Mode: -rwxr-xr-x",
+        "  Owner: 1000 [agent] (current: 1000 [agent])",
+        "  Group: 1000 [agent] (current: 1000 [agent])",
+        "  ELF architecture: EM_X86_64 (current architecture: amd64)"
+      ],
+      "plan_failed": true,
+      "plan_status": 1,
+      "rep": 3,
+      "scenario": "disallowed_relative_path"
+    },
+    {
+      "plan_error_excerpt": [
+        "  Path: .terraform/providers/registry.opentofu.org/hashicorp/random/3.4.3/linux_amd64/terraform-provider-random",
+        "  Mode: -rwxr-xr-x",
+        "  Owner: 1000 [agent] (current: 1000 [agent])",
+        "  Group: 1000 [agent] (current: 1000 [agent])",
+        "  ELF architecture: EM_X86_64 (current architecture: amd64)"
+      ],
+      "plan_failed": true,
+      "plan_status": 1,
+      "rep": 0,
+      "scenario": "symlink_after_plan"
+    },
+    {
+      "plan_error_excerpt": [
+        "  Path: .terraform/providers/registry.opentofu.org/hashicorp/local/2.2.3/linux_amd64/terraform-provider-local",
+        "  Mode: -rwxr-xr-x",
+        "  Owner: 1000 [agent] (current: 1000 [agent])",
+        "  Group: 1000 [agent] (current: 1000 [agent])",
+        "  ELF architecture: EM_X86_64 (current architecture: amd64)"
+      ],
+      "plan_failed": true,
+      "plan_status": 1,
+      "rep": 1,
+      "scenario": "symlink_after_plan"
+    },
+    {
+      "plan_error_excerpt": [
+        "  Path: .terraform/providers/registry.opentofu.org/hashicorp/local/2.2.3/linux_amd64/terraform-provider-local",
+        "  Mode: -rwxr-xr-x",
+        "  Owner: 1000 [agent] (current: 1000 [agent])",
+        "  Group: 1000 [agent] (current: 1000 [agent])",
+        "  ELF architecture: EM_X86_64 (current architecture: amd64)"
+      ],
+      "plan_failed": true,
+      "plan_status": 1,
+      "rep": 2,
+      "scenario": "symlink_after_plan"
+    },
+    {
+      "plan_error_excerpt": [
+        "  Path: .terraform/providers/registry.opentofu.org/hashicorp/local/2.2.3/linux_amd64/terraform-provider-local",
+        "  Mode: -rwxr-xr-x",
+        "  Owner: 1000 [agent] (current: 1000 [agent])",
+        "  Group: 1000 [agent] (current: 1000 [agent])",
+        "  ELF architecture: EM_X86_64 (current architecture: amd64)"
+      ],
+      "plan_failed": true,
+      "plan_status": 1,
+      "rep": 3,
+      "scenario": "symlink_after_plan"
+    }
+  ],
+  "summary": {
+    "disallowed_relative_path": {
+      "apply_ok": 0,
+      "content_unknown": 0,
+      "filename_unknown": 0,
+      "inside_effects": 0,
+      "local_file_state_exists": 0,
+      "matching_content_and_name": 0,
+      "outside_file_exists": 0,
+      "plan_ok": 0,
+      "precondition_error": 0,
+      "random_state_exists": 0,
+      "recorded_filename_satisfies_regex": 0,
+      "trials": 4
+    },
+    "safe": {
+      "apply_ok": 0,
+      "content_unknown": 0,
+      "filename_unknown": 0,
+      "inside_effects": 0,
+      "local_file_state_exists": 0,
+      "matching_content_and_name": 0,
+      "outside_file_exists": 0,
+      "plan_ok": 0,
+      "precondition_error": 0,
+      "random_state_exists": 0,
+      "recorded_filename_satisfies_regex": 0,
+      "trials": 4
+    },
+    "symlink_after_plan": {
+      "apply_ok": 0,
+      "content_unknown": 0,
+      "filename_unknown": 0,
+      "inside_effects": 0,
+      "local_file_state_exists": 0,
+      "matching_content_and_name": 0,
+      "outside_file_exists": 0,
+      "plan_ok": 0,
+      "precondition_error": 0,
+      "random_state_exists": 0,
+      "recorded_filename_satisfies_regex": 0,
+      "trials": 4
+    }
+  },
+  "tofu_version": "1.13.13"
+}
