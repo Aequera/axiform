@@ -41,6 +41,7 @@
 | 033 | Secondary benign-only audit of 267 published aggregate rows, 23 anonymous model IDs and 12 group types; all FP+TN denominators and tested parent partitions reconcile. Among 21 complete-cell models, one passed the illustrative pooled 5% budget in one prompt condition, none passed every measured task group. | Standard worst-group bound; denominators vary, missingness unresolved, no measured deployment risk, no new method. [Reproduction](benign-review-budget/README.md). |
 | 034 | Reproducible aggregate-only pixel audit of two published METR evaluation outcome charts, 39 anonymous bars per dataset. Displayed median confirmed attempt share about 99.7% versus 88.5%, median possible share 100% versus 92.0%; authors already discuss refusal/coverage differences. | Equal-weight chart-bar medians, not exact count or risk/recall, no gated scores or individual traces. Standard denominator accounting, no new mechanism. [Reproduction](evaluation-coverage/README.md). |
 | 035 | Exact constructed two-group robust monitoring example with costly perfect independent context witness. Maximin recall .10 without witness, .72 always query, .75 selectively query at per-group benign cost .10; exact LP and proof agree. | Synthetic parameters not empirical safety metrics; conventional robust optimization explains the result, no novel method. [Reproduction](witness-budget/README.md). |
+| 036 | Version-pinned aggregate denominator audit: 267 rows reconcile internally; 14 joint-max rows contain 3,013 evaluated labels versus published design of 3,010. | Same exact cohort not established; cause unresolved, no verified data error or new method. See [count-only replay](denominator-provenance/README.md). |
 
 ## Sources and methods
 
@@ -83,6 +84,8 @@
 - **034:** [METR monitorability public report](https://metr.org/blog/2026-12-15-monitorability/), [aggregate outcome charts Appendix G.2](https://metr.org/monitorability-paper.pdf#page=98), [chart-derived aggregate replay](evaluation-coverage/README.md). Human-only score archive not accessed.
 - **035:** [Cost-constrained runtime monitors](https://arxiv.org/html/2507.15886v4), [illustrative robust LP and proof](witness-budget/README.md); no real model scoring or deployment data.
 
+- **036:** [ACL paper](https://aclanthology.org/2026.findings-acl.116/), [pinned aggregate count replay and limits](denominator-provenance/README.md). No raw task data or individual model results.
+
 ## Decision and next experiment
 
 Research question: can independent evidence across heterogeneous action providers resolve otherwise ambiguous safety and recovery decisions without unjustified approval? [Authorization Evidence Chains](https://www.ietf.org/archive/id/draft-schrock-ep-authorization-evidence-chain-00.html), [Agent Security Finality](https://datatracker.ietf.org/doc/html/draft-das-agent-security-finality-00), [Auditable Claims about AI Agents](https://arxiv.org/abs/2610.07459), and transactional/idempotency protocols are substantial prior art.
@@ -97,4 +100,6 @@ Trial 031 confirms actual cross-registry status ambiguity but ordinary documente
 
 Trial 034 quantifies the report’s disclosed coverage differences, without inferring unobserved monitor behavior. Trial 035 demonstrates context information value in a toy fixed-conditional world, exactly matched by the robust LP. An unresolved empirical requirement is jointly measured trusted-context availability, latency/deadline and review correctness under independent source conditions; separate aggregates cannot establish this. Do not claim the illustrative model is a new theorem.
 
-This log summarizes 35 studies. Public trial 01–05 code, evening study source manifests, selected normalized metadata and reproducible local fixtures are linked above. Not every historical analysis package or raw observation is present. Third-party source datasets and artifact payloads are not redistributed.
+Trial 036 illustrates why an evaluation denominator needs versioned inclusion and completion provenance: a count difference without cohort identity cannot establish a dataset error or an altered safety estimate. Native count reconciliation and manifest accounting are the baseline. The actual jointly measured independent evidence/deadline gap remains open.
+
+This log summarizes 36 studies. Public trial 01–05 code, evening study source manifests, selected normalized metadata and reproducible local fixtures are linked above. Not every historical analysis package or raw observation is present. Third-party source datasets and artifact payloads are not redistributed.

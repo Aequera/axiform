@@ -1,0 +1,37 @@
+{
+  "category_deltas": [
+    1,
+    2,
+    0
+  ],
+  "category_totals": [
+    1173,
+    964,
+    876
+  ],
+  "csv_rows": 267,
+  "git_blob": "c380398e8561384d1163e19ca9b954781d93834b",
+  "observed_neg_excess": 13,
+  "observed_pos_shortfall": 10,
+  "paper_category_totals": [
+    1172,
+    962,
+    876
+  ],
+  "paper_each_label": 1505,
+  "prompt_counts": [
+    {
+      "joint_max_rows": 6,
+      "neg": 1518,
+      "pos": 1495,
+      "prompt_rows": 23
+    },
+    {
+      "joint_max_rows": 8,
+      "neg": 1518,
+      "pos": 1495,
+      "prompt_rows": 22
+    }
+  ],
+  "sha256": "ef3a8d5cf3d823219b7ad12205f3f5c01f28c4793b6753788318bdd4379b9076"
+}
