@@ -1,8 +1,8 @@
 # Research and prototype index
 
-**Updated December 27, 2026.** Axiform Research investigates independently verifiable evidence, authority and recovery across AI-mediated systems. It is not a released product.
+**Updated December 28, 2026.** Axiform Research investigates independently verifiable evidence, authority and recovery across AI-mediated systems. It is not a released product.
 
-- [Public research log: 25 exploratory studies](RESEARCH_LOG.md)
+- [Public research log: 26 exploratory studies](RESEARCH_LOG.md)
 - [Systemic AI-risk trial 01–05 — code, results and reproduction instructions](systemic-ai-risk/README.md)
 - [018: Semantic commitment source manifest](semantic-commitment/README.md)
 - [019–020: Cancellation and rerun artifact metadata](cancellation-artifacts/README.md)
@@ -11,6 +11,7 @@
 - [023: Native filesystem effect timing and path authority](native-path-effect/README.md)
 - [024: Native OpenTofu validation and partial state](native-plan-apply/README.md)
 - [025: Native recovery identity and effect receipt](native-recovery-key/README.md)
+- [026: Current state versus action attribution](effect-attribution/README.md)
 - [Current status](../STATUS.md) · [Research roadmap](../ROADMAP.md)
 - [Historical Control architecture](../docs/CONTROL_ARCHITECTURE.md)
 - [Provider contract comparison](https://github.com/Aequera/axiform/blob/2aee78f5845a571b1bfdaf6558b6eabbb98bf1e1/research/authority-handoff/PROVIDER_CONTRACT_COMPARISON.md)

@@ -6,9 +6,10 @@ Axiform is an independent research initiative investigating how AI-mediated acti
 
 > **Research in progress.** No breakthrough, commercial advantage, production safety boundary or released security product has been demonstrated. Experimental implementations must not control live systems.
 
-## Latest work — December 27, 2026
+## Latest work — December 28, 2026
 
-- **25 public research-log entries:** [findings, source references, limitations and next steps](research/RESEARCH_LOG.md).
+- **26 public research-log entries:** [findings, source references, limitations and next steps](research/RESEARCH_LOG.md).
+- **Action attribution vs state equality:** [Trial 026](research/effect-attribution/README.md) compares three object-storage providers' documented evidence and a ten-history finite model. Existing complete correlated logs resolve the modeled ambiguity; no new method has been established.
 - **Five systemic-risk experiments:** [scripts, JSON results and reproducibility instructions](research/systemic-ai-risk/README.md) are now on the main branch.
 - **Native state-engine experiments:** controlled Git and Git/SQLite trials distinguish idempotency, authorization revocation, downstream fencing and lost acknowledgements; these reproduce established techniques and limitations.
 - **Native infrastructure checks:** [source manifest](research/semantic-commitment/README.md), [Linux file-effect tests](research/native-path-effect/README.md), and [OpenTofu native state tests](research/native-plan-apply/README.md) distinguish argument evidence, actual effects and partial failure. No live production apply was tested.

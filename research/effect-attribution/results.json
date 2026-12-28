@@ -1,0 +1,26 @@
+{
+  "correlated_log": {
+    "groups": 10,
+    "held": 0,
+    "mixed_groups": 0,
+    "resolved": 10
+  },
+  "current": {
+    "groups": 3,
+    "held": 9,
+    "mixed_groups": 2,
+    "resolved": 1
+  },
+  "omitted_A": {
+    "groups": 7,
+    "held": 6,
+    "mixed_groups": 3,
+    "resolved": 4
+  },
+  "value_history": {
+    "groups": 7,
+    "held": 6,
+    "mixed_groups": 3,
+    "resolved": 4
+  }
+}

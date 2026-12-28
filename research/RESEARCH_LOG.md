@@ -1,6 +1,6 @@
 # Axiform Research — public evidence log
 
-**Last updated: December 27, 2026 (Pacific), evening.** Exploratory research on independently checkable evidence for AI-mediated actions and recovery. Results include secondary analyses, controlled local trials, and documentation reviews. They do not establish a new theorem, production safety, market demand, or a validated commercial advantage. A negative result is a result.
+**Last updated: December 28, 2026 (Pacific).** Exploratory research on independently checkable evidence for AI-mediated actions and recovery. Results include secondary analyses, controlled local trials, and documentation reviews. They do not establish a new theorem, production safety, market demand, or a validated commercial advantage. A negative result is a result.
 
 ## Research synthesis
 
@@ -31,6 +31,7 @@
 | 023 | 324 actual Linux filesystem trials. Native lookup rejected symlink substitutions; an already-open descriptor still wrote the approved inode after rename outside the selected namespace in 12/12. Cooperative mutex stopped 12/12 moves; uncooperative mutator did not. | Known lookup-time vs object authority semantics. Disposable paths only; no general LSM or production vulnerability claim. [Reproduction](native-path-effect/README.md). |
 | 024 | Signed OpenTofu v1.13.13; 12 third-party provider plans blocked by environment. Actual 24 built-in state-only tests: 8/8 invalid late checks rejected after earlier state persisted; early native checks rejected all eight before apply. | Native early constraint matches source proof; no actual local-file apply, rollback or production boundary. [Reproduction](native-plan-apply/README.md). |
 | 025 | Actual OpenTofu and SQLite: 20 first applies committed an effect before failing; all native resource IDs changed on retry. No receipt and native-ID receipt duplicated 5/5 each; a stable logical receipt replayed unchanged payload and rejected changed payload, 5/5 each. | Two full repeats identical. Established atomic effect-side receipts and stable IDs solve this fixture. No general exactly-once guarantee. [Reproduction](native-recovery-key/README.md). |
+| 026 | Ten modeled histories distinguish goal-state satisfaction from whether the intended action committed. Current value leaves 9/10 histories ambiguous, value-only version history 6/10, complete correctly correlated log 0/10; fixed omission of A records leaves 6/10. Official S3, GCS and Azure evidence contracts reviewed. | Existing complete correlated evidence resolves the fixture; completeness and terminal status matter. Documentary audit and finite model only; no actual provider operations. [Reproduction](effect-attribution/README.md). |
 
 ## Sources and methods
 
@@ -56,10 +57,12 @@
 - **024:** [OpenTofu checks](https://opentofu.org/docs/language/checks/), [terraform_data](https://opentofu.org/docs/language/resources/tf-data/), [signed tool and native state-only test details](native-plan-apply/README.md).
 - **025:** [OpenTofu provisioners](https://opentofu.org/docs/language/resources/provisioners/syntax/), [AWS safe retry design](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/), [native recovery effect fixture](native-recovery-key/README.md); normalized result SHA-256 `844dfcbfa985e895de827a4a98cc3276d3cf2f566a69c8e9cc8ff00209a1b568`. SQLite effects only.
 
+- **026:** [RFC 9110 §13.1.1](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1); [three-provider documentary audit and finite-model script](effect-attribution/README.md). No actual provider writes or observed failure frequency.
+
 ## Decision and next experiment
 
 Research question: can independent evidence across heterogeneous action providers resolve otherwise ambiguous safety and recovery decisions without unjustified approval? [Authorization Evidence Chains](https://www.ietf.org/archive/id/draft-schrock-ep-authorization-evidence-chain-00.html), [Agent Security Finality](https://datatracker.ietf.org/doc/html/draft-das-agent-security-finality-00), [Auditable Claims about AI Agents](https://arxiv.org/abs/2610.07459), and transactional/idempotency protocols are substantial prior art.
 
 The evening experiments close several weak hypotheses: native provenance checks already bind attempt identity; native early constraints prevent the tested predictable state effects; stable logical IDs and atomic receipts work for the tested local recovery cases. A failed orchestration step is not proof that an effect did not occur. The next unresolved question is whether independently queryable authoritative effects, cross-provider receipt semantics, and current authorization can safely resolve recovery when an endpoint does not supply usable stable receipts or the outcome is genuinely unknown. Compare against the strongest native reconciliation, transaction and policy baselines at equal evidence and cost. Predeclare zero false approvals on held-out cases and at least 20% fewer unnecessary holds; stop if the baseline ties. No production safety, novelty, deployment or commercial claims until validated.
 
-This log summarizes 25 studies. Public trial 01–05 code, evening study source manifests, selected normalized metadata and reproducible local fixtures are linked above. Not every historical analysis package or raw observation is present. Third-party source datasets and artifact payloads are not redistributed.
+This log summarizes 26 studies. Public trial 01–05 code, evening study source manifests, selected normalized metadata and reproducible local fixtures are linked above. Not every historical analysis package or raw observation is present. Third-party source datasets and artifact payloads are not redistributed.
